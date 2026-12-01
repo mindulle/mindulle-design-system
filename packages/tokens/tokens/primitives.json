@@ -528,6 +528,10 @@
       "out": {
         "$value": "cubic-bezier(0, 0, 0.2, 1)",
         "$type": "cubicBezier"
+      },
+      "golden": {
+        "$value": "cubic-bezier(0.15, 0.85, 0.35, 1)",
+        "$type": "cubicBezier"
       }
     }
   },
