@@ -1,5 +1,13 @@
 ## [1.10.1](https://github.com/mindulle/sonagi-design-system/compare/ui-v1.10.0...ui-v1.10.1) (2026-08-31)
 
+## 2.1.2
+
+### Patch Changes
+
+- 605208a: Add the `--mds-ease-golden` easing token, document a motion foundation (100/150/250ms, role matrix, reduced motion), align Card/Elevation docs with L-002 (no blurred shadows), and replace `transition-all` and off-scale durations in `@mindulle/ui` with named properties and the 100/150/250ms scale.
+- Updated dependencies [605208a]
+  - @mindulle/tokens@1.20.0
+
 ## 2.1.1
 
 ### Patch Changes
