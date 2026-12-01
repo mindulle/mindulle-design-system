@@ -27,8 +27,8 @@ body {
   border-radius: 4px;
   cursor: pointer;
   transition:
-    background-color 150ms ease,
-    border-color 150ms ease;
+    background-color var(--mds-duration-base) var(--mds-ease-default),
+    border-color var(--mds-duration-base) var(--mds-ease-default);
 }
 
 .sng-radio {
@@ -74,7 +74,6 @@ body {
   background-color: var(--mds-color-bg-surface);
   border: 1px solid var(--mds-color-border-default);
   border-radius: var(--mds-radius-lg);
-  box-shadow: var(--mds-shadow-raised);
   padding: var(--mds-spacing-5);
   box-sizing: border-box;
 }
@@ -282,4 +281,16 @@ body {
   border-top-color: transparent;
   border-radius: 50%;
   animation: sng-spin 1s linear infinite;
+}
+
+/* Reduced motion — movement off, color/opacity state changes remain instant. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

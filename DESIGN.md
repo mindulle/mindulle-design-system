@@ -183,7 +183,7 @@ Never use `#00ffcc` outside the wordmark context.
 ## Component Stylings
 
 - **Buttons:** `border-radius: 8px` (`--mds-radius-md`). Primary = gold amber fill (`--mds-color-brand-primary`) + white label, hover `--mds-color-brand-primary-hover`. Secondary = 1px border (`--mds-color-border-default`) with transparent fill. Ghost = transparent. Danger = error fill (`--mds-color-state-danger`). Padding: `10px 20px`, label 14px/600, min touch height 44px.
-- **Cards:** `border-radius: 12px` (`--mds-radius-lg`), 1px border (`--mds-color-border-default`), surface background, `shadow-raised` by default. Internal padding: `20px`.
+- **Cards:** `border-radius: 12px` (`--mds-radius-lg`), 1px border (`--mds-color-border-default`), surface background. Internal padding: `20px`. No box-shadow (L-002); elevation is surface + border.
 - **Inputs:** `border-radius: 8px` (`--mds-radius-md`), 1px border, gold focus ring on focus. Height: 40px.
 - **Badges / Tags:** `border-radius: 9999px` (`--mds-radius-full`) for status pills; `border-radius: 4px` (`--mds-radius-sm`) for category labels.
 - **Links:** brand gold `--mds-color-brand-primary`, no underline, underline on hover. Visited state stays brand gold.
@@ -204,11 +204,13 @@ Never use `#00ffcc` outside the wordmark context.
 
 ## Depth & Elevation
 
-Three levels:
+Three levels, built from surface and border — **no blurred box-shadow** (L-002).
 
-- **Flat (0):** default content area, no shadow.
-- **Raised (1):** cards, sticky headers. `shadow-raised: 0 2px 6px rgba(40,20,15,0.08)`.
-- **Floating (2):** dropdowns, modals, toasts. `shadow-floating: 0 8px 24px rgba(40,20,15,0.15)`.
+- **Flat (0):** `bg-base` + `border-subtle`. Default content area.
+- **Raised (1):** `bg-surface` + `border-default`. Cards, sticky headers.
+- **Floating (2):** `bg-elevated` + `border-strong` 2px. Dropdowns, modals, toasts.
+
+The `--mds-shadow-*` tokens still exist but are unused debt. Do not apply them; blur > 0 is forbidden.
 
 Focus ring: `shadow-focus: 0 0 0 3px rgba(184,106,4,0.25)` (light) / `0 0 0 3px rgba(255,200,55,0.35)` (dark) — always visible, never suppressed.
 
@@ -219,7 +221,8 @@ Z-index ladder: base 0 · raised 10 · dropdown 100 · sticky 200 · modal 300 �
 - Use `--mds-color-*` semantic tokens. Never hardcode hex values.
 - One accent element per screen. The gold amber CTA and neutral surfaces do the heavy lifting.
 - Korean copy: sentence-case. English copy: sentence-case headings, title-case for proper nouns only.
-- Motion: `150ms` base (`--mds-duration-base`), `cubic-bezier(0.4, 0, 0.2, 1)` (`--mds-ease-default`). Fast interactions: `100ms`. No motion over `250ms` for UI feedback.
+- Motion: three durations only — `fast` 100ms, `base` 150ms, `slow` 250ms. Color/opacity use `base + ease-default`; movement uses `slow + ease-golden` (`cubic-bezier(0.15, 0.85, 0.35, 1)`); appearance uses `base + ease-out`. No motion over `250ms` for UI feedback.
+- Never use `transition-all`, `linear` for movement, arbitrary durations, or hover `scale`. Under `prefers-reduced-motion: reduce`, drop movement and keep color/opacity. See [foundations/motion](apps/docs/content/docs/foundations/motion.mdx).
 - Do not use `#00ffcc` (logo cyan) anywhere except the wordmark SVG.
 - Do not use drop shadows on inputs. Use border + focus ring instead.
 - No gradients except a subtle `brand-primary → brand-primary-dark` on hero banners, used sparingly.

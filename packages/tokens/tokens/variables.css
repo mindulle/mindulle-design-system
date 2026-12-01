@@ -1,6 +1,6 @@
 /**
  * Mindulle Design System — CSS Custom Properties
- * Generated automatically from JSON tokens v1.19.0
+ * Generated automatically from JSON tokens v1.19.1
  * DO NOT EDIT — regenerate with: pnpm --filter @mindulle/tokens build
  * 2-Tier architecture (primitives -> semantics); Light/Dark branch inside semantics.
  * See decisions/0010-delivery-consolidation-github-packages.md
@@ -125,6 +125,7 @@
   --mds-ease-default: cubic-bezier(0.4, 0, 0.2, 1);
   --mds-ease-in: cubic-bezier(0.4, 0, 1, 1);
   --mds-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --mds-ease-golden: cubic-bezier(0.15, 0.85, 0.35, 1);
   --mds-z-base: 0;
   --mds-z-raised: 10;
   --mds-z-dropdown: 100;
@@ -497,6 +498,7 @@
   --sng-duration-fast: var(--mds-duration-fast);
   --sng-duration-slow: var(--mds-duration-slow);
   --sng-ease-default: var(--mds-ease-default);
+  --sng-ease-golden: var(--mds-ease-golden);
   --sng-ease-in: var(--mds-ease-in);
   --sng-ease-out: var(--mds-ease-out);
   --sng-font-cinematic-display: var(--mds-font-cinematic-display);

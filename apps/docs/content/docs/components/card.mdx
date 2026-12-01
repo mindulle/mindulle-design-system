@@ -15,7 +15,7 @@ The True 2px Stem 경계선과 4px Weathered Radius 곡률로 면을 분할하�
 
 | Prop | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `elevation` | `'flat' \| 'raised' \| 'floating'` | `'raised'` | 카드의 그림자 높이 단계 |
+| `elevation` | `'flat' \| 'raised' \| 'floating'` | `'raised'` | 카드의 표면 깊이 단계(보더·배경) |
 | `clickable` | `boolean` | `false` | 클릭 가능한 인터랙티브 호버·액티브 스타일 활성화 |
 | `children` | `React.ReactNode` | — | 카드 내부 콘텐츠 |
 | `className` | `string` | `''` | 추가 Tailwind 유틸리티 클래스 |
@@ -26,14 +26,15 @@ The True 2px Stem 경계선과 4px Weathered Radius 곡률로 면을 분할하�
 | :--- | :--- | :--- |
 | `variant` (`elevation`) | `'flat'` \| `'raised'` \| `'floating'` | 기본값 `'raised'`, 평면(`flat`)·부유(`floating`) 단계 선택 |
 | `size` | 해당 없음 | 패딩 `20px`(`p-5`), 내부 간격 `12px`(`gap-3`), 곡률 `rounded-lg` 단일 규격 고정 |
-| `state` (`clickable`) | `default` \| `hover` \| `active` | `clickable={true}`일 때 호버 시 `-translate-y-0.5` 및 `shadow-md` 전환 |
+| `state` (`clickable`) | `default` \| `hover` | `clickable={true}`일 때 호버 시 테두리 `border-strong`, 배경 `bg-elevated`로 150ms 전환 |
 
 ## 토큰
 
 - 배경: `--mds-color-bg-surface`
 - 보더: `--mds-color-border-default`
 - 곡률: `--mds-radius-lg`
-- 그림자: `--mds-shadow-sm` (`raised`), `--mds-shadow-md` (`floating` / `clickable` hover)
+- 전환: `150ms` (`--mds-duration-base`), 색·테두리만
+- 그림자 없음: 깊이는 보더와 표면 명도로 표현합니다 ([Elevation](/docs/foundations/elevation))
 
 ## 사용 규칙
 
