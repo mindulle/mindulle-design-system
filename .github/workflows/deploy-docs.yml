@@ -26,7 +26,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      deployments: write
 
     steps:
       - name: Checkout repository
@@ -56,13 +55,13 @@ jobs:
       - name: Verify static export
         run: test -f apps/docs/out/index.html
 
+      # wrangler-action 은 내부에서 `pnpm add wrangler` 를 실행하는데,
+      # 이 워크스페이스 루트에서는 ERR_PNPM_ADDING_TO_ROOT 로 실패한다.
+      # 그래서 npx 로 CLI 만 받아 직접 배포한다(로컬 수동 배포와 같은 경로).
+      # `--branch main` 은 production 배포를 뜻한다. 프로젝트의 production
+      # 브랜치와 다르면 preview 로 올라가 라이브가 갱신되지 않는다.
       - name: Deploy to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          wranglerVersion: '4'
-          # `--branch main` 은 production 배포를 의미한다. 프로젝트의
-          # production 브랜치와 다르면 preview 로 올라가 라이브가 갱신되지 않는다.
-          command: pages deploy apps/docs/out --project-name sonagi-design-system --branch main
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+        run: npx --yes wrangler@4 pages deploy apps/docs/out --project-name sonagi-design-system --branch main
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
