@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Button } from '@mindulle/ui';
 import { SpecimenShell } from '@/components/specimen/SpecimenShell';
 import { InstrumentWorkbench } from '@/components/specimen/InstrumentWorkbench';
+import { getSystemMetrics } from '@/lib/metrics';
 
 const SECTION_INDEX = [
   { n: '01', t: 'The three laws', d: '왜 2px·4px·이중 매트릭스인가', href: '#laws' },
@@ -33,12 +34,14 @@ const ERRATA_HIGHLIGHTS = [
 ];
 
 export default function HomePage() {
+  const { tokenCount, componentCount } = getSystemMetrics();
+
   return (
     <SpecimenShell active="specimen">
       {/* Cover: asymmetric title + 2:1 specimen field */}
       <section className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-[54px] py-9 sm:py-10 pb-10 items-end">
         <div className="pb-1.5 text-left">
-          <div className="font-mono text-2xs tracking-display uppercase text-brand-primary mb-5">
+          <div className="font-mono text-xs-tight tracking-display uppercase text-brand-primary mb-5">
             A specimen of one design system
           </div>
           <h1 className="font-cinematic font-normal text-5xl sm:text-[64px] lg:text-[78px] leading-[0.94] tracking-tight text-fd-foreground m-0 mb-4">
@@ -47,10 +50,10 @@ export default function HomePage() {
             <em className="italic text-brand-primary">Specimen</em>
           </h1>
           <p className="text-[15.5px] leading-[1.72] text-text-secondary max-w-[38ch] m-0 mb-6 break-keep text-left [hyphens:none]">
-            세 개의 조형 법칙, 스물두 개의 컴포넌트, 하나의 서체 계열. 이 문서는 시스템을
-            설명하지 않고 전시합니다.
+            세 개의 조형 법칙, {componentCount}개의 컴포넌트, {tokenCount}개의 디자인 토큰. 이 문서는
+            시스템을 설명하지 않고 전시합니다.
           </p>
-          <dl className="grid grid-cols-2 sm:flex sm:flex-wrap gap-x-6 gap-y-4 font-mono text-2xs tracking-wider text-fd-muted-foreground border-t border-fd-border pt-3.5 max-w-[420px] m-0">
+          <dl className="grid grid-cols-2 sm:flex sm:flex-wrap gap-x-6 gap-y-4 font-mono text-xs-tight tracking-wider text-fd-muted-foreground border-t border-fd-border pt-3.5 max-w-[420px] m-0">
             <div>
               <dt className="font-normal">LAWS</dt>
               <dd className="m-0 mt-1 text-xs-tight font-semibold tracking-wide text-fd-foreground">
@@ -60,13 +63,13 @@ export default function HomePage() {
             <div>
               <dt className="font-normal">COMPONENTS</dt>
               <dd className="m-0 mt-1 text-xs-tight font-semibold tracking-wide text-fd-foreground">
-                22
+                {componentCount}
               </dd>
             </div>
             <div>
               <dt className="font-normal">TOKENS</dt>
               <dd className="m-0 mt-1 text-xs-tight font-semibold tracking-wide text-fd-foreground">
-                184
+                {tokenCount}
               </dd>
             </div>
             <div>
@@ -83,7 +86,7 @@ export default function HomePage() {
           aria-label="SPECIMEN 01 — TYPE & SURFACE"
           className="bg-fd-muted border border-fd-border sm:aspect-[2/1] relative flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-0"
         >
-          <span className="sm:absolute sm:top-3 sm:left-3.5 font-mono text-3xs tracking-wider text-fd-muted-foreground mb-4 sm:mb-0">
+          <span className="sm:absolute sm:top-3 sm:left-3.5 font-mono text-xs-tight tracking-wider text-fd-muted-foreground mb-4 sm:mb-0">
             SPECIMEN 01 — TYPE &amp; SURFACE
           </span>
           <span
@@ -134,7 +137,7 @@ export default function HomePage() {
             href={item.href}
             className="py-4 sm:px-5 lg:first:pl-0 lg:last:pr-0 no-underline text-inherit hover:bg-fd-muted/60 transition-colors block"
           >
-            <span className="font-mono text-3xs text-brand-primary tracking-wider block mb-2">
+            <span className="font-mono text-xs-tight text-brand-primary tracking-wider block mb-2">
               {item.n}
             </span>
             <span className="text-[14.5px] font-semibold block mb-[5px] text-fd-foreground">
@@ -154,7 +157,7 @@ export default function HomePage() {
         className="grid grid-cols-1 lg:grid-cols-[1.6fr_0.9fr] gap-10 lg:gap-[56px] py-10 sm:py-[44px] pb-10 border-b border-fd-border text-left"
       >
         <div>
-          <div className="font-mono text-2xs tracking-label uppercase text-brand-primary mb-4">
+          <div className="font-mono text-xs-tight tracking-label uppercase text-brand-primary mb-4">
             Law 01 — the stem
           </div>
           <h2
@@ -180,10 +183,10 @@ export default function HomePage() {
               가지고 어기는 규칙이다.
             </p>
           </div>
-          <div className="mt-6">
+          <div className="mt-4">
             <Link
               href="/rules"
-              className="font-mono text-2xs tracking-wider uppercase text-brand-primary underline underline-offset-4 hover:text-fd-foreground"
+              className="inline-flex items-center min-h-10 font-mono text-xs-tight tracking-wider uppercase text-brand-primary underline underline-offset-4 hover:text-fd-foreground"
             >
               Read all 5 essays in Rules →
             </Link>
@@ -191,7 +194,7 @@ export default function HomePage() {
         </div>
 
         <aside className="border-t lg:border-t-0 lg:border-l border-fd-border pt-6 lg:pt-0 lg:pl-6">
-          <div className="font-mono text-3xs tracking-label uppercase text-fd-muted-foreground mb-3">
+          <div className="font-mono text-xs-tight tracking-label uppercase text-fd-muted-foreground mb-3">
             Specification
           </div>
           <dl className="m-0 mb-6">
@@ -218,12 +221,12 @@ export default function HomePage() {
               one per screen
             </dd>
           </dl>
-          <div className="font-mono text-3xs tracking-label uppercase text-fd-muted-foreground mb-3">
+          <div className="font-mono text-xs-tight tracking-label uppercase text-fd-muted-foreground mb-3">
             From the editor
           </div>
           <blockquote className="font-cinematic text-[21px] leading-[1.55] italic m-0 text-fd-foreground break-keep">
             “시스템은 그리는 것이 아니다. 지켜보지 않아도 남는 것이다.”
-            <cite className="block mt-2.5 font-mono text-3xs not-italic tracking-wider text-fd-muted-foreground">
+            <cite className="block mt-2.5 font-mono text-xs-tight not-italic tracking-wider text-fd-muted-foreground">
               편집자의 글
             </cite>
           </blockquote>
@@ -240,13 +243,13 @@ export default function HomePage() {
           <h3 id="plates-heading" className="text-[15px] font-semibold m-0">
             Specimen plates
           </h3>
-          <div className="flex items-center gap-4">
-            <span className="font-mono text-3xs tracking-wider text-fd-muted-foreground">
-              PL. 01–04 · rendered from the live build
+          <div className="flex flex-wrap items-center gap-4">
+            <span className="font-mono text-xs-tight tracking-wider text-fd-muted-foreground">
+              PL. 01–04 (of 09 curated) · rendered from the live build
             </span>
             <Link
               href="/plates"
-              className="font-mono text-2xs tracking-wider uppercase text-brand-primary underline underline-offset-4"
+              className="inline-flex items-center min-h-10 font-mono text-xs-tight tracking-wider uppercase text-brand-primary underline underline-offset-4"
             >
               All Plates →
             </Link>
@@ -256,7 +259,7 @@ export default function HomePage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[2px] bg-fd-border border border-fd-border">
           <div className="bg-fd-background">
             <div className="bg-fd-muted h-[150px] grid place-items-center relative">
-              <span className="absolute top-2 left-[10px] font-mono text-3xs text-fd-muted-foreground tracking-wider">
+              <span className="absolute top-2 left-[10px] font-mono text-xs-tight text-fd-muted-foreground tracking-wider">
                 PL. 01
               </span>
               <Button variant="primary" size="md">
@@ -265,7 +268,7 @@ export default function HomePage() {
             </div>
             <div className="px-3 py-3 pb-3">
               <b className="block text-xs-tight font-semibold mb-1">유일한 채움면</b>
-              <span className="font-mono text-3xs text-fd-muted-foreground tracking-wide">
+              <span className="font-mono text-xs-tight text-fd-muted-foreground tracking-wide">
                 radius 4 · ink on paper
               </span>
             </div>
@@ -273,7 +276,7 @@ export default function HomePage() {
 
           <div className="bg-fd-background">
             <div className="bg-fd-muted h-[150px] grid place-items-center relative">
-              <span className="absolute top-2 left-[10px] font-mono text-3xs text-fd-muted-foreground tracking-wider">
+              <span className="absolute top-2 left-[10px] font-mono text-xs-tight text-fd-muted-foreground tracking-wider">
                 PL. 02
               </span>
               <Button variant="secondary" size="md">
@@ -282,7 +285,7 @@ export default function HomePage() {
             </div>
             <div className="px-3 py-3 pb-3">
               <b className="block text-xs-tight font-semibold mb-1">되돌릴 수 있는 행동</b>
-              <span className="font-mono text-3xs text-fd-muted-foreground tracking-wide">
+              <span className="font-mono text-xs-tight text-fd-muted-foreground tracking-wide">
                 2px stem · no fill
               </span>
             </div>
@@ -290,7 +293,7 @@ export default function HomePage() {
 
           <div className="bg-fd-background">
             <div className="bg-fd-muted h-[150px] grid place-items-center relative">
-              <span className="absolute top-2 left-[10px] font-mono text-3xs text-fd-muted-foreground tracking-wider">
+              <span className="absolute top-2 left-[10px] font-mono text-xs-tight text-fd-muted-foreground tracking-wider">
                 PL. 03
               </span>
               <div className="flex gap-1" aria-label="Semantic color swatches">
@@ -302,7 +305,7 @@ export default function HomePage() {
             </div>
             <div className="px-3 py-3 pb-3">
               <b className="block text-xs-tight font-semibold mb-1">네 개의 의미 역할</b>
-              <span className="font-mono text-3xs text-fd-muted-foreground tracking-wide">
+              <span className="font-mono text-xs-tight text-fd-muted-foreground tracking-wide">
                 ink · brand · accent · muted
               </span>
             </div>
@@ -310,14 +313,14 @@ export default function HomePage() {
 
           <div className="bg-fd-background">
             <div className="bg-fd-muted h-[150px] grid place-items-center relative">
-              <span className="absolute top-2 left-[10px] font-mono text-3xs text-fd-muted-foreground tracking-wider">
+              <span className="absolute top-2 left-[10px] font-mono text-xs-tight text-fd-muted-foreground tracking-wider">
                 PL. 04
               </span>
               <span className="font-cinematic text-[28px] leading-none">가Aa</span>
             </div>
             <div className="px-3 py-3 pb-3">
               <b className="block text-xs-tight font-semibold mb-1">전시 64 / 본문 14</b>
-              <span className="font-mono text-3xs text-fd-muted-foreground tracking-wide">
+              <span className="font-mono text-xs-tight text-fd-muted-foreground tracking-wide">
                 serif display · sans UI
               </span>
             </div>
@@ -336,7 +339,7 @@ export default function HomePage() {
       >
         <div className="flex flex-wrap justify-between items-baseline gap-2 mb-6">
           <div>
-            <span className="font-mono text-2xs tracking-label uppercase text-brand-primary block mb-1.5">
+            <span className="font-mono text-xs-tight tracking-label uppercase text-brand-primary block mb-1.5">
               04 · Errata
             </span>
             <h3 id="errata-heading" className="text-[15px] font-semibold m-0">
@@ -345,7 +348,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/errata"
-            className="font-mono text-2xs tracking-wider uppercase text-brand-primary underline underline-offset-4"
+            className="inline-flex items-center min-h-10 font-mono text-xs-tight tracking-wider uppercase text-brand-primary underline underline-offset-4"
           >
             Full Errata Ledger →
           </Link>
@@ -357,7 +360,7 @@ export default function HomePage() {
               key={item.id}
               className="py-4 grid grid-cols-1 md:grid-cols-[140px_1fr] gap-2 md:gap-6 items-baseline"
             >
-              <div className="font-mono text-2xs text-fd-muted-foreground">
+              <div className="font-mono text-xs-tight text-fd-muted-foreground">
                 <span className="text-brand-primary font-semibold">
                   {item.id}
                 </span>{' '}

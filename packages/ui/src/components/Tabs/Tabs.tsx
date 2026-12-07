@@ -32,7 +32,7 @@ export interface TabsItemProps extends React.ButtonHTMLAttributes<HTMLButtonElem
 const Item = React.forwardRef<HTMLButtonElement, TabsItemProps>(
   ({ isActive = false, children, className = '', ...props }, ref) => {
     // 1층위 시각적 디자인 규칙 적용 (shrink-0 추가로 찌그러짐 방지)
-    const baseClasses = 'flex shrink-0 items-center justify-center px-4 py-2 rounded-lg text-sm transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary';
+    const baseClasses = 'flex shrink-0 items-center justify-center min-h-10 px-4 py-2 rounded-sm text-sm transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary';
     const stateClasses = isActive
       ? 'text-brand-primary bg-bg-surface font-semibold'
       : 'text-text-secondary bg-transparent hover:text-text-primary hover:bg-bg-elevated font-normal';

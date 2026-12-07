@@ -81,7 +81,7 @@ export function ComponentPreview({ name, defaultProps = {} }: ComponentPreviewPr
       case 'ListItem':
         return `<ListItem\n  title="민들레 스튜디오 코어 패키지"\n  description="@mindulle/tokens 및 @mindulle/ui 배포본"\n/>`;
       case 'HoverPreview':
-        return `<HoverPreview\n  slug="mds-docs"\n  href="https://design.sonagi.space"\n  fetchNote={async (slug) => ({\n    title: '민들레 공식 문서 포털',\n    excerpt: '16종 컴포넌트 실시간 프리뷰와 W3C 토큰 매트릭스'\n  })}\n>\n  MDS 공식 문서 포털\n</HoverPreview>`;
+        return `<HoverPreview\n  slug="mds-docs"\n  href="https://design.sonagi.space"\n  fetchNote={async (slug) => ({\n    title: '민들레 공식 문서 포털',\n    excerpt: '22종 컴포넌트 실시간 프리뷰와 W3C 토큰 매트릭스'\n  })}\n>\n  MDS 공식 문서 포털\n</HoverPreview>`;
       case 'MindulleLogo':
         return `<div className="flex items-center gap-6">\n  <MindulleLogo size={40} />\n  <MindulleLogo size={56} withBackground />\n</div>`;
       case 'Toast':
@@ -403,13 +403,13 @@ export function ComponentPreview({ name, defaultProps = {} }: ComponentPreviewPr
   };
 
   return (
-    <div data-audit-block="preview" className="not-prose my-6 rounded-[4px] border-2 border-fd-border bg-fd-card overflow-hidden">
+    <div data-audit-block="preview" className="not-prose my-6 rounded-sm border-2 border-fd-border bg-fd-card overflow-hidden">
       {/* Top Header / Bar */}
-      <div className="flex items-center justify-between border-b-2 border-fd-border bg-fd-muted/50 px-4 py-2 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-fd-border bg-fd-muted/50 px-4 py-2 text-xs">
         <div className="flex items-center gap-2">
           <button
             onClick={() => setActiveTab('preview')}
-            className={`px-3 py-1 font-semibold rounded ${
+            className={`inline-flex items-center min-h-10 px-3 py-1 font-semibold rounded-sm ${
               activeTab === 'preview'
                 ? 'bg-fd-background text-fd-foreground border border-fd-border'
                 : 'text-fd-muted-foreground hover:text-fd-foreground'
@@ -419,7 +419,7 @@ export function ComponentPreview({ name, defaultProps = {} }: ComponentPreviewPr
           </button>
           <button
             onClick={() => setActiveTab('code')}
-            className={`px-3 py-1 font-semibold rounded ${
+            className={`inline-flex items-center min-h-10 px-3 py-1 font-semibold rounded-sm ${
               activeTab === 'code'
                 ? 'bg-fd-background text-fd-foreground border border-fd-border'
                 : 'text-fd-muted-foreground hover:text-fd-foreground'
@@ -431,19 +431,19 @@ export function ComponentPreview({ name, defaultProps = {} }: ComponentPreviewPr
 
         <div className="flex items-center gap-3">
           {/* Theme Sandbox Switch */}
-          <div className="flex items-center rounded border border-fd-border bg-fd-background p-0.5">
+          <div className="flex items-center rounded-sm border border-fd-border bg-fd-background p-0.5">
             <button
               onClick={() => setSandboxTheme('light')}
-              className={`px-2 py-0.5 rounded text-xs font-medium ${
-                sandboxTheme === 'light' ? 'bg-brand-primary/15 text-brand-primary font-bold' : 'opacity-60'
+              className={`inline-flex items-center min-h-9 px-2.5 py-0.5 rounded-sm text-xs font-medium ${
+                sandboxTheme === 'light' ? 'bg-fd-card text-brand-primary font-bold border border-brand-primary' : 'opacity-60'
               }`}
             >
               Light
             </button>
             <button
               onClick={() => setSandboxTheme('dark')}
-              className={`px-2 py-0.5 rounded text-xs font-medium ${
-                sandboxTheme === 'dark' ? 'bg-brand-primary/15 text-brand-primary font-bold' : 'opacity-60'
+              className={`inline-flex items-center min-h-9 px-2.5 py-0.5 rounded-sm text-xs font-medium ${
+                sandboxTheme === 'dark' ? 'bg-fd-card text-brand-primary font-bold border border-brand-primary' : 'opacity-60'
               }`}
             >
               Dark
@@ -452,7 +452,7 @@ export function ComponentPreview({ name, defaultProps = {} }: ComponentPreviewPr
 
           <button
             onClick={copyCode}
-            className="flex items-center gap-1.5 px-3 py-1 rounded bg-fd-background border border-fd-border text-fd-foreground hover:bg-fd-muted transition-colors text-xs font-medium shrink-0 whitespace-nowrap"
+            className="flex items-center min-h-10 gap-1.5 px-3 py-1 rounded-sm bg-fd-background border border-fd-border text-fd-foreground hover:bg-fd-muted transition-colors text-xs font-medium shrink-0 whitespace-nowrap"
           >
             <svg className="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2" strokeWidth="2" />
@@ -488,8 +488,8 @@ export function ComponentPreview({ name, defaultProps = {} }: ComponentPreviewPr
               <button
                 key={v}
                 onClick={() => setVariant(v)}
-                className={`px-2 py-0.5 rounded border ${
-                  variant === v ? 'border-brand-primary bg-brand-primary/10 text-brand-primary font-bold' : 'border-fd-border'
+                className={`inline-flex items-center min-h-10 px-3 py-1 rounded-sm border ${
+                  variant === v ? 'border-brand-primary bg-fd-background text-brand-primary font-bold' : 'border-fd-border'
                 }`}
               >
                 {v}
@@ -503,8 +503,8 @@ export function ComponentPreview({ name, defaultProps = {} }: ComponentPreviewPr
               <button
                 key={s}
                 onClick={() => setSize(s)}
-                className={`px-2 py-0.5 rounded border ${
-                  size === s ? 'border-brand-primary bg-brand-primary/10 text-brand-primary font-bold' : 'border-fd-border'
+                className={`inline-flex items-center min-h-10 px-3 py-1 rounded-sm border ${
+                  size === s ? 'border-brand-primary bg-fd-background text-brand-primary font-bold' : 'border-fd-border'
                 }`}
               >
                 {s}
@@ -532,8 +532,8 @@ export function ComponentPreview({ name, defaultProps = {} }: ComponentPreviewPr
               <button
                 key={v}
                 onClick={() => setVariant(v)}
-                className={`px-2 py-0.5 rounded border ${
-                  variant === v ? 'border-brand-primary bg-brand-primary/10 text-brand-primary font-bold' : 'border-fd-border'
+                className={`inline-flex items-center min-h-10 px-3 py-1 rounded-sm border ${
+                  variant === v ? 'border-brand-primary bg-fd-background text-brand-primary font-bold' : 'border-fd-border'
                 }`}
               >
                 {v === 'primary' ? 'pill' : 'label'}
@@ -547,8 +547,8 @@ export function ComponentPreview({ name, defaultProps = {} }: ComponentPreviewPr
               <button
                 key={c}
                 onClick={() => setColor(c)}
-                className={`px-2 py-0.5 rounded border ${
-                  color === c ? 'border-brand-primary bg-brand-primary/10 text-brand-primary font-bold' : 'border-fd-border'
+                className={`inline-flex items-center min-h-10 px-3 py-1 rounded-sm border ${
+                  color === c ? 'border-brand-primary bg-fd-background text-brand-primary font-bold' : 'border-fd-border'
                 }`}
               >
                 {c}
@@ -566,8 +566,8 @@ export function ComponentPreview({ name, defaultProps = {} }: ComponentPreviewPr
               <button
                 key={c}
                 onClick={() => setColor(c)}
-                className={`px-2 py-0.5 rounded border ${
-                  color === c ? 'border-brand-primary bg-brand-primary/10 text-brand-primary font-bold' : 'border-fd-border'
+                className={`inline-flex items-center min-h-10 px-3 py-1 rounded-sm border ${
+                  color === c ? 'border-brand-primary bg-fd-background text-brand-primary font-bold' : 'border-fd-border'
                 }`}
               >
                 {c}

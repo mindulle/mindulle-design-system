@@ -14,7 +14,7 @@ export const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
     return (
       <div
         ref={ref}
-        className={`flex items-center gap-4 w-full p-3 rounded-lg transition-colors duration-150 ${
+        className={`flex items-center gap-4 w-full p-3 rounded-sm transition-colors duration-150 ${
           isInteractive ? 'cursor-pointer hover:bg-bg-hover active:bg-bg-pressed' : ''
         } ${className}`}
         {...props}

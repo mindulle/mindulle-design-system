@@ -36,6 +36,7 @@
   --spacing-mds-element-px: var(--mds-space-element-px);
   --spacing-mds-element-py: var(--mds-space-element-py);
   --spacing-mds-container-lg: var(--mds-space-container-lg);
+  --radius-sm: var(--mds-radius-sm);
   --radius-base: var(--mds-radius-base);
   --radius-md: var(--mds-radius-md);
   --radius-lg: var(--mds-radius-lg);
@@ -125,11 +126,15 @@ aside.fd-sidebar {
   border-width: 2px !important;
 }
 
-/* 데스크톱에서 서브내비(중복 타이틀) 숨김 */
-@media (min-width: 1024px) {
-  #nd-subnav {
-    display: none !important;
-  }
+/* Persistent Magazine top header (#nd-subnav) across desktop & mobile */
+#nd-subnav {
+  border-bottom: 2px solid var(--color-fd-border);
+  background-color: var(--color-fd-background);
+}
+
+#nd-subnav a,
+#nd-subnav button {
+  min-height: 40px;
 }
 
 body {
@@ -168,7 +173,7 @@ body {
   padding: 1.25rem;
   overflow: hidden;
   border: 2px solid var(--mds-color-border-default);
-  border-radius: var(--mds-radius-md, 8px);
+  border-radius: var(--mds-radius-sm, 4px);
   background: var(--mds-color-background-surface);
 }
 
@@ -203,7 +208,7 @@ body {
   display: block;
   margin-bottom: 4rem;
   color: var(--mds-color-brand-primary);
-  font: 600 0.7rem/1.2 var(--mds-font-mono, monospace);
+  font: 600 0.75rem/1.2 var(--mds-font-mono, monospace);
   letter-spacing: 0.08em;
 }
 
@@ -232,7 +237,7 @@ body {
   margin: 2rem 0;
   padding: 2rem;
   border: 2px dashed var(--mds-color-border-default);
-  border-radius: var(--mds-radius-md, 8px);
+  border-radius: var(--mds-radius-sm, 4px);
   text-align: center;
   background: var(--mds-color-background-surface);
 }
@@ -266,9 +271,19 @@ body {
   margin: 0;
 }
 
+.mds-case-study-table :is(th, td) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 @media (max-width: 768px) {
   .mds-motif-grid {
     grid-template-columns: 1fr;
+  }
+
+  .mds-case-study-table table {
+    display: table !important;
+    min-width: 560px !important;
   }
 }
 
@@ -282,11 +297,12 @@ body {
   margin-top: 48px !important;
   margin-bottom: 10px !important;
   padding-left: 10px !important;
-  font-size: 11.5px !important;
+  font-size: 12px !important;
   font-weight: 700 !important;
   letter-spacing: 0.05em !important;
   color: var(--color-fd-muted-foreground) !important;
   border-top: none !important;
+  word-break: keep-all;
 }
 
 /* First section title (개요) top margin — no extra gap above */
@@ -302,12 +318,12 @@ body {
   margin-top: 2px !important;
   margin-bottom: 2px !important;
   padding: 8px 10px !important;
+  min-height: 40px !important;
   font-size: 13.5px !important;
   font-weight: 500 !important;
   border: none !important;
   background: transparent !important;
-  border-radius: 6px !important;
-  display: flex !important;
+  border-radius: var(--mds-radius-sm, 4px) !important;
   align-items: center !important;
   gap: 8px !important;
   color: var(--color-fd-muted-foreground) !important;
@@ -351,6 +367,22 @@ body {
 /* Anchor offset for headings when navigating via TOC on mobile and desktop */
 .prose :is(h1, h2, h3, h4, h5, h6) {
   scroll-margin-top: 6rem !important;
+}
+
+/* Korean Editorial Setting inside /docs: word-break: keep-all across prose, headings & tables */
+#nd-docs-layout article,
+#nd-docs-layout article :is(h1, h2, h3, h4, h5, h6, p, li, blockquote, th, td, dt, dd),
+.prose,
+.prose :is(h1, h2, h3, h4, h5, h6, p, li, blockquote, th, td, dt, dd),
+h1[data-card-title] {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  hyphens: none;
+}
+
+.prose :is(code, pre, kbd, samp, a[href^='http']) {
+  word-break: normal;
+  overflow-wrap: anywhere;
 }
 
 /* Headings spacing and visual hierarchy */

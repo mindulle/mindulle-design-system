@@ -15,11 +15,11 @@ export function Card({
   ...props
 }: CardProps) {
   // Figma v3 Hand-off Spec for Cards:
-  // - Padding All: 24px (actually DESIGN.md says 20px, let's use 20px)
-  // - Corner Radius: 12px
+  // - Padding All: 20px
+  // - Corner Radius: 4px (Weathered Radius)
   // - Border: 1px Solid Border Default/Subtle
   
-  const baseClasses = 'flex flex-col bg-bg-surface border border-border-default rounded-lg p-5 gap-3';
+  const baseClasses = 'flex flex-col bg-bg-surface border border-border-default rounded-sm p-5 gap-3';
   
   // L-002: no box-shadow. Elevation is border weight + surface step only.
   const elevationClasses = {

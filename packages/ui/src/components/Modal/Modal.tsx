@@ -32,7 +32,7 @@ export function Modal({
 
       {/* Modal Dialog Box */}
       <div
-            className={`relative z-[301] w-full max-w-lg overflow-hidden rounded-xl border border-border-default bg-bg-elevated p-mds-container-lg flex flex-col gap-mds-gap-group ${className}`}
+            className={`relative z-[301] w-full max-w-lg overflow-hidden rounded-sm border border-border-default bg-bg-elevated p-mds-container-lg flex flex-col gap-mds-gap-group ${className}`}
         role="dialog"
         aria-modal="true"
       >
@@ -41,7 +41,7 @@ export function Modal({
             <h3 className="text-lg font-semibold text-text-primary">{title}</h3>
             <button
               onClick={onClose}
-                className="rounded-md p-mds-element-py text-text-muted hover:bg-bg-hover hover:text-text-primary focus:outline-none focus:ring-2 focus:ring-accent"
+                className="inline-flex items-center justify-center min-h-10 min-w-10 rounded-sm p-mds-element-py text-text-muted hover:bg-bg-hover hover:text-text-primary focus:outline-none focus:ring-2 focus:ring-accent"
               aria-label="Close modal"
             >
               ✕

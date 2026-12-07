@@ -22,9 +22,9 @@ export function SpecimenShell({ active = 'specimen', children }: SpecimenShellPr
     <div className="min-h-screen bg-[var(--color-fd-background)] text-[var(--color-fd-foreground)] font-sans-ui selection:bg-[var(--mds-color-brand-primary)] selection:text-[var(--color-fd-primary-foreground)]">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-[56px] pt-6 sm:pt-[34px]">
         {/* Top strip: magazine issue line, left aligned */}
-        <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-[var(--color-fd-border)] pb-[11px]">
-          <Link href="/" className="flex items-baseline gap-3.5 no-underline group">
-            <span className="font-mono text-2xs tracking-wider text-[var(--mds-color-brand-primary)] font-semibold">
+        <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[var(--color-fd-border)] pb-[11px]">
+          <Link href="/" className="inline-flex items-baseline gap-3 min-h-10 pt-2 no-underline group">
+            <span className="font-mono text-xs-tight tracking-wider text-[var(--mds-color-brand-primary)] font-semibold">
               ED. 04
             </span>
             <span className="text-xs-tight tracking-wide text-[var(--mds-color-text-secondary)] group-hover:text-[var(--color-fd-foreground)] transition-colors">
@@ -32,7 +32,7 @@ export function SpecimenShell({ active = 'specimen', children }: SpecimenShellPr
             </span>
           </Link>
 
-          <nav aria-label="Primary periodical navigation" className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs-tight">
+          <nav aria-label="Primary periodical navigation" className="flex flex-wrap items-center gap-1 sm:gap-3 text-xs-tight">
             {NAV_ITEMS.map((item) => {
               const isActive = item.key === active;
               return (
@@ -42,15 +42,15 @@ export function SpecimenShell({ active = 'specimen', children }: SpecimenShellPr
                   aria-current={isActive ? 'page' : undefined}
                   className={
                     isActive
-                      ? 'font-semibold text-[var(--color-fd-foreground)] no-underline'
-                      : 'text-[var(--mds-color-text-secondary)] hover:text-[var(--color-fd-foreground)] no-underline transition-colors'
+                      ? 'inline-flex items-center min-h-10 px-2 font-semibold text-[var(--color-fd-foreground)] no-underline'
+                      : 'inline-flex items-center min-h-10 px-2 text-[var(--mds-color-text-secondary)] hover:text-[var(--color-fd-foreground)] no-underline transition-colors'
                   }
                 >
                   {item.label}
                 </Link>
               );
             })}
-            <span className="text-[var(--color-fd-border)]" aria-hidden="true">
+            <span className="text-[var(--color-fd-border)] px-1" aria-hidden="true">
               |
             </span>
             <NightEditionToggle />
@@ -66,7 +66,7 @@ export function SpecimenShell({ active = 'specimen', children }: SpecimenShellPr
         >
           <div className="grid grid-cols-1 md:grid-cols-[1.3fr_1fr_1fr] gap-8 md:gap-9 pb-4">
             <div>
-              <h4 className="font-mono text-3xs tracking-label uppercase text-[var(--color-fd-muted-foreground)] mb-2 font-semibold">
+              <h4 className="font-mono text-xs-tight tracking-label uppercase text-[var(--color-fd-muted-foreground)] mb-2 font-semibold">
                 Colophon
               </h4>
               <p className="text-xs-tight leading-[1.65] text-[var(--mds-color-text-secondary)] m-0 break-keep">
@@ -75,7 +75,7 @@ export function SpecimenShell({ active = 'specimen', children }: SpecimenShellPr
               </p>
             </div>
             <div>
-              <h4 className="font-mono text-3xs tracking-label uppercase text-[var(--color-fd-muted-foreground)] mb-2 font-semibold">
+              <h4 className="font-mono text-xs-tight tracking-label uppercase text-[var(--color-fd-muted-foreground)] mb-2 font-semibold">
                 Correspondence
               </h4>
               <p className="text-xs-tight leading-[1.65] text-[var(--mds-color-text-secondary)] m-0 break-keep">
@@ -97,7 +97,7 @@ export function SpecimenShell({ active = 'specimen', children }: SpecimenShellPr
               </p>
             </div>
             <div>
-              <h4 className="font-mono text-3xs tracking-label uppercase text-[var(--color-fd-muted-foreground)] mb-2 font-semibold">
+              <h4 className="font-mono text-xs-tight tracking-label uppercase text-[var(--color-fd-muted-foreground)] mb-2 font-semibold">
                 Next edition
               </h4>
               <p className="text-xs-tight leading-[1.65] text-[var(--mds-color-text-secondary)] m-0 break-keep">
@@ -112,7 +112,7 @@ export function SpecimenShell({ active = 'specimen', children }: SpecimenShellPr
             </div>
           </div>
 
-          <div className="flex flex-wrap justify-between gap-2 font-mono text-3xs tracking-wider text-[var(--color-fd-muted-foreground)] pb-4">
+          <div className="flex flex-wrap justify-between gap-2 font-mono text-xs-tight tracking-wider text-[var(--color-fd-muted-foreground)] pb-4">
             <span>MINDULLE SPECIMEN — ED. 04</span>
             <span>DESIGN.SONAGI.SPACE</span>
           </div>

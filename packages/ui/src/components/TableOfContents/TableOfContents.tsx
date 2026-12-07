@@ -23,7 +23,7 @@ export interface TableOfContentsProps extends Omit<React.HTMLAttributes<HTMLElem
 
 /**
  * TableOfContents — 문헌형 목차 (Figma: Navigation/TableOfContents)
- * radius 12px, 패딩 16px, 항목 높이 28px, 활성 항목은 골드 보더/텍스트.
+ * radius 4px, 패딩 16px, 항목 높이 28px, 활성 항목은 골드 보더/텍스트.
  */
 export function TableOfContents({
   title = 'Table of Contents',
@@ -35,7 +35,7 @@ export function TableOfContents({
 }: TableOfContentsProps) {
   const classes = [
     'flex flex-col gap-4 p-4 w-full',
-    'bg-bg-surface border border-border-default rounded-lg',
+    'bg-bg-surface border border-border-default rounded-sm',
     className,
   ]
     .filter(Boolean)
