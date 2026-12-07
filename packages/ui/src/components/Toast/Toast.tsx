@@ -26,7 +26,7 @@ export const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
     };
 
     return (
-      <div ref={ref} className={`flex items-start justify-between w-full max-w-sm p-4 rounded-xl border ${typeClasses[type]} ${className}`} {...props}>
+      <div ref={ref} className={`flex items-start justify-between w-full max-w-sm p-4 rounded-sm border ${typeClasses[type]} ${className}`} {...props}>
         <div className="flex items-start gap-3">
           {/* 심플 상태 인디케이터 (원) */}
           <div className={`mt-1 shrink-0 w-2.5 h-2.5 rounded-full bg-current ${iconColors[type]}`} />
@@ -37,7 +37,7 @@ export const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
           </div>
         </div>
         {onClose && (
-          <button onClick={onClose} className="text-text-muted hover:text-text-primary ml-4 shrink-0 transition-colors">
+          <button onClick={onClose} className="inline-flex items-center justify-center min-h-10 min-w-10 rounded-sm text-text-muted hover:text-text-primary ml-2 shrink-0 transition-colors">
             ✕
           </button>
         )}

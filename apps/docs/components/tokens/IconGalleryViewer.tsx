@@ -40,7 +40,7 @@ export function IconGalleryViewer() {
           placeholder="아이콘 이름 또는 용도 검색..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full h-10 pl-9 pr-4 rounded-md border border-fd-border bg-fd-secondary/30 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary/30"
+          className="w-full h-10 pl-9 pr-4 rounded-sm border border-fd-border bg-fd-secondary/30 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary/30"
         />
         <Search className="absolute left-3 top-2.5 size-4 text-fd-muted-foreground" />
       </div>
@@ -57,15 +57,15 @@ export function IconGalleryViewer() {
               key={icon.name}
               type="button"
               onClick={() => handleCopy(icon.name)}
-              className="flex flex-col items-center p-4 rounded-lg border border-fd-border bg-fd-card hover:border-brand-primary/50 hover:bg-fd-accent/20 transition-all text-left group relative"
+              className="flex flex-col items-center p-4 rounded-sm border border-fd-border bg-fd-card hover:border-brand-primary/50 hover:bg-fd-accent/20 transition-colors text-left group relative"
             >
-              <div className="p-3 rounded-md bg-fd-muted/30 mb-2 group-hover:scale-110 transition-transform">
+              <div className="p-3 rounded-sm bg-fd-muted/30 mb-2">
                 <IconComponent size={28} className="text-fd-foreground" strokeWidth={2} />
               </div>
               <span className="font-mono text-xs font-semibold text-fd-foreground text-center">
                 {icon.name}
               </span>
-              <span className="text-2xs text-fd-muted-foreground text-center mt-1">
+              <span className="text-xs text-fd-muted-foreground text-center mt-1">
                 {icon.desc}
               </span>
 

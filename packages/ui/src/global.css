@@ -73,7 +73,7 @@ body {
 .sng-card {
   background-color: var(--mds-color-bg-surface);
   border: 1px solid var(--mds-color-border-default);
-  border-radius: var(--mds-radius-lg);
+  border-radius: var(--mds-radius-sm);
   padding: var(--mds-spacing-5);
   box-sizing: border-box;
 }
@@ -199,7 +199,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: var(--mds-spacing-2);
-  border-radius: var(--mds-radius-md);
+  border-radius: var(--mds-radius-sm);
   user-select: none;
 }
 
@@ -238,7 +238,7 @@ body {
 
 .sng-ai-skeleton {
   background-color: var(--mds-color-bg-surface);
-  border-radius: var(--mds-radius-md);
+  border-radius: var(--mds-radius-sm);
   position: relative;
   overflow: hidden;
 }
@@ -267,7 +267,7 @@ body {
   border: 1px dashed var(--mds-color-state-warning);
   background-color: var(--mds-color-state-warning-bg);
   padding: 16px;
-  border-radius: var(--mds-radius-md);
+  border-radius: var(--mds-radius-sm);
   display: flex;
   align-items: center;
   gap: 12px;

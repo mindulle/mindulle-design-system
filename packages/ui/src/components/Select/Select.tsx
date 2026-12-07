@@ -12,7 +12,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
   ({ error = false, label, description, placeholder, className = '', disabled, children, defaultValue = "", ...props }, ref) => {
     
     // Input과 동일한 Tailwind 클래스 적용
-    const baseClasses = 'flex w-full items-center font-sans text-sm h-10 px-3 rounded-md border bg-bg-elevated text-text-primary transition-[color,background-color,border-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-bg-base disabled:text-text-disabled disabled:border-border-subtle appearance-none';
+    const baseClasses = 'flex w-full items-center font-sans text-sm h-10 px-3 rounded-sm border bg-bg-elevated text-text-primary transition-[color,background-color,border-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-bg-base disabled:text-text-disabled disabled:border-border-subtle appearance-none';
     const stateClasses = error
       ? 'border-state-danger focus-visible:border-state-danger focus-visible:ring-state-danger/30'
       : 'border-border-default focus-visible:border-brand-accent focus-visible:ring-brand-accent/30';
