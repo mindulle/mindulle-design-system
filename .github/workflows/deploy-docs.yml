@@ -1,0 +1,68 @@
+name: Deploy Docs
+
+# design.sonagi.space(Cloudflare Pages 프로젝트 `sonagi-design-system`)에
+# apps/docs 정적 export(apps/docs/out)를 배포한다.
+#
+# 배경: apps/portal 은 archive/portal 브랜치로 옮겨졌고(f12a3fb),
+# 함께 쓰이던 deploy-portal.yml 도 삭제되어 main 푸시의 자동 배포가 끊겼다.
+# 이 워크플로는 portal 빌드/복사 단계 없이 docs 만 배포한다.
+#
+# 경로 필터는 두지 않는다. docs 출력은 packages/{tokens,ui,icons} 에 의존하므로
+# 앱 디렉터리만 필터링하면 토큰/컴포넌트 변경이 배포에서 누락된다.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# production 배포는 취소하지 않고 순차 처리한다. 중간 취소는 업로드가
+# 반쯤 끝난 배포를 남길 수 있다.
+concurrency:
+  group: deploy-docs-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and Deploy to Cloudflare Pages
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+          registry-url: 'https://npm.pkg.github.com'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build tokens (prerequisite for UI/docs build)
+        run: pnpm --filter @mindulle/tokens build
+
+      - name: Build workspace (Tokens, UI & Docs)
+        run: pnpm run build
+
+      - name: Verify static export
+        run: test -f apps/docs/out/index.html
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4'
+          # `--branch main` 은 production 배포를 의미한다. 프로젝트의
+          # production 브랜치와 다르면 preview 로 올라가 라이브가 갱신되지 않는다.
+          command: pages deploy apps/docs/out --project-name sonagi-design-system --branch main
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
