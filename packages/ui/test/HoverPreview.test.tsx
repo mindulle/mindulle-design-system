@@ -116,4 +116,22 @@ describe('HoverPreview', () => {
 
     expect(mockFetchNote).toHaveBeenCalledWith('design-token');
   });
+
+  it('키보드 focus 후 300ms가 지나면 프리뷰가 나타나고 blur 시 사라진다', async () => {
+    renderHoverPreview();
+    const link = screen.getByRole('link');
+
+    fireEvent.focus(link);
+    await act(async () => {
+      vi.advanceTimersByTime(300);
+      await Promise.resolve();
+    });
+
+    const tooltip = screen.getByRole('tooltip');
+    expect(tooltip).toHaveTextContent(mockNote.title);
+    expect(tooltip).toHaveTextContent(mockNote.excerpt);
+
+    fireEvent.blur(link, { relatedTarget: null });
+    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+  });
 });

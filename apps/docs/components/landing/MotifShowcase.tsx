@@ -142,7 +142,7 @@ export function MotifShowcase() {
     <div className="w-full my-16 text-left">
       {/* Section Title */}
       <div className="mb-8 flex flex-col items-center text-center">
-        <span className="text-2xs font-mono font-bold uppercase tracking-widest text-brand-primary mb-1">
+        <span className="text-xs-tight font-mono font-bold uppercase tracking-widest text-brand-primary mb-1">
           MDS-28 GRAPHIC MOTIF SYSTEM
         </span>
         <h2 className="font-cinematic text-2xl sm:text-3xl font-bold tracking-tight">
@@ -173,7 +173,7 @@ export function MotifShowcase() {
                   <span className="font-mono text-xs font-bold text-brand-primary">
                     {motif.num} / {motif.name.toUpperCase()}
                   </span>
-                  <span className="text-2xs font-mono font-semibold px-2 py-0.5 rounded bg-fd-muted text-fd-foreground border border-fd-border">
+                  <span className="text-xs-tight font-mono font-semibold px-2 py-0.5 rounded-sm bg-fd-muted text-fd-foreground border border-fd-border">
                     {motif.role}
                   </span>
                 </div>
@@ -189,7 +189,7 @@ export function MotifShowcase() {
                 </p>
               </div>
 
-              <div className="pt-4 mt-4 border-t border-fd-border/70 text-2xs font-mono text-fd-muted-foreground flex items-center justify-between">
+              <div className="pt-4 mt-4 border-t border-fd-border/70 text-xs-tight font-mono text-fd-muted-foreground flex items-center justify-between">
                 <span>적용: {motif.usage.split(',')[0]}</span>
                 <span className="text-brand-primary font-bold">확인 →</span>
               </div>
@@ -201,7 +201,7 @@ export function MotifShowcase() {
       {/* Detail Showcase Callout */}
       <div className="mt-6 p-5 rounded-sm border-2 border-fd-border bg-fd-card/90 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded bg-brand-primary/10 border border-brand-primary/20 text-brand-primary">
+          <div className="p-2.5 rounded-sm bg-brand-primary/10 border border-brand-primary/20 text-brand-primary">
             <Compass className="size-5" />
           </div>
           <div>
@@ -215,7 +215,7 @@ export function MotifShowcase() {
         </div>
         <Link
           href="/docs/foundations/motifs"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-brand-primary text-text-inverse text-xs font-bold font-mono hover:bg-brand-primary-hover transition-colors shrink-0"
+          className="inline-flex items-center min-h-10 gap-1.5 px-4 py-2 rounded-sm bg-brand-primary text-text-inverse text-xs font-bold font-mono hover:bg-brand-primary-hover transition-colors shrink-0"
         >
           <span>모티프 규격 문서 보기</span>
           <ArrowUpRight className="size-3.5" />

@@ -34,7 +34,7 @@ export function NightEditionToggle() {
       type="button"
       onClick={toggle}
       aria-pressed={mounted ? isNight : undefined}
-      className="inline-flex items-center min-h-10 px-2 font-mono text-xs-tight tracking-wider uppercase text-[var(--color-fd-muted-foreground)] hover:text-[var(--mds-color-brand-primary)] transition-colors cursor-pointer bg-transparent border-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mds-color-brand-primary)] whitespace-nowrap"
+      className="inline-flex items-center min-h-10 px-2 rounded-sm font-mono text-xs-tight tracking-wider uppercase text-[var(--color-fd-muted-foreground)] hover:text-[var(--mds-color-brand-primary)] transition-colors cursor-pointer bg-transparent border-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mds-color-brand-primary)] whitespace-nowrap"
     >
       {mounted ? (isNight ? '주간판 · Day' : '야간판 · Night') : '야간판 · Night'}
     </button>

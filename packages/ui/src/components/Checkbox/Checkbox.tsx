@@ -18,7 +18,7 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
     }, [ref, indeterminate]);
 
     const checkboxClass = [
-      'sng-checkbox peer appearance-none w-[18px] h-[18px] shrink-0 rounded-[4px] border-2 border-border-default bg-bg-elevated transition-colors duration-150 cursor-pointer',
+      'sng-checkbox peer appearance-none w-[18px] h-[18px] shrink-0 rounded-sm border-2 border-border-default bg-bg-elevated transition-colors duration-150 cursor-pointer',
       'hover:border-border-strong',
       'checked:bg-brand-primary checked:border-brand-primary',
       'indeterminate:bg-brand-primary indeterminate:border-brand-primary',

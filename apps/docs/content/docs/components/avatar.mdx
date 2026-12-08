@@ -11,11 +11,13 @@ archetype: component
 
 ## Props 명세
 
-| Prop | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 아바타 크기 (32px, 40px, 56px) |
-| `src` | `string` | — | 이미지 리소스 URL |
-| `initials` | `string` | `'?'` | 이미지 부재 시 대체 이니셜 (최대 2자) |
+| Prop       | Type                   | Default | Description                           |
+| :--------- | :--------------------- | :------ | :------------------------------------ |
+| `size`     | `'sm' \| 'md' \| 'lg'` | `'md'`  | 아바타 크기 (32px, 40px, 56px)        |
+| `src`      | `string`               | —       | 이미지 리소스 URL                     |
+| `initials` | `string`               | `'?'`   | 이미지 부재 시 대체 이니셜 (최대 2자) |
+
+> 프레임은 `border-subtle` 1px 헤어라인입니다(`avatar` 예외). 2px 스템은 버튼·입력·카드에 적용됩니다.
 
 ## 접근성
 

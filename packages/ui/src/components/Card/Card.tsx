@@ -17,15 +17,14 @@ export function Card({
   // Figma v3 Hand-off Spec for Cards:
   // - Padding All: 20px
   // - Corner Radius: 4px (Weathered Radius)
-  // - Border: 1px Solid Border Default/Subtle
+  // - Border: 2px Solid Stem (L-002)
+  const baseClasses = 'flex flex-col bg-bg-surface border-2 border-border-default rounded-sm p-5 gap-3';
   
-  const baseClasses = 'flex flex-col bg-bg-surface border border-border-default rounded-sm p-5 gap-3';
-  
-  // L-002: no box-shadow. Elevation is border weight + surface step only.
+  // L-002: no box-shadow. Elevation is border contrast + surface step only.
   const elevationClasses = {
     flat: 'bg-bg-base border-border-subtle',
     raised: 'bg-bg-surface border-border-default',
-    floating: 'bg-bg-elevated border-border-strong border-2',
+    floating: 'bg-bg-elevated border-border-strong',
   };
 
   const clickableClasses = clickable

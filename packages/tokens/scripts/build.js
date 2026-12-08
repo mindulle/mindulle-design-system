@@ -89,12 +89,26 @@ function extractTokens(node, pathArray = [], result = {}) {
 
 const legacyAliasKeys = new Set();
 
+function withBgCompatAliases(tokensDict) {
+  const expanded = {};
+  for (const [key, val] of Object.entries(tokensDict)) {
+    expanded[key] = val;
+    // Compatibility CSS alias for consumers still referencing --mds-color-bg-*
+    if (key.startsWith('--mds-color-background-')) {
+      expanded[key.replace('--mds-color-background-', '--mds-color-bg-')] = `var(${key})`;
+    }
+  }
+  return expanded;
+}
+
 function generateCssBlock(selector, tokensDict) {
   if (Object.keys(tokensDict).length === 0) return '';
   let css = `${selector} {\n`;
   for (const [key, val] of Object.entries(tokensDict)) {
     css += `  ${key}: ${val};\n`;
-    if (key.startsWith('--mds-')) legacyAliasKeys.add(key);
+    if (key.startsWith('--mds-') && !key.startsWith('--mds-color-bg-')) {
+      legacyAliasKeys.add(key);
+    }
   }
   css += `}\n\n`;
   return css;
@@ -148,12 +162,12 @@ function build() {
     cssOutput += generateCssBlock(':root', typoAndLayoutTokens);
 
     cssOutput += `/* --- Semantic Tokens (MDS Core) --- */\n`;
-    cssOutput += generateCssBlock(':root, [data-theme="light"], [data-theme="sonagi-core"], [data-theme="mindulle"], [data-theme="mds"]', lightTokens);
-    cssOutput += generateCssBlock('[data-theme="dark"]', darkTokens);
+    cssOutput += generateCssBlock(':root, [data-theme="light"], [data-theme="sonagi-core"], [data-theme="mindulle"], [data-theme="mds"]', withBgCompatAliases(lightTokens));
+    cssOutput += generateCssBlock('[data-theme="dark"]', withBgCompatAliases(darkTokens));
     cssOutput += `@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) {\n`;
-    for (const [key, val] of Object.entries(darkTokens)) {
+    for (const [key, val] of Object.entries(withBgCompatAliases(darkTokens))) {
       cssOutput += `    ${key}: ${val};\n`;
-      if (key.startsWith('--mds-')) legacyAliasKeys.add(key);
+      if (key.startsWith('--mds-') && !key.startsWith('--mds-color-bg-')) legacyAliasKeys.add(key);
     }
     cssOutput += `  }\n}\n\n`;
   }
@@ -170,18 +184,18 @@ function build() {
     const surfData = JSON.parse(fs.readFileSync(SURFACES_SRC, 'utf8'));
     for (const [name, cfg] of Object.entries(surfData.surface || {})) {
       if (cfg.light) {
-        const lt = extractTokens({ semantic: { light: cfg.light } });
+        const lt = withBgCompatAliases(extractTokens({ semantic: { light: cfg.light } }));
         cssOutput += `/* --- Surface Scope: ${name} (light) --- */\n`;
         cssOutput += generateCssBlock(`[data-surface="${name}"]`, lt);
       }
       if (cfg.dark) {
-        const dt = extractTokens({ semantic: { dark: cfg.dark } });
+        const dt = withBgCompatAliases(extractTokens({ semantic: { dark: cfg.dark } }));
         cssOutput += `/* --- Surface Scope: ${name} (dark) --- */\n`;
         cssOutput += generateCssBlock(`[data-theme="dark"] [data-surface="${name}"], [data-theme="dark"][data-surface="${name}"]`, dt);
         cssOutput += `@media (prefers-color-scheme: dark) {\n  [data-surface="${name}"]:not([data-theme="light"]) {\n`;
         for (const [k, v] of Object.entries(dt)) {
           cssOutput += `    ${k}: ${v};\n`;
-          if (k.startsWith('--mds-')) legacyAliasKeys.add(k);
+          if (k.startsWith('--mds-') && !k.startsWith('--mds-color-bg-')) legacyAliasKeys.add(k);
         }
         cssOutput += `  }\n}\n\n`;
       }

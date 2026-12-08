@@ -18,16 +18,17 @@ export function BrandShowcase() {
   const isDark = previewTheme === 'dark';
 
   return (
-    <div data-audit-block="specimen" className="w-full my-8 rounded-xl border border-fd-border bg-fd-card overflow-hidden not-prose">
+    <div data-audit-block="specimen" className="w-full my-8 rounded-sm border-2 border-fd-border bg-fd-card overflow-hidden not-prose">
       {/* 1. Header Toolbar */}
       <div className="flex flex-wrap items-center justify-between border-b border-fd-border bg-fd-muted/30 px-4 py-3 gap-2">
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <button
+            type="button"
             onClick={() => setActiveTab('masthead')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md transition-all break-keep ${
+            className={`inline-flex items-center min-h-10 gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-sm border transition-all break-keep ${
               activeTab === 'masthead'
-                ? 'bg-fd-background text-fd-foreground shadow-xs'
-                : 'text-fd-muted-foreground hover:text-fd-foreground'
+                ? 'bg-fd-background text-fd-foreground border-brand-primary'
+                : 'border-transparent text-fd-muted-foreground hover:text-fd-foreground'
             }`}
           >
             <Newspaper size={14} className="text-brand-primary shrink-0" />
@@ -35,11 +36,12 @@ export function BrandShowcase() {
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('optical')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md transition-all break-keep ${
+            className={`inline-flex items-center min-h-10 gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-sm border transition-all break-keep ${
               activeTab === 'optical'
-                ? 'bg-fd-background text-fd-foreground shadow-xs'
-                : 'text-fd-muted-foreground hover:text-fd-foreground'
+                ? 'bg-fd-background text-fd-foreground border-brand-primary'
+                : 'border-transparent text-fd-muted-foreground hover:text-fd-foreground'
             }`}
           >
             <ZoomIn size={14} className="text-brand-primary shrink-0" />
@@ -47,11 +49,12 @@ export function BrandShowcase() {
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('motifs')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md transition-all break-keep ${
+            className={`inline-flex items-center min-h-10 gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-sm border transition-all break-keep ${
               activeTab === 'motifs'
-                ? 'bg-fd-background text-fd-foreground shadow-xs'
-                : 'text-fd-muted-foreground hover:text-fd-foreground'
+                ? 'bg-fd-background text-fd-foreground border-brand-primary'
+                : 'border-transparent text-fd-muted-foreground hover:text-fd-foreground'
             }`}
           >
             <Feather size={14} className="text-brand-primary shrink-0" />
@@ -59,11 +62,12 @@ export function BrandShowcase() {
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('constitution')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md transition-all break-keep ${
+            className={`inline-flex items-center min-h-10 gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-sm border transition-all break-keep ${
               activeTab === 'constitution'
-                ? 'bg-fd-background text-fd-foreground shadow-xs'
-                : 'text-fd-muted-foreground hover:text-fd-foreground'
+                ? 'bg-fd-background text-fd-foreground border-brand-primary'
+                : 'border-transparent text-fd-muted-foreground hover:text-fd-foreground'
             }`}
           >
             <Sparkles size={14} className="text-brand-primary shrink-0" />
@@ -73,19 +77,25 @@ export function BrandShowcase() {
 
         {/* Theme toggle for live preview */}
         <div className="flex items-center gap-2">
-          <div className="flex items-center rounded-lg border border-fd-border bg-fd-background p-0.5 text-xs">
+          <div className="flex items-center rounded-sm border border-fd-border bg-fd-background p-0.5 text-xs">
             <button
+              type="button"
               onClick={() => setPreviewTheme('light')}
-              className={`px-2.5 py-1 rounded-md font-medium transition-colors break-keep ${
-                !isDark ? 'bg-brand-primary/15 text-brand-primary font-bold' : 'text-fd-muted-foreground'
+              className={`inline-flex items-center min-h-10 px-2.5 py-1 rounded-sm border font-medium transition-colors break-keep ${
+                !isDark
+                  ? 'bg-fd-card text-brand-primary font-bold border-brand-primary'
+                  : 'border-transparent text-fd-muted-foreground'
               }`}
             >
               미색 신문지
             </button>
             <button
+              type="button"
               onClick={() => setPreviewTheme('dark')}
-              className={`px-2.5 py-1 rounded-md font-medium transition-colors break-keep ${
-                isDark ? 'bg-brand-primary/15 text-brand-primary font-bold' : 'text-fd-muted-foreground'
+              className={`inline-flex items-center min-h-10 px-2.5 py-1 rounded-sm border font-medium transition-colors break-keep ${
+                isDark
+                  ? 'bg-fd-card text-brand-primary font-bold border-brand-primary'
+                  : 'border-transparent text-fd-muted-foreground'
               }`}
             >
               아카이벌 다크
@@ -102,13 +112,14 @@ export function BrandShowcase() {
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-fd-muted-foreground">
               <span className="font-mono break-all">assets/svg/lockups/mindulle-garden-masthead.svg (800×180)</span>
               <button
+                type="button"
                 onClick={() =>
                   copyCode(
                     `<GazetteMasthead vol="VOL. 01" issue="ISSUE 01" />`,
                     'masthead-code'
                   )
                 }
-                className="inline-flex items-center gap-1 text-xs hover:text-brand-primary transition-colors break-keep shrink-0"
+                className="inline-flex items-center min-h-10 px-2.5 rounded-sm border border-fd-border gap-1 text-xs hover:border-brand-primary hover:text-brand-primary transition-colors break-keep shrink-0"
               >
                 {copiedText === 'masthead-code' ? (
                   <>
@@ -126,7 +137,7 @@ export function BrandShowcase() {
 
             {/* Live Masthead Rendering Container */}
             <div
-              className={`w-full min-h-[210px] rounded-lg border transition-all p-6 sm:p-8 flex flex-col items-center justify-center overflow-hidden ${
+              className={`w-full min-h-[210px] rounded-sm border transition-all p-6 sm:p-8 flex flex-col items-center justify-center overflow-hidden ${
                 !isDark
                   ? 'bg-paper border-paper-line text-ink'
                   : 'bg-ink-deep border-ink-soft text-paper-soft'
@@ -146,7 +157,7 @@ export function BrandShowcase() {
 
               {/* Meta Line */}
               <div
-                className="w-full py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-3xs sm:text-xs font-mono uppercase tracking-widest"
+                className="w-full py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs-tight font-mono uppercase tracking-widest"
                 style={{ color: !isDark ? '#57534E' : '#B8B0A8' }}
               >
                 <span className="shrink-0">VOL. 01 • ISSUE 01</span>
@@ -225,8 +236,9 @@ export function BrandShowcase() {
                 {[1, 2, 4].map((scale) => (
                   <button
                     key={scale}
+                    type="button"
                     onClick={() => setZoomLevel(scale)}
-                    className={`px-2 py-1 text-xs font-mono rounded border transition-colors whitespace-nowrap ${
+                    className={`inline-flex items-center min-h-10 px-3 py-1 text-xs font-mono rounded-sm border transition-colors whitespace-nowrap ${
                       zoomLevel === scale
                         ? 'bg-brand-primary/10 border-brand-primary/40 text-brand-primary font-bold'
                         : 'border-fd-border text-fd-muted-foreground hover:bg-fd-accent'
@@ -240,16 +252,16 @@ export function BrandShowcase() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {/* 16px Favicon */}
-              <div className="p-4 rounded-lg border border-fd-border bg-fd-background flex flex-col items-center justify-between gap-3 overflow-hidden">
-                <div className="w-full flex justify-between items-center gap-2 text-2xs font-mono border-b border-fd-border pb-2">
+              <div className="p-4 rounded-sm border border-fd-border bg-fd-background flex flex-col items-center justify-between gap-3 overflow-hidden">
+                <div className="w-full flex justify-between items-center gap-2 text-xs-tight font-mono border-b border-fd-border pb-2">
                   <span className="font-bold text-brand-primary whitespace-nowrap">16px</span>
-                  <span className="text-3xs text-fd-muted-foreground whitespace-nowrap shrink-0">극소형 탭</span>
+                  <span className="text-xs-tight text-fd-muted-foreground whitespace-nowrap shrink-0">극소형 탭</span>
                 </div>
-                <div className="w-full h-36 rounded-md overflow-hidden flex items-center justify-center border border-fd-border/60"
+                <div className="w-full h-36 rounded-sm overflow-hidden flex items-center justify-center border border-fd-border/60"
                   style={{ backgroundColor: !isDark ? '#FBF9F5' : '#12100E' }}
                 >
                   <div
-                    className="p-3 rounded flex items-center justify-center transition-transform origin-center"
+                    className="p-3 rounded-sm flex items-center justify-center transition-transform origin-center"
                     style={{ transform: `scale(${zoomLevel})` }}
                   >
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -262,22 +274,22 @@ export function BrandShowcase() {
                     </svg>
                   </div>
                 </div>
-                <p className="text-2xs text-fd-muted-foreground text-center break-keep">
+                <p className="text-xs-tight text-fd-muted-foreground text-center break-keep">
                   2px 기둥 + 3가닥 깃털 (16px 힌팅)
                 </p>
               </div>
 
               {/* 32px Favicon */}
-              <div className="p-4 rounded-lg border border-fd-border bg-fd-background flex flex-col items-center justify-between gap-3 overflow-hidden">
-                <div className="w-full flex justify-between items-center gap-2 text-2xs font-mono border-b border-fd-border pb-2">
+              <div className="p-4 rounded-sm border border-fd-border bg-fd-background flex flex-col items-center justify-between gap-3 overflow-hidden">
+                <div className="w-full flex justify-between items-center gap-2 text-xs-tight font-mono border-b border-fd-border pb-2">
                   <span className="font-bold text-brand-primary whitespace-nowrap">32px</span>
-                  <span className="text-3xs text-fd-muted-foreground whitespace-nowrap shrink-0">표준 파비콘</span>
+                  <span className="text-xs-tight text-fd-muted-foreground whitespace-nowrap shrink-0">표준 파비콘</span>
                 </div>
-                <div className="w-full h-36 rounded-md overflow-hidden flex items-center justify-center border border-fd-border/60"
+                <div className="w-full h-36 rounded-sm overflow-hidden flex items-center justify-center border border-fd-border/60"
                   style={{ backgroundColor: !isDark ? '#FBF9F5' : '#12100E' }}
                 >
                   <div
-                    className="p-3 rounded flex items-center justify-center transition-transform origin-center"
+                    className="p-3 rounded-sm flex items-center justify-center transition-transform origin-center"
                     style={{ transform: `scale(${zoomLevel})` }}
                   >
                     <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
@@ -293,22 +305,22 @@ export function BrandShowcase() {
                     </svg>
                   </div>
                 </div>
-                <p className="text-2xs text-fd-muted-foreground text-center break-keep">
+                <p className="text-xs-tight text-fd-muted-foreground text-center break-keep">
                   5방향 깃털 낙하산 + 2px 대 + 골드 씨앗
                 </p>
               </div>
 
               {/* 64px Responsive Favicon */}
-              <div className="p-4 rounded-lg border border-fd-border bg-fd-background flex flex-col items-center justify-between gap-3 overflow-hidden">
-                <div className="w-full flex justify-between items-center gap-2 text-2xs font-mono border-b border-fd-border pb-2">
+              <div className="p-4 rounded-sm border border-fd-border bg-fd-background flex flex-col items-center justify-between gap-3 overflow-hidden">
+                <div className="w-full flex justify-between items-center gap-2 text-xs-tight font-mono border-b border-fd-border pb-2">
                   <span className="font-bold text-brand-primary whitespace-nowrap">64px</span>
-                  <span className="text-3xs text-fd-muted-foreground whitespace-nowrap shrink-0">반응형 마스터</span>
+                  <span className="text-xs-tight text-fd-muted-foreground whitespace-nowrap shrink-0">반응형 마스터</span>
                 </div>
-                <div className="w-full h-36 rounded-md overflow-hidden flex items-center justify-center border border-fd-border/60"
+                <div className="w-full h-36 rounded-sm overflow-hidden flex items-center justify-center border border-fd-border/60"
                   style={{ backgroundColor: !isDark ? '#FBF9F5' : '#12100E' }}
                 >
                   <div
-                    className="p-2 rounded flex items-center justify-center transition-transform origin-center"
+                    className="p-2 rounded-sm flex items-center justify-center transition-transform origin-center"
                     style={{ transform: `scale(${zoomLevel})` }}
                   >
                     <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
@@ -328,22 +340,22 @@ export function BrandShowcase() {
                     </svg>
                   </div>
                 </div>
-                <p className="text-2xs text-fd-muted-foreground text-center break-keep">
+                <p className="text-xs-tight text-fd-muted-foreground text-center break-keep">
                   7방향 깃털 + 미세 골드 오라
                 </p>
               </div>
 
               {/* 120px Master Emblem */}
-              <div className="p-4 rounded-lg border border-fd-border bg-fd-background flex flex-col items-center justify-between gap-3 overflow-hidden">
-                <div className="w-full flex justify-between items-center gap-2 text-2xs font-mono border-b border-fd-border pb-2">
+              <div className="p-4 rounded-sm border border-fd-border bg-fd-background flex flex-col items-center justify-between gap-3 overflow-hidden">
+                <div className="w-full flex justify-between items-center gap-2 text-xs-tight font-mono border-b border-fd-border pb-2">
                   <span className="font-bold text-brand-primary whitespace-nowrap">120px</span>
-                  <span className="text-3xs text-fd-muted-foreground whitespace-nowrap shrink-0">마스터 심볼</span>
+                  <span className="text-xs-tight text-fd-muted-foreground whitespace-nowrap shrink-0">마스터 심볼</span>
                 </div>
-                <div className="w-full h-36 rounded-md overflow-hidden flex items-center justify-center border border-fd-border/60"
+                <div className="w-full h-36 rounded-sm overflow-hidden flex items-center justify-center border border-fd-border/60"
                   style={{ backgroundColor: !isDark ? '#FBF9F5' : '#12100E' }}
                 >
                   <div
-                    className="p-2 rounded flex items-center justify-center transition-transform origin-center"
+                    className="p-2 rounded-sm flex items-center justify-center transition-transform origin-center"
                     style={{ transform: `scale(${zoomLevel})` }}
                   >
                     <svg width="36" height="36" viewBox="0 0 120 120" fill="none">
@@ -363,7 +375,7 @@ export function BrandShowcase() {
                     </svg>
                   </div>
                 </div>
-                <p className="text-2xs text-fd-muted-foreground text-center break-keep">
+                <p className="text-xs-tight text-fd-muted-foreground text-center break-keep">
                   스튜디오 공식 마스터 홀씨 엠블럼
                 </p>
               </div>
@@ -381,14 +393,14 @@ export function BrandShowcase() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {/* Motif 1: Sprout */}
               <div
-                className="p-5 rounded-lg border flex flex-col items-center justify-between gap-3 text-center"
+                className="p-5 rounded-sm border flex flex-col items-center justify-between gap-3 text-center"
                 style={{
                   backgroundColor: !isDark ? '#FBF9F5' : '#12100E',
                   borderColor: !isDark ? '#E5E7EB' : '#2D2A27',
                   color: !isDark ? '#161616' : '#F7EEEC',
                 }}
               >
-                <span className="text-3xs font-mono uppercase tracking-wider text-brand-primary font-bold">
+                <span className="text-xs-tight font-mono uppercase tracking-wider text-brand-primary font-bold">
                   MOTIF 01 • SPROUT
                 </span>
                 <div className="p-3">
@@ -406,7 +418,7 @@ export function BrandShowcase() {
                   <h4 className="text-xs font-bold font-sans break-keep" style={{ color: !isDark ? '#161616' : '#F7EEEC' }}>
                     돌 틈의 싹
                   </h4>
-                  <p className="text-2xs mt-0.5 break-keep" style={{ color: !isDark ? '#57534E' : '#A8A29E' }}>
+                  <p className="text-xs-tight mt-0.5 break-keep" style={{ color: !isDark ? '#57534E' : '#A8A29E' }}>
                     2px 줄기와 떡잎 선화
                   </p>
                 </div>
@@ -414,14 +426,14 @@ export function BrandShowcase() {
 
               {/* Motif 2: Golden Seed */}
               <div
-                className="p-5 rounded-lg border flex flex-col items-center justify-between gap-3 text-center"
+                className="p-5 rounded-sm border flex flex-col items-center justify-between gap-3 text-center"
                 style={{
                   backgroundColor: !isDark ? '#FBF9F5' : '#12100E',
                   borderColor: !isDark ? '#E5E7EB' : '#2D2A27',
                   color: !isDark ? '#161616' : '#F7EEEC',
                 }}
               >
-                <span className="text-3xs font-mono uppercase tracking-wider text-brand-primary font-bold">
+                <span className="text-xs-tight font-mono uppercase tracking-wider text-brand-primary font-bold">
                   MOTIF 02 • SEED
                 </span>
                 <div className="p-3" style={{ color: !isDark ? '#9E5A03' : '#FFC837' }}>
@@ -436,7 +448,7 @@ export function BrandShowcase() {
                   <h4 className="text-xs font-bold font-sans break-keep" style={{ color: !isDark ? '#161616' : '#F7EEEC' }}>
                     생명력의 씨앗
                   </h4>
-                  <p className="text-2xs mt-0.5 break-keep" style={{ color: !isDark ? '#57534E' : '#A8A29E' }}>
+                  <p className="text-xs-tight mt-0.5 break-keep" style={{ color: !isDark ? '#57534E' : '#A8A29E' }}>
                     3방향 방사선 오르빗
                   </p>
                 </div>
@@ -444,14 +456,14 @@ export function BrandShowcase() {
 
               {/* Motif 3: Pappus */}
               <div
-                className="p-5 rounded-lg border flex flex-col items-center justify-between gap-3 text-center"
+                className="p-5 rounded-sm border flex flex-col items-center justify-between gap-3 text-center"
                 style={{
                   backgroundColor: !isDark ? '#FBF9F5' : '#12100E',
                   borderColor: !isDark ? '#E5E7EB' : '#2D2A27',
                   color: !isDark ? '#161616' : '#F7EEEC',
                 }}
               >
-                <span className="text-3xs font-mono uppercase tracking-wider text-brand-primary font-bold">
+                <span className="text-xs-tight font-mono uppercase tracking-wider text-brand-primary font-bold">
                   MOTIF 03 • PAPPUS
                 </span>
                 <div className="p-3">
@@ -465,7 +477,7 @@ export function BrandShowcase() {
                   <h4 className="text-xs font-bold font-sans break-keep" style={{ color: !isDark ? '#161616' : '#F7EEEC' }}>
                     비행하는 깃털 홀씨
                   </h4>
-                  <p className="text-2xs mt-0.5 break-keep" style={{ color: !isDark ? '#57534E' : '#A8A29E' }}>
+                  <p className="text-xs-tight mt-0.5 break-keep" style={{ color: !isDark ? '#57534E' : '#A8A29E' }}>
                     지혜와 도구의 확산
                   </p>
                 </div>
@@ -473,14 +485,14 @@ export function BrandShowcase() {
 
               {/* Motif 4: End Mark */}
               <div
-                className="p-5 rounded-lg border flex flex-col items-center justify-between gap-3 text-center"
+                className="p-5 rounded-sm border flex flex-col items-center justify-between gap-3 text-center"
                 style={{
                   backgroundColor: !isDark ? '#FBF9F5' : '#12100E',
                   borderColor: !isDark ? '#E5E7EB' : '#2D2A27',
                   color: !isDark ? '#161616' : '#F7EEEC',
                 }}
               >
-                <span className="text-3xs font-mono uppercase tracking-wider text-brand-primary font-bold">
+                <span className="text-xs-tight font-mono uppercase tracking-wider text-brand-primary font-bold">
                   MOTIF 04 • END MARK
                 </span>
                 <div className="p-3" style={{ color: !isDark ? '#9E5A03' : '#FFC837' }}>
@@ -495,7 +507,7 @@ export function BrandShowcase() {
                   <h4 className="text-xs font-bold font-sans break-keep" style={{ color: !isDark ? '#161616' : '#F7EEEC' }}>
                     기사 종결부호 ❦
                   </h4>
-                  <p className="text-2xs mt-0.5 break-keep" style={{ color: !isDark ? '#57534E' : '#A8A29E' }}>
+                  <p className="text-xs-tight mt-0.5 break-keep" style={{ color: !isDark ? '#57534E' : '#A8A29E' }}>
                     본문 끝에 놓이는 인쇄 부호
                   </p>
                 </div>
@@ -507,7 +519,7 @@ export function BrandShowcase() {
         {/* TAB 4: 85:15 Visual Constitution */}
         {activeTab === 'constitution' && (
           <div
-            className={`space-y-6 rounded-lg border p-5 transition-colors ${
+            className={`space-y-6 rounded-sm border p-5 transition-colors ${
               !isDark
                 ? 'bg-paper border-paper-line text-ink'
                 : 'bg-ink-deep border-ink-soft text-paper-soft'
@@ -536,7 +548,7 @@ export function BrandShowcase() {
             {/* Constitution Details Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div
-                className={`p-4 rounded-lg border space-y-2 ${
+                className={`p-4 rounded-sm border space-y-2 ${
                   !isDark ? 'bg-white border-paper-line' : 'bg-ink-panel border-ink-soft'
                 }`}
               >
@@ -562,7 +574,7 @@ export function BrandShowcase() {
               </div>
 
               <div
-                className={`p-4 rounded-lg border space-y-2 ${
+                className={`p-4 rounded-sm border space-y-2 ${
                   !isDark ? 'bg-white border-paper-line' : 'bg-ink-panel border-ink-soft'
                 }`}
               >

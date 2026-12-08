@@ -12,7 +12,7 @@
 body {
   font-family: var(--mds-font-sans);
   color: var(--mds-color-text-primary);
-  background-color: var(--mds-color-bg-base);
+  background-color: var(--mds-color-background-base);
 }
 
 /* Checkbox / Radio — Tailwind 유틸이 없는 소비 문맥에서도 UA 기본(파란) 스타일을 쓰지 않는다.
@@ -22,7 +22,7 @@ body {
   -webkit-appearance: none;
   appearance: none;
   accent-color: var(--mds-color-brand-primary);
-  background-color: var(--mds-color-bg-elevated);
+  background-color: var(--mds-color-background-elevated);
   border: 2px solid var(--mds-color-border-default);
   border-radius: 4px;
   cursor: pointer;
@@ -47,7 +47,7 @@ body {
 
 .sng-checkbox:disabled,
 .sng-radio:disabled {
-  background-color: var(--mds-color-bg-base);
+  background-color: var(--mds-color-background-base);
   border-color: var(--mds-color-border-subtle);
   cursor: not-allowed;
 }
@@ -69,10 +69,10 @@ body {
   }
 }
 
-/* Card */
+/* Card — 2px stem (L-002). Matches the <Card> component's border-2. */
 .sng-card {
-  background-color: var(--mds-color-bg-surface);
-  border: 1px solid var(--mds-color-border-default);
+  background-color: var(--mds-color-background-surface);
+  border: 2px solid var(--mds-color-border-default);
   border-radius: var(--mds-radius-sm);
   padding: var(--mds-spacing-5);
   box-sizing: border-box;
@@ -233,11 +233,11 @@ body {
   font-weight: var(--mds-font-weight-medium);
   border-radius: var(--mds-radius-sm);
   background: linear-gradient(135deg, var(--mds-color-brand-primary), var(--mds-color-brand-logo));
-  color: var(--mds-color-bg-base);
+  color: var(--mds-color-background-base);
 }
 
 .sng-ai-skeleton {
-  background-color: var(--mds-color-bg-surface);
+  background-color: var(--mds-color-background-surface);
   border-radius: var(--mds-radius-sm);
   position: relative;
   overflow: hidden;

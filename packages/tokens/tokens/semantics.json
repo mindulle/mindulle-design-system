@@ -231,9 +231,9 @@
             "$description": "보조 텍스트 (설명, 서브타이틀, 부가 정보)"
           },
           "muted": {
-            "$value": "{primitive.slate.500}",
+            "$value": "{primitive.slate.400}",
             "$type": "color",
-            "$description": "덜 중요한 텍스트 (Placeholder, 힌트, 비활성 느낌)"
+            "$description": "덜 중요한 텍스트 (Placeholder, 힌트, 비활성 느낌 — WCAG AA 확보)"
           },
           "disabled": {
             "$value": "{primitive.stone.500}",

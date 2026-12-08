@@ -34,7 +34,14 @@ export function HoverPreview({
   const [loading, setLoading] = React.useState(false);
   const timeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const handleMouseEnter = async () => {
+  React.useEffect(() => {
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
+
+  const openPreview = () => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
     timeoutRef.current = setTimeout(async () => {
       setVisible(true);
       if (!preview) {
@@ -46,19 +53,28 @@ export function HoverPreview({
           setLoading(false);
         }
       }
-    }, 300); // 300ms 딜레이 — 스쳐지나가는 hover 방지 (Motion SSOT)
+    }, 300); // 300ms 딜레이 — 스쳐지나가는 hover/focus 방지 (Motion SSOT)
   };
 
-  const handleMouseLeave = () => {
+  const closePreview = () => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    timeoutRef.current = null;
     setVisible(false);
+  };
+
+  const handleBlur = (event: React.FocusEvent<HTMLSpanElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+      closePreview();
+    }
   };
 
   return (
     <span
       className="relative inline-block"
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      onMouseEnter={openPreview}
+      onMouseLeave={closePreview}
+      onFocus={openPreview}
+      onBlur={handleBlur}
     >
       <a
         href={href ?? `/notes/${slug}`}

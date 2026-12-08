@@ -89,7 +89,7 @@ export function ComponentPreview({ name, defaultProps = {} }: ComponentPreviewPr
       case 'Tooltip':
         return `<Tooltip content="검색" position="top">\n  <button aria-label="검색">검색</button>\n</Tooltip>`;
       case 'TopBar':
-        return `<TopBar\n  brand={<MindulleLogo height={28} />}\n  nav={<>\n    <a href="/docs">Docs</a>\n    <a href="/blog">Blog</a>\n  </>}\n  actions={<span>Theme</span>}\n/>`;
+        return `<TopBar\n  brand={<MindulleLogo size={28} />}\n  nav={<>\n    <a href="/docs">Docs</a>\n    <a href="/blog">Blog</a>\n  </>}\n  actions={<span>Theme</span>}\n/>`;
       case 'MobileHeader':
         return `<MobileHeader\n  title="민들레 정원"\n  onMenuClick={() => setDrawerOpen(true)}\n/>`;
       case 'TableOfContents':
@@ -281,7 +281,7 @@ export function ComponentPreview({ name, defaultProps = {} }: ComponentPreviewPr
         );
       case 'ListItem':
         return (
-          <div className="w-full max-w-md border-2 border-fd-border rounded-[4px] overflow-hidden bg-bg-surface">
+          <div className="w-full max-w-md border-2 border-fd-border rounded-sm overflow-hidden bg-bg-surface">
             <ListItem
               title="민들레 스튜디오 코어 패키지"
               description="@mindulle/tokens 및 @mindulle/ui 배포본"
@@ -341,7 +341,7 @@ export function ComponentPreview({ name, defaultProps = {} }: ComponentPreviewPr
             <button
               type="button"
               aria-label="검색"
-              className="px-3 py-2 rounded-[4px] border border-border-default bg-bg-surface text-text-primary text-sm"
+              className="px-3 py-2 min-h-10 rounded-sm border-2 border-border-default bg-bg-surface text-text-primary text-sm"
             >
               검색 (호버)
             </button>
@@ -434,7 +434,7 @@ export function ComponentPreview({ name, defaultProps = {} }: ComponentPreviewPr
           <div className="flex items-center rounded-sm border border-fd-border bg-fd-background p-0.5">
             <button
               onClick={() => setSandboxTheme('light')}
-              className={`inline-flex items-center min-h-9 px-2.5 py-0.5 rounded-sm text-xs font-medium ${
+              className={`inline-flex items-center min-h-10 px-2.5 py-0.5 rounded-sm text-xs font-medium ${
                 sandboxTheme === 'light' ? 'bg-fd-card text-brand-primary font-bold border border-brand-primary' : 'opacity-60'
               }`}
             >
@@ -442,7 +442,7 @@ export function ComponentPreview({ name, defaultProps = {} }: ComponentPreviewPr
             </button>
             <button
               onClick={() => setSandboxTheme('dark')}
-              className={`inline-flex items-center min-h-9 px-2.5 py-0.5 rounded-sm text-xs font-medium ${
+              className={`inline-flex items-center min-h-10 px-2.5 py-0.5 rounded-sm text-xs font-medium ${
                 sandboxTheme === 'dark' ? 'bg-fd-card text-brand-primary font-bold border border-brand-primary' : 'opacity-60'
               }`}
             >

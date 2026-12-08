@@ -28,16 +28,16 @@ archetype: component
 
 ## 상태·사이즈
 
-| 축        | 값                    | 비고                                                                            |
-| :-------- | :-------------------- | :------------------------------------------------------------------------------ |
-| `variant` | 해당 없음             | 단일 문헌형 목차 카드 스타일 고정                                               |
-| `size`    | 해당 없음             | 카드 패딩 `16px`(`p-4`), 곡률 `12px`, `depth`별 `12px` 들여쓰기 고정            |
-| `state`   | `default` \| `active` | `item.id === activeId`일 때 골드 보더 + 골드 텍스트 + `aria-current="location"` |
+| 축        | 값                    | 비고                                                                              |
+| :-------- | :-------------------- | :-------------------------------------------------------------------------------- |
+| `variant` | 해당 없음             | 단일 문헌형 목차 카드 스타일 고정                                                 |
+| `size`    | 해당 없음             | 카드 패딩 `16px`(`p-4`), 곡률 `4px`(`rounded-sm`), `depth`별 `12px` 들여쓰기 고정 |
+| `state`   | `default` \| `active` | `item.id === activeId`일 때 골드 보더 + 골드 텍스트 + `aria-current="location"`   |
 
 ## 토큰
 
 - 카드 배경: `--mds-color-background-surface`
-- 보더: `--mds-color-border-default`, 곡률 `--mds-radius-lg` (12px)
+- 보더: `--mds-color-border-default`, 곡률 `--mds-radius-sm` (`4px`)
 - 활성: `--mds-color-brand-primary` (보더 2px + 텍스트)
 - 비활성 텍스트: `--mds-color-text-secondary`
 

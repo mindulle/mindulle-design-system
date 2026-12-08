@@ -12,7 +12,7 @@ archetype: guide
 | 구분 | 코어 (Core Index · 심플) | 디자인 시스템 문서 (Magazine · 매거진) | 블로그 (Broadsheet · 신문) |
 | :--- | :--- | :--- | :--- |
 | **핵심 역할** | 정체성 요약 · 서비스 진입점 | 시각 쇼케이스 + 실무 레퍼런스 | 에세이 · 기술 아티클 발행 지면 |
-| **대표 지면** | 루트 코어, 쇼룸 인덱스 | `design.sonagi.space` 랜딩 · `/docs` | `blog.sonagi.space` 전 페이지 |
+| **대표 지면** | 루트 코어, [아틀리에 쇼룸 (`atelier.sonagi.space`)](https://atelier.sonagi.space) | [`design.sonagi.space`](https://design.sonagi.space) 랜딩 · `/docs` | [`blog.sonagi.space`](https://blog.sonagi.space) 전 페이지 |
 | **여백 · 밀도** | 낮음 (여백 중심, 최소 요소) | **이원화** (랜딩/브랜드는 여유, `/docs`는 실무 밀도) | 높음 (신문 지면 · 칼럼 호흡) |
 | **서체 비중** | 세리프 타이틀 + 산세리프/모노 | 랜딩 세리프 H1 + 본문 산세리프·코드 | 헤드라인·본문 세리프 주력 + 모노 메타 |
 | **허용 장식** | `1px` 구분선, 최소 선화 1개 | `2:1` 스페시멘, 인터랙티브 뷰어 | 마스트헤드, 드롭캡, `65:35` 칼럼, 종결 인장 |
@@ -20,5 +20,7 @@ archetype: guide
 
 ## Tier 3 앱별 적용 기준
 
-* **`sonagi-design-system` (`design.sonagi.space`):** 랜딩 히어로(`HERO-SPEC.md`의 `64px` H1 + `2:1` 워크벤치)와 [마스터 브랜드 북](./index) 스페시멘은 매거진 아키타입, 일반 `/docs` 본문은 가독성 중심 레퍼런스 레이아웃을 유지합니다.
-* **`blog-sonagi-space` (`blog.sonagi.space`):** `/about`뿐 아니라 메인(`/`), 목록(`/blog`), 글 상세 전반에서 신문 아키타입(세리프 헤드라인, 플랫 헤어라인, 일관된 구분선)을 일관되게 적용하고, 둥근 카드나 이질적 컬러 배지 같은 하우스 스타일 이탈 요소를 배제합니다.
+* **[`atelier.sonagi.space`](https://atelier.sonagi.space) (`sonagi-atelier`):** 4막 시네마틱 쇼룸으로 코어·에디토리얼 서사 중심의 최소 여백 문법을 유지합니다.
+* **`mindulle-design-system` (`design.sonagi.space`):** 랜딩 히어로(`HERO-SPEC.md`의 `64px` H1 + `2:1` 워크벤치)와 [마스터 브랜드 북](./index) 스페시멘은 매거진 아키타입, 일반 `/docs` 본문은 가독성 중심 레퍼런스 레이아웃을 유지합니다.
+* **[`blog.sonagi.space`](https://blog.sonagi.space) (`blog-sonagi-space`):** `/about`뿐 아니라 메인(`/`), 목록(`/blog`), 글 상세 전반에서 신문 아키타입(세리프 헤드라인, 플랫 헤어라인, 일관된 구분선)을 일관되게 적용하고, 둥근 카드나 이질적 컬러 배지 같은 하우스 스타일 이탈 요소를 배제합니다.
+* **[`code.sonagi.space`](https://code.sonagi.space) (`sonagi-playgrounds`):** 인터랙티브 코드 샌드박스 환경에서 MDS 토큰과 2px/4px 경계 규칙을 공유합니다.

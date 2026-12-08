@@ -38,13 +38,14 @@ export function InteractiveShowcase() {
           <span className="font-mono text-xs font-bold tracking-wider uppercase text-fd-foreground">
             MDS Live Component Playground
           </span>
-          <span className="text-3xs font-mono px-1.5 py-0.5 rounded bg-brand-primary/10 text-brand-primary border border-brand-primary/20 font-bold">
+          <span className="text-xs-tight font-mono px-1.5 py-0.5 rounded-sm bg-brand-primary/10 text-brand-primary border border-brand-primary/20 font-bold">
             Interactive
           </span>
         </div>
         <button
+          type="button"
           onClick={handleCopy}
-          className="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-mono font-medium px-2.5 py-1 rounded bg-fd-background border border-fd-border hover:border-brand-primary transition-colors"
+          className="self-start sm:self-auto inline-flex items-center min-h-10 gap-1.5 text-xs font-mono font-medium px-3 rounded-sm bg-fd-background border border-fd-border hover:border-brand-primary transition-colors"
         >
           {copied ? (
             <Check className="size-3.5 text-green-500" />
@@ -68,7 +69,7 @@ export function InteractiveShowcase() {
                 <button
                   key={v}
                   onClick={() => setButtonVariant(v)}
-                  className={`text-xs py-1.5 px-2 rounded-sm font-medium border transition-colors capitalize ${
+                  className={`inline-flex items-center justify-center min-h-10 text-xs py-1.5 px-2 rounded-sm font-medium border transition-colors capitalize ${
                     buttonVariant === v
                       ? 'bg-brand-primary/15 border-brand-primary text-brand-primary font-bold'
                       : 'border-fd-border hover:bg-fd-muted/50 text-fd-muted-foreground'
@@ -89,7 +90,7 @@ export function InteractiveShowcase() {
                 <button
                   key={s}
                   onClick={() => setButtonSize(s)}
-                  className={`text-xs py-1.5 px-2 rounded-sm font-medium border transition-colors uppercase ${
+                  className={`inline-flex items-center justify-center min-h-10 text-xs py-1.5 px-2 rounded-sm font-medium border transition-colors uppercase ${
                     buttonSize === s
                       ? 'bg-brand-primary/15 border-brand-primary text-brand-primary font-bold'
                       : 'border-fd-border hover:bg-fd-muted/50 text-fd-muted-foreground'
@@ -110,7 +111,7 @@ export function InteractiveShowcase() {
                 <button
                   key={c}
                   onClick={() => setBadgeColor(c)}
-                  className={`text-xs py-1 px-2 rounded-sm font-medium border transition-colors uppercase ${
+                  className={`inline-flex items-center justify-center min-h-10 text-xs py-1 px-2 rounded-sm font-medium border transition-colors uppercase ${
                     badgeColor === c
                       ? 'bg-brand-primary/15 border-brand-primary text-brand-primary font-bold'
                       : 'border-fd-border hover:bg-fd-muted/50 text-fd-muted-foreground'

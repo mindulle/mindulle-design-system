@@ -70,10 +70,11 @@ function getByPath(obj, dotPath) {
   return cur && typeof cur === 'object' && '$value' in cur ? cur.$value : cur;
 }
 
-function resolveColor(val, primitives) {
+function resolveColor(val, primitives, semantics) {
   if (typeof val === 'string' && val.startsWith('{') && val.endsWith('}')) {
-    const resolved = getByPath(primitives, val.slice(1, -1));
-    return resolveColor(resolved, primitives);
+    const dotPath = val.slice(1, -1);
+    const resolved = getByPath(primitives, dotPath) ?? getByPath(semantics, dotPath);
+    return resolveColor(resolved, primitives, semantics);
   }
   return val;
 }
@@ -106,15 +107,25 @@ function validateContrastPairs() {
     ['state.danger', 'state.danger-bg'],
     ['text.primary', 'background.base'],
     ['text.primary', 'background.surface'],
+    ['text.secondary', 'background.base'],
+    ['text.secondary', 'background.surface'],
+    ['text.muted', 'background.base'],
+    ['text.muted', 'background.surface'],
+    ['brand.primary', 'background.base'],
+    ['brand.primary', 'background.surface'],
+    ['text.inverse', 'brand.primary'],
+    ['text.inverse', 'state.danger'],
   ];
 
   let failures = 0;
+  let checked = 0;
   for (const mode of ['light', 'dark']) {
     const colorRoot = semRoot[mode]?.color;
     if (!colorRoot) continue;
     for (const [fgPath, bgPath] of pairs) {
-      const fg = resolveColor(getByPath(colorRoot, fgPath), primitives);
-      const bg = resolveColor(getByPath(colorRoot, bgPath), primitives);
+      checked++;
+      const fg = resolveColor(getByPath(colorRoot, fgPath), primitives, semantics);
+      const bg = resolveColor(getByPath(colorRoot, bgPath), primitives, semantics);
       if (typeof fg !== 'string' || typeof bg !== 'string' || !fg.startsWith('#') || !bg.startsWith('#')) {
         console.error(`  ❌ [${mode}] Could not resolve ${fgPath} (${fg}) / ${bgPath} (${bg})`);
         failures++;
@@ -132,7 +143,7 @@ function validateContrastPairs() {
     console.error(`❌ Contrast validation failed (${failures} pair(s) below WCAG AA).`);
     process.exit(1);
   }
-  console.log('✅ All 12 light/dark semantic contrast pairs pass WCAG AA!');
+  console.log(`✅ All ${checked} light/dark semantic contrast pairs pass WCAG AA!`);
 }
 
 validateW3CSpec(PRIMITIVES_SRC, false);
