@@ -5,18 +5,59 @@ icon: TextAlignStart
 archetype: component
 ---
 
-수직 리사이즈를 지원하며, Input과 동일한 2px 경계선 및 포커스 링 스타일을 계승합니다.
+수직 리사이즈를 지원하며, Input과 동일한 2px 경계선 및 포커스 링 스타일을 계승합니다. `label`·`description`을 함께 배치할 수 있습니다.
 
 <ComponentPreview name="Textarea" />
 
 ## Props 명세
 
-| Prop | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `rows` | `number` | `3` | 기본 표시 줄 수 |
-| `error` | `boolean` | `false` | 에러 상태 여부 |
-| `disabled` | `boolean` | `false` | 비활성화 여부 |
+| Prop          | Type              | Default       | Description                     |
+| :------------ | :---------------- | :------------ | :------------------------------ |
+| `label`       | `React.ReactNode` | —             | 상단 라벨 텍스트                |
+| `description` | `React.ReactNode` | —             | 하단 보조 설명 (에러 시 위험색) |
+| `rows`        | `number`          | 브라우저 기본 | 기본 표시 줄 수                 |
+| `error`       | `boolean`         | `false`       | 에러 상태 여부                  |
+| `disabled`    | `boolean`         | `false`       | 비활성화 여부                   |
+| `className`   | `string`          | `''`          | 라벨 래퍼 추가 클래스           |
+
+> `React.TextareaHTMLAttributes<HTMLTextAreaElement>`를 확장하며, 최소 높이는 `min-h-[80px]`·`resize-y`로 고정됩니다.
+
+## 상태·사이즈
+
+| 축        | 값                                                    | 비고                                                   |
+| :-------- | :---------------------------------------------------- | :----------------------------------------------------- |
+| `variant` | 해당 없음                                             | 단일 아웃라인 텍스트영역 + 세로 리사이즈 핸들          |
+| `size`    | 해당 없음                                             | 기본 높이 `80px` 이상, 패딩 `p-3`, 곡률 `4px`          |
+| `state`   | `default` \| `focus-visible` \| `error` \| `disabled` | `error` 시 위험색 보더·설명, `disabled` 시 비활성 표면 |
+
+## 토큰
+
+- 배경: `--mds-color-background-elevated`
+- 보더: `--mds-color-border-default` (2px), 포커스 시 `--mds-color-brand-accent`
+- 에러 보더/링: `--mds-color-state-danger`
+- 곡률: `--mds-radius-sm` (`4px`)
+
+## 사용 규칙
+
+- 한 줄짜리 값에는 쓰지 않고, **여러 줄 서술**(사유·메모·본문)에만 사용합니다.
+- 리사이즈는 세로(`resize-y`)만 허용하고 가로 리사이즈로 레이아웃을 깨뜨리지 않습니다.
+- **쓰지 않는 경우**: 정형화된 짧은 값(이메일·비밀번호)에는 `Input`을 씁니다.
+
+```tsx
+import { Textarea } from '@mindulle/ui';
+
+<Textarea
+  label="변경 사유"
+  description="릴리즈 노트에 그대로 반영됩니다."
+  rows={4}
+  placeholder="이번 변경의 이유를 적어 주세요."
+/>;
+```
 
 ## 접근성
 
 - 네이티브 `<textarea>` 요소를 사용해 `Tab` 포커스 이동 및 다중 행 입력을 지원하며, 키보드 포커스 시 `focus-visible:ring-2` 포커스 링이 노출됩니다.
+
+## 변경 이력
+
+- **ED. 04 (`v0.1.0`)**: `rows` 기본값 서술 정정, Props에 `label`/`description`/`className` 추가, 상태·사이즈·토큰 섹션 추가, `/plates` `PL. 07` 연동

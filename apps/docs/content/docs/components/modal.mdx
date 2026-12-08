@@ -5,19 +5,70 @@ icon: SquareDashedBottomCode
 archetype: component
 ---
 
-포커스 트랩(Focus Trap), 백드롭 블러 및 ESC 키 닫기를 기본 지원하는 접근성 표준 모달입니다.
+포커스 트랩(Focus Trap), 백드롭 블러, ESC 키 닫기와 닫힘 시 이전 포커스 복원을 기본 지원하는 접근성 표준 모달입니다.
 
 <ComponentPreview name="Modal" />
 
 ## Props 명세
 
-| Prop       | Type              | Default | Description           |
-| :--------- | :---------------- | :------ | :-------------------- |
-| `isOpen`   | `boolean`         | `false` | 모달 표시 여부        |
-| `onClose`  | `() => void`      | —       | 닫기 이벤트 핸들러    |
-| `title`    | `string`          | —       | 모달 헤더 제목        |
-| `children` | `React.ReactNode` | —       | 모달 내부 본문 콘텐츠 |
+| Prop          | Type              | Default | Description                                         |
+| :------------ | :---------------- | :------ | :-------------------------------------------------- |
+| `isOpen`      | `boolean`         | —       | 모달 표시 여부 (필수)                               |
+| `onClose`     | `() => void`      | —       | 닫기(백드롭·ESC·닫기 버튼) 핸들러 (필수)            |
+| `title`       | `string`          | —       | 모달 헤더 제목. 있으면 `aria-labelledby` 연결       |
+| `description` | `string`          | —       | 제목 아래 보조 설명. 있으면 `aria-describedby` 연결 |
+| `children`    | `React.ReactNode` | —       | 모달 본문 콘텐츠                                    |
+| `footer`      | `React.ReactNode` | —       | 하단 액션 슬롯 (우측 정렬, 상단 구분선)             |
+| `className`   | `string`          | `''`    | 다이얼로그 박스 추가 클래스                         |
+
+## 상태·사이즈
+
+| 축        | 값                 | 비고                                                                |
+| :-------- | :----------------- | :------------------------------------------------------------------ |
+| `variant` | 해당 없음          | 단일 중앙 정렬 다이얼로그(`max-w-lg`) 고정                          |
+| `size`    | 해당 없음          | 최대 너비 `max-w-lg`, 패딩 `24px`(`p-mds-container-lg`), 곡률 `4px` |
+| `state`   | `closed` \| `open` | `isOpen=false`면 `null` 렌더, `open` 시 백드롭 + 포커스 트랩        |
+
+## 토큰
+
+- 다이얼로그 배경: `--mds-color-background-elevated`
+- 보더: `--mds-color-border-default` (2px)
+- 백드롭: `--mds-opacity-overlay` (검정 오버레이 + `backdrop-blur-sm`)
+- 곡률: `--mds-radius-sm` (`4px`)
+
+## 사용 규칙
+
+- 파괴적·되돌릴 수 없는 확인, 또는 흐름을 잠시 멈춰야 하는 입력에만 사용합니다.
+- 열릴 때 첫 포커스 요소로 이동하고, `Tab`/`Shift+Tab`을 다이얼로그 안에 가두며, `Escape`·백드롭 클릭으로 닫습니다.
+- **쓰지 않는 경우**: 비차단 알림에는 `Toast`, 단순 확인 메시지에는 인라인 배너를 씁니다.
+
+```tsx
+import { Modal, Button } from '@mindulle/ui';
+
+<Modal
+  isOpen={isOpen}
+  onClose={() => setIsOpen(false)}
+  title="MDS 표준 모달"
+  description="백드롭·포커스 트랩·Escape 닫기가 기본 내장됩니다."
+  footer={
+    <>
+      <Button variant="secondary" size="sm" onClick={() => setIsOpen(false)}>
+        취소
+      </Button>
+      <Button size="sm" onClick={() => setIsOpen(false)}>
+        확인
+      </Button>
+    </>
+  }
+>
+  <p className="text-sm text-text-secondary">모달 본문은 children 슬롯에 들어갑니다.</p>
+</Modal>;
+```
 
 ## 접근성
 
-- `role="dialog"` 및 `aria-modal="true"`를 적용하며 닫기 버튼에 `aria-label`과 `focus-visible:ring-2 ring-brand-accent` 포커스 링을 제공합니다. 열림 상태에서는 첫 포커스 요소로 이동하고 `Tab`/`Shift+Tab`을 다이얼로그 안에 가두며 `Escape` 키와 백드롭 클릭으로 닫습니다. 닫힐 때는 이전 트리거 요소로 포커스를 복원합니다.
+- `role="dialog"` 및 `aria-modal="true"`를 적용하며 `title`/`description`이 있으면 `aria-labelledby`/`aria-describedby`로 연결합니다. 열림 상태에서는 첫 포커스 요소로 이동하고 `Tab`/`Shift+Tab`을 다이얼로그 안에 가두며 `Escape` 키와 백드롭 클릭으로 닫습니다. 닫힐 때는 이전 트리거 요소로 포커스를 복원합니다. 닫기 버튼에는 `aria-label="Close modal"`과 `focus-visible:ring-2 ring-brand-accent` 포커스 링을 제공합니다.
+
+## 변경 이력
+
+- **ED. 04 (`v0.1.0`)**: Props에 `description`·`footer`·`className` 추가, 존재하지 않던 `focus:ring-accent` 서술을 실제 `focus-visible:ring-brand-accent`로 정정, Footer 메타데이터 배치 정합화, `/plates` `PL. 17` 연동

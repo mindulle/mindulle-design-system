@@ -7,28 +7,47 @@ archetype: component
 
 **Tier 3(도구·인프라) 전용 워드마크입니다.** 브랜드 바이블 3-Tier 위계에 따라 대외 지면·블로그(Tier 1/2)에는 [`MindulleLogo`](/docs/components/mindulle-logo)와 `MINDULLE` 제호를 사용하고, `SonagiLogo`는 백엔드 엔진·CLI·개발 도구 문맥에서만 사용합니다.
 
-- 중앙 스텐실 절개 마스크를 제거한 에디토리얼 워드마크
-- 형광 민트(`#00ffcc`) 스팟을 제거하고 민들레 골드(`--mds-color-brand-primary`) 스팟 악센트로 통일
+<ComponentPreview name="SonagiLogo" />
+
+## Props 명세
+
+| Prop        | Type     | Default | Description                                 |
+| :---------- | :------- | :------ | :------------------------------------------ |
+| `height`    | `number` | `28`    | 로고 높이(px). 너비는 `viewBox` 비율로 자동 |
+| `className` | `string` | `''`    | 추가 Tailwind 유틸리티 클래스               |
+
+> `React.SVGAttributes<SVGSVGElement>`를 확장하므로 `style`, `aria-*` 등 SVG 속성을 그대로 전달합니다.
+
+## 상태·사이즈
+
+| 축                | 값        | 비고                                             |
+| :---------------- | :-------- | :----------------------------------------------- |
+| `variant`         | 해당 없음 | 단일 에디토리얼 워드마크 고정                    |
+| `size` (`height`) | `number`  | 헤더·푸터 문맥은 `24~28px`, 강조는 `40px`        |
+| `state`           | 해당 없음 | 색은 `currentColor`/토큰 상속, 별도 상태 축 없음 |
+
+## 토큰
+
+- 워드마크 채움: `--mds-color-text-primary` (`currentColor` 폴백)
+- 골드 스팟: `--mds-color-brand-primary` (`#ffd166` 폴백)
+- 형광 민트 `#00ffcc`는 폐기 — 골드 스팟으로 통일
+
+## 사용 규칙
+
+- **Tier 1 / 2(스튜디오·블로그 등 대외 지면)**: [`MindulleLogo`](/docs/components/mindulle-logo)를 씁니다.
+- **Tier 3(엔진·도구·인프라)**: `SonagiLogo`를 씁니다. 대외 지면에 노출하지 않습니다.
+- **쓰지 않는 경우**: 앱 아이콘·파비콘에는 심볼 마크(`MindulleLogo`)를 씁니다. 워드마크는 작은 크기에서 획이 뭉개집니다.
 
 ```tsx
 import { SonagiLogo } from '@mindulle/ui';
 
-<SonagiLogo height={28} />
+<SonagiLogo height={28} />;
 ```
-
-<ComponentPreview name="SonagiLogo" />
-
-## Props
-
-| Prop | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `height` | `number` | `28` | 로고 높이(px) |
-
-## 사용 위계 (3-Tier Policy)
-
-- **Tier 1 / 2 (스튜디오·블로그 등 대외 지면)**: [`MindulleLogo`](/docs/components/mindulle-logo) 사용
-- **Tier 3 (엔진·도구·인프라)**: `SonagiLogo` 사용
 
 ## 접근성
 
 - `<svg>` 브랜드 워드마크이므로 링크 내부에서는 부모 `<a>`에 `aria-label`을 두고 SVG에는 `aria-hidden="true"`를 권장합니다. 비인터랙티브 심볼이므로 키보드·포커스 동작은 해당 없습니다.
+
+## 변경 이력
+
+- **ED. 04 (`v0.1.0`)**: 아키타입 B 순서(Preview → Props → 상태·사이즈 → 토큰 → 사용 규칙 → 접근성) 정규화, `className` prop 문서화, `/plates` `PL. 22` 전용 도판 부여

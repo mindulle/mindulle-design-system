@@ -2,25 +2,84 @@
 title: Publication Archetypes
 description: 공통 하우스 스타일 위에서 코어(심플)·문서(매거진)·블로그(신문)의 조판 문법을 구분하는 기준입니다.
 icon: LayoutGrid
-archetype: guide
+archetype: foundation
 ---
 
 민들레 아틀리에의 모든 서비스는 동일한 <strong>상위 조형 언어(House Style: 85:15 비율, 1px/2px 실선, 4px 곡률, 플랫 표면, 골드 악센트)</strong>를 공유합니다. 다만 출판사가 단행본·매거진·신문을 같은 종이와 잉크로 찍되 판형을 다르게 가져가듯, 각 웹사이트는 목적에 따라 세 가지 아키타입 중 하나를 따릅니다.
 
 ## 3대 아키타입 비교 매트릭스
 
-| 구분 | 코어 (Core Index · 심플) | 디자인 시스템 문서 (Magazine · 매거진) | 블로그 (Broadsheet · 신문) |
-| :--- | :--- | :--- | :--- |
-| **핵심 역할** | 정체성 요약 · 서비스 진입점 | 시각 쇼케이스 + 실무 레퍼런스 | 에세이 · 기술 아티클 발행 지면 |
-| **대표 지면** | 루트 코어, [아틀리에 쇼룸 (`atelier.sonagi.space`)](https://atelier.sonagi.space) | [`design.sonagi.space`](https://design.sonagi.space) 랜딩 · `/docs` | [`blog.sonagi.space`](https://blog.sonagi.space) 전 페이지 |
-| **여백 · 밀도** | 낮음 (여백 중심, 최소 요소) | **이원화** (랜딩/브랜드는 여유, `/docs`는 실무 밀도) | 높음 (신문 지면 · 칼럼 호흡) |
-| **서체 비중** | 세리프 타이틀 + 산세리프/모노 | 랜딩 세리프 H1 + 본문 산세리프·코드 | 헤드라인·본문 세리프 주력 + 모노 메타 |
-| **허용 장식** | `1px` 구분선, 최소 선화 1개 | `2:1` 스페시멘, 인터랙티브 뷰어 | 마스트헤드, 드롭캡, `65:35` 칼럼, 종결 인장 |
-| **금지 요소** | 다단 칼럼, 드롭캡, 카드 남발 | 신문 마스트헤드 강제, 과도한 본문 세리프 | 둥근 카드, 소프트 섀도우, 이질적 컬러 배지 |
+| 구분            | 코어 (Core Index · 심플)                                                          | 디자인 시스템 문서 (Magazine · 매거진)                              | 블로그 (Broadsheet · 신문)                                 |
+| :-------------- | :-------------------------------------------------------------------------------- | :------------------------------------------------------------------ | :--------------------------------------------------------- |
+| **핵심 역할**   | 정체성 요약 · 서비스 진입점                                                       | 시각 쇼케이스 + 실무 레퍼런스                                       | 에세이 · 기술 아티클 발행 지면                             |
+| **대표 지면**   | 루트 코어, [아틀리에 쇼룸 (`atelier.sonagi.space`)](https://atelier.sonagi.space) | [`design.sonagi.space`](https://design.sonagi.space) 랜딩 · `/docs` | [`blog.sonagi.space`](https://blog.sonagi.space) 전 페이지 |
+| **여백 · 밀도** | 낮음 (여백 중심, 최소 요소)                                                       | **이원화** (랜딩/브랜드는 여유, `/docs`는 실무 밀도)                | 높음 (신문 지면 · 칼럼 호흡)                               |
+| **서체 비중**   | 세리프 타이틀 + 산세리프/모노                                                     | 랜딩 세리프 H1 + 본문 산세리프·코드                                 | 헤드라인·본문 세리프 주력 + 모노 메타                      |
+| **허용 장식**   | `1px` 구분선, 최소 선화 1개                                                       | `2:1` 스페시멘, 인터랙티브 뷰어                                     | 마스트헤드, 드롭캡, `65:35` 칼럼, 종결 인장                |
+| **금지 요소**   | 다단 칼럼, 드롭캡, 카드 남발                                                      | 신문 마스트헤드 강제, 과도한 본문 세리프                            | 둥근 카드, 소프트 섀도우, 이질적 컬러 배지                 |
+
+## 시각 표본
+
+<div data-audit-block="specimen" className="not-prose my-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+  <div className="p-4 rounded-sm border-2 border-border-default bg-bg-base">
+    <div className="font-mono text-xs text-brand-primary mb-1">Core · 심플</div>
+    <div className="font-semibold text-sm">최소 요소</div>
+    <div className="text-xs text-text-secondary mt-1">여백 중심 · 1px 구분선</div>
+  </div>
+  <div className="p-4 rounded-sm border-2 border-border-strong bg-bg-surface">
+    <div className="font-mono text-xs text-brand-primary mb-1">Magazine · 매거진</div>
+    <div className="font-semibold text-sm">시각 쇼케이스</div>
+    <div className="text-xs text-text-secondary mt-1">2:1 스페시멘 · 인터랙티브</div>
+  </div>
+  <div className="p-4 rounded-sm border-2 border-border-default bg-bg-elevated">
+    <div className="font-mono text-xs text-brand-primary mb-1">Broadsheet · 신문</div>
+    <div className="font-semibold text-sm">칼럼 호흡</div>
+    <div className="text-xs text-text-secondary mt-1">드롭캡 · 65:35 칼럼</div>
+  </div>
+</div>
+
+## 아키타입이 쓰는 공통 토큰
+
+| 토큰                           | 값                    | 용도                    |
+| :----------------------------- | :-------------------- | :---------------------- |
+| `--mds-color-brand-primary`    | `#9e5a03` / `#ffc837` | 15% 골드 악센트 축      |
+| `--mds-color-background-base`  | `#fbfbfa` / `#12151d` | 85% 지면 골격           |
+| `--mds-color-border-default`   | `#e4e4e7` / `#2c3547` | 1px/2px 실선 경계       |
+| `--mds-radius-sm`              | `4px`                 | 모든 아키타입 공통 곡률 |
+| `--mds-font-cinematic-display` | Cormorant 계열 세리프 | 매거진·신문 헤드라인    |
+
+## 코드 사용법
+
+아키타입은 클래스가 아니라 **표면 스코프**로 전환합니다. `data-surface="editorial"`을 적용하면 종이·잉크 팔레트로 재매핑됩니다.
+
+```tsx
+<section data-surface="editorial" className="bg-bg-base text-text-primary">
+  {/* 신문 아키타입 지면 */}
+</section>
+```
+
+```css
+[data-surface='editorial'] {
+  --mds-color-background-base: var(--mds-primitive-paper-50);
+  --mds-color-text-primary: var(--mds-primitive-ink-900);
+}
+```
 
 ## Tier 3 앱별 적용 기준
 
-* **[`atelier.sonagi.space`](https://atelier.sonagi.space) (`sonagi-atelier`):** 4막 시네마틱 쇼룸으로 코어·에디토리얼 서사 중심의 최소 여백 문법을 유지합니다.
-* **`mindulle-design-system` (`design.sonagi.space`):** 랜딩 히어로(`HERO-SPEC.md`의 `64px` H1 + `2:1` 워크벤치)와 [마스터 브랜드 북](./index) 스페시멘은 매거진 아키타입, 일반 `/docs` 본문은 가독성 중심 레퍼런스 레이아웃을 유지합니다.
-* **[`blog.sonagi.space`](https://blog.sonagi.space) (`blog-sonagi-space`):** `/about`뿐 아니라 메인(`/`), 목록(`/blog`), 글 상세 전반에서 신문 아키타입(세리프 헤드라인, 플랫 헤어라인, 일관된 구분선)을 일관되게 적용하고, 둥근 카드나 이질적 컬러 배지 같은 하우스 스타일 이탈 요소를 배제합니다.
-* **[`code.sonagi.space`](https://code.sonagi.space) (`sonagi-playgrounds`):** 인터랙티브 코드 샌드박스 환경에서 MDS 토큰과 2px/4px 경계 규칙을 공유합니다.
+- **[`atelier.sonagi.space`](https://atelier.sonagi.space) (`sonagi-atelier`):** 4막 시네마틱 쇼룸으로 코어·에디토리얼 서사 중심의 최소 여백 문법을 유지합니다.
+- **`mindulle-design-system` (`design.sonagi.space`):** 랜딩 히어로(`HERO-SPEC.md`의 `64px` H1 + `2:1` 워크벤치)와 [마스터 브랜드 북](./index) 스페시멘은 매거진 아키타입, 일반 `/docs` 본문은 가독성 중심 레퍼런스 레이아웃을 유지합니다.
+- **[`blog.sonagi.space`](https://blog.sonagi.space) (`blog-sonagi-space`):** `/about`뿐 아니라 메인(`/`), 목록(`/blog`), 글 상세 전반에서 신문 아키타입(세리프 헤드라인, 플랫 헤어라인, 일관된 구분선)을 일관되게 적용하고, 둥근 카드나 이질적 컬러 배지 같은 하우스 스타일 이탈 요소를 배제합니다.
+- **[`code.sonagi.space`](https://code.sonagi.space) (`sonagi-playgrounds`):** 인터랙티브 코드 샌드박스 환경에서 MDS 토큰과 2px/4px 경계 규칙을 공유합니다.
+
+## 사용 규칙
+
+- 새 지면은 반드시 세 아키타입 중 하나를 고르고, 조판·여백·장식 규칙을 그대로 따릅니다.
+- 하우스 스타일(85:15, 1px/2px, 4px)은 아키타입과 무관하게 유지합니다. 아키타입은 밀도와 조판만 바꿉니다.
+- **쓰지 않는 경우**: 한 페이지 안에서 두 아키타입의 조판(예: 매거진 히어로 + 신문 다단 칼럼)을 섞지 않습니다.
+
+### 기준 문서
+
+- [Brand Book](/docs/brand) — 상위 조형 언어와 85:15 헌법
+- [Colors](/docs/foundations/colors) — 표면 스코프(`data-surface`)와 종이·잉크 팔레트
+- [Typography](/docs/foundations/typography) — 아키타입별 서체 비중

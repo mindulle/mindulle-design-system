@@ -6,33 +6,56 @@ archetype: component
 ---
 
 비바람을 가르는 비대칭 돛(Dynamic Wing-Sail)과 황금 씨앗(Golden Seed) 모티프를 담은 공식 SVG 컴포넌트입니다.
-24×24 마스터 그리드 기반의 **True 2px Stem(최소 2px 기둥 두께)** 및 **4px Weathered Radius(마모된 모듈러 곡률)** 헌법을 완벽히 수호하여, 16px 파비콘부터 22~24px 헤더 내비게이션, 대형 전시 쇼룸까지 선명한 벡터 가독성을 보장합니다.
+24×24 마스터 그리드 기반의 **True 2px Stem(최소 2px 기둥 두께)** 및 **4px Weathered Radius(마모된 모듈러 곡률)** 헌법을 수호하여, 16px 파비콘부터 22~24px 헤더 내비게이션, 대형 전시 쇼룸까지 선명한 벡터 가독성을 보장합니다.
 
 <ComponentPreview name="MindulleLogo" />
 
-## 📐 조형 요소 구조 (Visual Anatomy)
-
-| 구성 요소 | 기하학적 의미 및 스펙 | 적용 토큰/색상 |
-| :--- | :--- | :--- |
-| **01. Golden Seed Pod** | 대지에 뿌리내린 자아와 생명력의 기원 (하단 씨앗 본체) | `#FFC837` (Gold Core), `#9E5A03` (Light Stroke) / `#FFC837` (Dark Stroke) |
-| **02. The Main Mast** | 비바람에도 꺾이지 않는 당당한 줄기 (**True 2px Stem**) | `currentColor` / `#1c1514` (2px Solid Line) |
-| **03. Dynamic Wing-Sail** | 봄바람을 안고 비상하는 비대칭 공기역학적 주 돛 | `fill-opacity="0.1"`, 1.8px Modular Curve |
-| **04. Tension Spine** | 돛 날개 내부의 탄성을 지탱하는 황금 장력선 | `#ffd166` (1.4px Spine Arc) |
-| **05. Top Jib Sail** | 상공의 제트기류를 포착하는 보조 상단 깃털 돛 | 1.5px Aerodynamic Feather |
-| **06. Whispering Breeze** | 미래와 타자를 향해 뻗어나가는 은은한 바람결 | `#ffd166` (1.25px Dashed Breeze) |
-| **07. Apex Lift Core** | 도약과 자유를 상징하는 돛대 최정점의 황금빛 섬광 | `#ffd166` Core & `#ffffff` Glint |
-
 ## Props 명세
 
-| Prop | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `size` | `number` | `32` | SVG 심볼 크기(width/height) |
-| `theme` | `'auto' \| 'dark' \| 'light'` | `'auto'` | 렌더링 컬러 테마 |
-| `withBackground` | `boolean` | `false` | 라운드 배경 박스 렌더링 여부 |
+| Prop             | Type                          | Default  | Description                   |
+| :--------------- | :---------------------------- | :------- | :---------------------------- |
+| `size`           | `number`                      | `32`     | SVG 심볼 크기(width/height)   |
+| `theme`          | `'auto' \| 'dark' \| 'light'` | `'auto'` | 렌더링 컬러 테마              |
+| `withBackground` | `boolean`                     | `false`  | 라운드 배경 박스 렌더링 여부  |
+| `className`      | `string`                      | `''`     | 추가 Tailwind 유틸리티 클래스 |
+
+> `React.SVGAttributes<SVGSVGElement>`를 확장하므로 `style`, `aria-*` 등 SVG 속성을 그대로 전달합니다.
+
+## 상태·사이즈
+
+| 축                         | 값                                | 비고                                                         |
+| :------------------------- | :-------------------------------- | :----------------------------------------------------------- |
+| `variant` (`theme`)        | `'auto'` \| `'dark'` \| `'light'` | `auto`는 `currentColor`, `light`는 잉크색 스트로크           |
+| `size`                     | `number`                          | `16px` 파비콘 ~ `56px` 전시까지. 헤더 내비게이션은 `22~24px` |
+| `state` (`withBackground`) | `boolean`                         | `true`면 `4px` 곡률 배경 박스 추가                           |
+
+## 토큰
+
+- 주 획: `currentColor` (테마 텍스트 색 상속)
+- 골드 씨앗·스팟: `#ffd166` / `#f59e0b` (아트워크 내부 고정, 감사 예외)
+- 배경 박스 곡률: `4px` (`withBackground`)
+
+## 사용 규칙
+
+- 최소 `16px`(파비콘)에서 획이 유지되도록 `size`를 임의로 줄이지 않습니다.
+- `withBackground`는 어두운 배경·소셜 카드 등 심볼 대비가 부족한 지면에서만 켭니다.
+- **쓰지 않는 경우**: 제품·도구 문맥(Tier 3)에는 `SonagiLogo`를 씁니다.
+
+## 📐 조형 요소 구조 (Visual Anatomy)
+
+| 구성 요소                 | 기하학적 의미 및 스펙                                  | 적용 토큰/색상                                                            |
+| :------------------------ | :----------------------------------------------------- | :------------------------------------------------------------------------ |
+| **01. Golden Seed Pod**   | 대지에 뿌리내린 자아와 생명력의 기원 (하단 씨앗 본체)  | `#FFC837` (Gold Core), `#9E5A03` (Light Stroke) / `#FFC837` (Dark Stroke) |
+| **02. The Main Mast**     | 비바람에도 꺾이지 않는 당당한 줄기 (**True 2px Stem**) | `currentColor` / `#1c1514` (2px Solid Line)                               |
+| **03. Dynamic Wing-Sail** | 봄바람을 안고 비상하는 비대칭 공기역학적 주 돛         | `fill-opacity="0.1"`, 1.8px Modular Curve                                 |
+| **04. Tension Spine**     | 돛 날개 내부의 탄성을 지탱하는 황금 장력선             | `#ffd166` (1.4px Spine Arc)                                               |
+| **05. Top Jib Sail**      | 상공의 제트기류를 포착하는 보조 상단 깃털 돛           | 1.5px Aerodynamic Feather                                                 |
+| **06. Whispering Breeze** | 미래와 타자를 향해 뻗어나가는 은은한 바람결            | `#ffd166` (1.25px Dashed Breeze)                                          |
+| **07. Apex Lift Core**    | 도약과 자유를 상징하는 돛대 최정점의 황금빛 섬광       | `#ffd166` Core & `#ffffff` Glint                                          |
 
 ## 하위 호환성 (Backward Compatibility)
 
-기존 레거시 코드의 중단을 방지하기 위해 `SonagiLogo`도 동일한 패키지에서 alias로 함께 제공됩니다:
+기존 레거시 코드의 중단을 방지하기 위해 `SonagiLogo`도 동일한 패키지에서 함께 제공됩니다:
 
 ```tsx
 import { MindulleLogo, SonagiLogo } from '@mindulle/ui';
@@ -40,10 +63,14 @@ import { MindulleLogo, SonagiLogo } from '@mindulle/ui';
 // 권장 (MDS v0.1.0)
 <MindulleLogo size={40} />
 
-// 레거시 호환
+// 레거시 호환 — Tier 3 문맥에서만
 <SonagiLogo height={28} />
 ```
 
 ## 접근성
 
 - `<svg>` 브랜드 심볼이므로 단독 로고 링크 안에서는 부모 `<a>`에 `aria-label`을 두고 심볼에는 `aria-hidden="true"`를 지정합니다. 비인터랙티브 심볼이므로 키보드·포커스 동작은 해당 없습니다.
+
+## 변경 이력
+
+- **ED. 04 (`v0.1.0`)**: 아키타입 B 순서 정규화(Preview → Props → 상태·사이즈 → 토큰 → 사용 규칙 → 조형 구조 → 접근성), `/plates` `PL. 21` 연동

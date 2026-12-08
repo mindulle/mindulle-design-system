@@ -7,28 +7,76 @@ archetype: foundation
 
 모든 간격은 **4px 배수** 스케일에서 파생됩니다. 숫자 스케일(`--mds-spacing-N`)을 직접 쓰기보다 **역할 토큰**(`--mds-space-*`)을 우선 사용합니다.
 
-## 의미 토큰
+## 간격 토큰
 
-| 토큰 | 값 | 용도 |
-| :--- | ---: | :--- |
-| `--mds-space-gap-xs` | 4px | 아이콘-텍스트 등 미세 간격 |
-| `--mds-space-gap-sm` | 8px | 인라인 요소 간 |
-| `--mds-space-gap-item` | 16px | 리스트 항목 간 |
-| `--mds-space-gap-group` | 24px | 그룹 간 |
-| `--mds-space-gap-section` | 32px | 섹션 간 |
-| `--mds-space-container-sm` | 12px | 좁은 컨테이너 패딩 |
-| `--mds-space-container-md` | 16px | 기본 컨테이너 패딩 |
-| `--mds-space-container-lg` | 24px | 넓은 컨테이너 패딩 |
-| `--mds-space-container-page` | 32px | 페이지 좌우 여백 |
-| `--mds-space-element-py` | 8px | 요소 상하 패딩 |
-| `--mds-space-element-px` | 16px | 요소 좌우 패딩 |
+| 토큰                         | 값     | 용도                              |
+| :--------------------------- | :----- | :-------------------------------- |
+| `--mds-space-gap-xs`         | `4px`  | 아이콘-텍스트 등 미세 간격        |
+| `--mds-space-gap-sm`         | `8px`  | 인라인 요소 간                    |
+| `--mds-space-gap-item`       | `16px` | 리스트 항목 간                    |
+| `--mds-space-gap-group`      | `24px` | 그룹 간                           |
+| `--mds-space-gap-section`    | `32px` | 섹션 간                           |
+| `--mds-space-container-sm`   | `12px` | 좁은 컨테이너 패딩                |
+| `--mds-space-container-md`   | `16px` | 기본 컨테이너 패딩                |
+| `--mds-space-container-lg`   | `24px` | 넓은 컨테이너 패딩                |
+| `--mds-space-container-page` | `32px` | 페이지 좌우 여백                  |
+| `--mds-space-element-py`     | `8px`  | 요소 상하 패딩                    |
+| `--mds-space-element-px`     | `16px` | 요소 좌우 패딩                    |
+| `--mds-touch-min`            | `44px` | 최소 터치 타깃 (문서 하한 `40px`) |
+
+## 시각 표본
+
+<div
+  data-audit-block="specimen"
+  className="not-prose my-6 rounded-sm border-2 border-border-default bg-fd-card p-4"
+>
+  <div className="flex items-end gap-4 flex-wrap">
+    {[
+      ['gap-xs', '4px'],
+      ['gap-sm', '8px'],
+      ['gap-item', '16px'],
+      ['gap-group', '24px'],
+      ['gap-section', '32px'],
+    ].map(([name, value]) => (
+      <div key={name} className="flex flex-col items-center gap-1">
+        <div className="bg-brand-primary" style={{ width: value, height: '48px' }} />
+        <span className="font-mono text-xs text-brand-primary">{name}</span>
+        <span className="font-mono text-xs text-text-secondary">{value}</span>
+      </div>
+    ))}
+  </div>
+</div>
 
 ## 숫자 스케일
 
 `--mds-spacing-0` · `1(4px)` · `2(8px)` · `3(12px)` · `4(16px)` · `5(20px)` · `6(24px)` · `8(32px)` · `10(40px)` · `12(48px)` · `16(64px)` · `20(80px)` · `24(96px)`
 
+## 코드 사용법
+
+```css
+.stack > * + * {
+  margin-top: var(--mds-space-gap-item); /* 16px */
+}
+.panel {
+  padding: var(--mds-space-container-lg); /* 24px */
+  gap: var(--mds-space-gap-group); /* 24px */
+}
+```
+
+```tsx
+<div className="flex flex-col gap-mds-gap-item p-mds-container-lg">…</div>
+```
+
 ## 사용 규칙
 
 - 임의 값(예: `13px`, `27px`)을 만들지 않습니다. 스케일에서 가장 가까운 값으로 스냅합니다.
 - 여백은 **레이아웃 간격(gap)**으로 해결하고, 요소마다 margin을 흩뿌리지 않습니다.
-- 섹션 간격은 데스크톱 32px, 모바일 24px를 기본으로 합니다.
+- 섹션 간격은 데스크톱 `32px`, 모바일 `24px`를 기본으로 합니다.
+- 대화형 요소는 `min-h-10`(`40px`) 이상, 터치 지향 화면은 `--mds-touch-min`(`44px`)을 지킵니다.
+- **쓰지 않는 경우**: 시각적 정렬을 위해 음수 margin으로 겹치지 않습니다. 겹침이 필요하면 `grid` 배치를 씁니다.
+
+### 기준 문서
+
+- [Radius](/docs/foundations/radius) — `4px` 모듈러 곡률
+- [Typography](/docs/foundations/typography) — 행간·자간과의 결합
+- [Button](/docs/components/button) — `min-h-10` 탭 타깃 실제 적용

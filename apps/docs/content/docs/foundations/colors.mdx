@@ -5,18 +5,34 @@ icon: Palette
 archetype: foundation
 ---
 
+민들레 디자인 시스템은 OKLCH 기반으로 정밀 조율된 **2-Tier W3C 표준 토큰 구조**를 채택합니다. 컴포넌트는 Primitive 원시 팔레트를 직접 참조하지 않고, 의미 기반 시맨틱 토큰만 사용합니다.
+
+- **Tier 1 (Primitives)**: 원시 색상 팔레트(`--mds-primitive-*`). UI에서 직접 참조하지 않습니다.
+- **Tier 2 (Semantics)**: 의미 기반 시맨틱 토큰(`--mds-color-*`). 컴포넌트가 참조하는 유일한 층입니다.
+
 > 💡 **브랜드 헌법 연동**: 모든 색상 토큰은 [민들레 마스터 브랜드 북 (The Master Brand Book)](/docs/brand)의 **85:15 신문지 활판 인쇄 헌법**에 따라 운용됩니다. 신문지 지면은 별도 토큰 세트가 아니라 **표면 스코프**로 구현합니다 — `data-surface="editorial"`을 적용하면 `background/*`·`text/*`·`border/*`·`brand/*` 값이 종이·잉크 팔레트로 재매핑됩니다.
 
-민들레 디자인 시스템은 OKLCH 기반으로 정밀 조율된 2-Tier W3C 표준 토큰 구조를 채택합니다.
+## 색상 토큰
 
-- **Tier 1 (Primitives)**: 원시 색상 팔레트. UI에서 직접 참조하지 않습니다.
-- **Tier 2 (Semantics)**: 의미 기반 시맨틱 토큰. 컴포넌트는 오직 이 토큰만을 참조합니다.
+| 토큰                              | 값                                   | 용도                     |
+| :-------------------------------- | :----------------------------------- | :----------------------- |
+| `--mds-color-brand-primary`       | `#9e5a03` (Light) / `#ffc837` (Dark) | 단일 브랜드 액션 축      |
+| `--mds-color-brand-primary-hover` | `#824902` / `#e6b432`                | 브랜드 액션 호버         |
+| `--mds-color-brand-accent`        | `#eab308` / `#ffd166`                | 포커스 링·스팟 포인트    |
+| `--mds-color-background-base`     | `#fbfbfa` / `#12151d`                | 전체 화면 바탕           |
+| `--mds-color-background-surface`  | `#ffffff` / `#1b202c`                | 카드·패널 1단계 표면     |
+| `--mds-color-background-elevated` | `#ffffff` / `#242b3b`                | 모달·드롭다운 2단계 표면 |
+| `--mds-color-text-primary`        | `#18181b` / `#f1f5f9`                | 제목·본문                |
+| `--mds-color-text-secondary`      | `#52525b` / `#94a3b8`                | 보조 설명                |
+| `--mds-color-text-muted`          | `#71717a` / `#94a3b8`                | 캡션·메타 (WCAG AA)      |
+| `--mds-color-border-default`      | `#e4e4e7` / `#2c3547`                | 2px 스템 경계선          |
+| `--mds-color-border-subtle`       | `#f4f4f5` / `#1f2635`                | 1px 헤어라인             |
 
 <ColorMatrix />
 
-## CSS 변수 직접 사용법
+## 코드 사용법
 
-CSS 모듈이나 인라인 스타일에서 `--mds-*` 접두사의 변수를 직접 호출할 수 있습니다:
+CSS 모듈이나 인라인 스타일에서 `--mds-*` 접두사 변수를 직접 호출합니다. Tailwind 유틸리티는 `app/global.css`의 `@theme` 매핑(`bg-bg-surface`, `text-text-primary`, `border-border-default` 등)으로 도달합니다.
 
 ```css
 .my-card {
@@ -26,3 +42,21 @@ CSS 모듈이나 인라인 스타일에서 `--mds-*` 접두사의 변수를 직�
   border-radius: var(--mds-radius-sm);
 }
 ```
+
+```tsx
+<Card className="bg-bg-surface text-text-primary border-border-default">
+  <span className="text-text-secondary">시맨틱 토큰만 사용합니다</span>
+</Card>
+```
+
+## 사용 규칙
+
+- 컴포넌트에서 **Primitive를 직접 참조하지 않습니다.** 항상 `--mds-color-*` 시맨틱 토큰을 씁니다.
+- 브랜드 골드는 화면당 15% 이하로 제한합니다(85:15 헌법). 채움면이 필요하면 `brand-primary` 한 곳에만 씁니다.
+- **쓰지 않는 경우**: 순수 `#000`/`#fff`, 혹은 상태 의미 없이 임의 hex를 넣지 않습니다. 상태색은 `state-*` 토큰만 씁니다.
+
+### 기준 문서
+
+- [Radius](/docs/foundations/radius) — `4px` Weathered Radius와 컴포넌트별 곡률
+- [Elevation](/docs/foundations/elevation) — 그림자 없는 3단계 깊이
+- [Brand Book](/docs/brand) — 85:15 조형 헌법과 표면 스코프

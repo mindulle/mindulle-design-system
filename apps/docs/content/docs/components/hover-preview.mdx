@@ -5,19 +5,58 @@ icon: Eye
 archetype: component
 ---
 
-문맥을 벗어나지 않고도 외부 링크나 세부 노트의 제목과 요약을 즉시 탐색할 수 있습니다.
+문맥을 벗어나지 않고도 외부 링크나 세부 노트의 제목과 요약을 즉시 탐색할 수 있습니다. 300ms 지연 후 팝업을 열어 스쳐 지나가는 호버를 걸러냅니다.
 
 <ComponentPreview name="HoverPreview" />
 
 ## Props 명세
 
-| Prop | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `children` | `React.ReactNode` | — | 링크 텍스트 본문 |
-| `slug` | `string` | — | 대상 노트 식별자 (slug) |
-| `fetchNote` | `(slug: string) => Promise<{ title: string; excerpt: string }>` | — | 비동기 요약 페처 함수 |
-| `href` | `string` | — | 클릭 시 이동할 링크 URL |
+| Prop        | Type                                     | Default         | Description                                                   |
+| :---------- | :--------------------------------------- | :-------------- | :------------------------------------------------------------ |
+| `children`  | `React.ReactNode`                        | —               | 링크 텍스트 본문 (필수)                                       |
+| `slug`      | `string`                                 | —               | 대상 노트 식별자 (필수)                                       |
+| `fetchNote` | `(slug: string) => Promise<NotePreview>` | —               | 비동기 요약 페처 (필수). `NotePreview`는 `{ title, excerpt }` |
+| `href`      | `string`                                 | `/notes/{slug}` | 클릭 시 이동할 링크 URL                                       |
+
+> `NotePreview` 타입은 `{ title: string; excerpt: string }`입니다. 데이터 페칭은 소비자(앱)가 주입하고, 컴포넌트는 표시만 담당합니다.
+
+## 상태·사이즈
+
+| 축        | 값                               | 비고                                                          |
+| :-------- | :------------------------------- | :------------------------------------------------------------ |
+| `variant` | 해당 없음                        | 단일 밑줄 링크 + 말풍선 고정                                  |
+| `size`    | 해당 없음                        | 팝업 너비 `w-80`(`320px`), 패딩 `16px`, 곡률 `4px`            |
+| `state`   | `idle` \| `loading` \| `visible` | `fetchNote` 진행 중 `loading`, 완료 후 `title`/`excerpt` 표시 |
+
+## 토큰
+
+- 링크: `--mds-color-brand-primary`, 밑줄 `--mds-color-border-subtle` (호버 시 `brand-primary`)
+- 팝업 배경: `--mds-color-background-elevated`
+- 팝업 보더: `--mds-color-border-strong` 1px
+- 곡률: `--mds-radius-sm` (`4px`)
+
+## 사용 규칙
+
+- 본문 흐름을 끊지 않는 **보조 정보**일 때만 씁니다. 필수 정보·주요 내비게이션을 팝업에만 두지 않습니다.
+- 팝업 안에는 클릭 가능한 액션을 넣지 않습니다(`pointer-events-none`). 이동은 링크 자체의 `href`로 처리합니다.
+- **쓰지 않는 경우**: 짧은 용어 툴팁에는 `Tooltip`을 씁니다. `HoverPreview`는 제목+요약 두 줄 이상일 때 의미가 있습니다.
+
+```tsx
+import { HoverPreview } from '@mindulle/ui';
+
+<HoverPreview
+  slug="mds-docs"
+  href="https://design.sonagi.space"
+  fetchNote={async (slug) => ({ title: '민들레 문서', excerpt: '22종 컴포넌트 스펙' })}
+>
+  MDS 공식 문서 포털
+</HoverPreview>;
+```
 
 ## 접근성
 
-- 프리뷰 팝오버에 `role="tooltip"`을 적용하며 호버 및 포커스 트리거를 지원합니다. 키보드 사용자도 접근할 수 있도록 프리뷰 안에만 의존하는 필수 액션은 배치하지 않습니다.
+- 프리뷰 팝오버에 `role="tooltip"`을 적용하며 `onMouseEnter`/`onMouseLeave`(호버)와 `onFocus`/`onBlur`(키보드 포커스) 트리거를 모두 지원합니다. 블러 시 포커스가 팝업 밖으로 나갈 때만 닫히며, 키보드 사용자도 접근할 수 있도록 프리뷰 안에만 의존하는 필수 액션은 배치하지 않습니다.
+
+## 변경 이력
+
+- **ED. 04 (`v0.1.0`)**: `NotePreview` 타입과 `href` 기본값 명시, 포커스 트리거(`onFocus`/`onBlur`) 서술 정합, 상태·사이즈·토큰 섹션 추가, `/plates` `PL. 20` 연동

@@ -29,8 +29,57 @@ archetype: foundation
 | 퇴장               | `base`    | `in`      | 닫히는 패널                       |
 | 포커스             | 지연 없음 | —         | 2px 아웃라인, 오프셋 2px          |
 
+## 시각 표본
+
+<div
+  data-audit-block="specimen"
+  className="not-prose my-6 rounded-sm border-2 border-border-default bg-fd-card p-4"
+>
+  <div className="flex flex-col gap-3">
+    <div className="flex items-center gap-3">
+      <span className="font-mono text-xs text-brand-primary w-20">fast · 100ms</span>
+      <div className="h-2 flex-1 rounded-sm bg-brand-primary" style={{ maxWidth: '16.6%' }} />
+    </div>
+    <div className="flex items-center gap-3">
+      <span className="font-mono text-xs text-brand-primary w-20">base · 150ms</span>
+      <div className="h-2 flex-1 rounded-sm bg-brand-primary" style={{ maxWidth: '25%' }} />
+    </div>
+    <div className="flex items-center gap-3">
+      <span className="font-mono text-xs text-brand-primary w-20">slow · 250ms</span>
+      <div className="h-2 flex-1 rounded-sm bg-brand-primary" style={{ maxWidth: '41.6%' }} />
+    </div>
+  </div>
+</div>
+
+## 코드 사용법
+
+```css
+.mds-link {
+  transition: color var(--mds-duration-base) var(--mds-ease-default);
+}
+
+.mds-lift {
+  transition: transform var(--mds-duration-slow) var(--mds-ease-golden);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-lift {
+    transform: none;
+    transition: none;
+  }
+}
+```
+
+## 사용 규칙
+
 - 이동은 `slow + golden`, 나타남은 `base + out`이 기본입니다.
 - 한 화면에서 같은 역할은 같은 조합을 씁니다. 섹션마다 커브를 바꾸지 않습니다.
+
+## 사용 규칙
+
+- 이동은 `slow + golden`, 나타남은 `base + out`이 기본입니다.
+- 한 화면에서 같은 역할은 같은 조합을 씁니다. 섹션마다 커브를 바꾸지 않습니다.
+- **쓰지 않는 경우**: 장식적 루프·패럴랙스에는 쓰지 않습니다. 모션은 상태 변화의 피드백에만 씁니다.
 
 ## 상태
 

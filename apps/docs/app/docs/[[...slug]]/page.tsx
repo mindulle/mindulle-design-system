@@ -1,10 +1,6 @@
+import type { ComponentProps } from 'react';
 import { source } from '@/lib/source';
-import {
-  DocsBody,
-  DocsDescription,
-  DocsPage,
-  DocsTitle,
-} from 'fumadocs-ui/page';
+import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/page';
 import { notFound } from 'next/navigation';
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import { ComponentPreview } from '@/components/sandbox/ComponentPreview';
@@ -13,6 +9,21 @@ import { TypographySpecimen } from '@/components/tokens/TypographySpecimen';
 import { IconGalleryViewer } from '@/components/tokens/IconGalleryViewer';
 import { BrandShowcase } from '@/components/brand/BrandShowcase';
 import { BrandAssetsGallery } from '@/components/brand/BrandAssetsGallery';
+
+/**
+ * Every Markdown table in `/docs/*` gets the same horizontal-scroll shell the
+ * portfolio case studies use: a focusable `region` wrapper so 390px phones can
+ * pan wide tables (and keyboard users can focus + arrow-scroll) without the
+ * prose column clipping cells. Visual rules live in `app/global.css`
+ * (`.mds-doc-table`); this only supplies the DOM contract.
+ */
+function MdxTable(props: ComponentProps<'table'>) {
+  return (
+    <div className="mds-doc-table" role="region" aria-label="문서 표" tabIndex={0}>
+      <table {...props} />
+    </div>
+  );
+}
 
 interface PageProps {
   params: Promise<{ slug?: string[] }>;
@@ -35,6 +46,7 @@ export default async function Page({ params }: PageProps) {
           components={
             {
               ...defaultMdxComponents,
+              table: MdxTable,
               ComponentPreview,
               ColorMatrix,
               TypographySpecimen,

@@ -3,277 +3,930 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import {
-  Button,
-  Badge,
-  Input,
-  Checkbox,
-  Radio,
-  Card,
+  Accordion,
   Avatar,
-  Pagination,
+  Badge,
+  Button,
+  Card,
+  Checkbox,
+  HoverPreview,
+  Input,
+  ListItem,
   MindulleLogo,
+  MobileHeader,
+  Modal,
+  Pagination,
+  Radio,
+  Select,
   SonagiLogo,
+  TableOfContents,
+  Tabs,
+  Textarea,
+  Toast,
+  Tooltip,
+  TopBar,
 } from '@mindulle/ui';
 
-export function PlatesCatalogue() {
-  const [page, setPage] = useState(2);
+/**
+ * PL. 01–22 — the complete `@mindulle/ui` specimen register.
+ *
+ * Every plate renders the real component (never a hand-drawn look-alike) and
+ * keeps its own variant/state state so the specimen stage is genuinely live.
+ * `PLATES_REGISTRY.length` is asserted against the package export count by the
+ * page header copy ("22 Interactive Specimen Plates").
+ */
+
+export type PlateCategory = 'Primitives' | 'Forms' | 'Navigation' | 'Overlays' | 'Brand';
+
+export interface PlateAxis {
+  /** State key used inside the plate's state record. */
+  key: string;
+  /** Human label printed above the toggle group. */
+  label: string;
+  options: { value: string; label: string }[];
+}
+
+type PlateState = Record<string, string>;
+type SetPlateState = (patch: PlateState) => void;
+
+export interface PlateDefinition {
+  /** `PL. 01` … `PL. 22` */
+  id: string;
+  /** `/docs/components/<slug>` target */
+  slug: string;
+  /** Component name in `@mindulle/ui` */
+  name: string;
+  category: PlateCategory;
+  /** Editorial caption for the plate. */
+  title: string;
+  /** Mono spec line under the caption. */
+  meta: string;
+  /** Variant/state toggle axes. Omit for a pure snapshot plate. */
+  axes?: PlateAxis[];
+  /** Initial state; falls back to the first option of every axis. */
+  defaultState?: PlateState;
+  /** Renders the live component for the current state. */
+  stage: (state: PlateState, setState: SetPlateState) => React.ReactNode;
+}
+
+const CATEGORY_ORDER: PlateCategory[] = ['Primitives', 'Forms', 'Navigation', 'Overlays', 'Brand'];
+
+/** The 22 plates, grouped by category so PL. numbers read 01→22 in order. */
+export const PLATES_REGISTRY: PlateDefinition[] = [
+  // ── Primitives ────────────────────────────────────────────────────────────
+  {
+    id: 'PL. 01',
+    slug: 'button',
+    name: 'Button',
+    category: 'Primitives',
+    title: '유일한 채움면',
+    meta: 'Button · variant="primary" · 2px stem',
+    axes: [
+      {
+        key: 'variant',
+        label: 'variant',
+        options: [
+          { value: 'primary', label: 'primary' },
+          { value: 'secondary', label: 'secondary' },
+          { value: 'danger', label: 'danger' },
+        ],
+      },
+      {
+        key: 'size',
+        label: 'size',
+        options: [
+          { value: 'sm', label: 'sm' },
+          { value: 'md', label: 'md' },
+          { value: 'lg', label: 'lg' },
+        ],
+      },
+    ],
+    stage: (state) => (
+      <Button variant={state.variant as 'primary'} size={state.size as 'md'}>
+        Primary action
+      </Button>
+    ),
+  },
+  {
+    id: 'PL. 02',
+    slug: 'badge',
+    name: 'Badge',
+    category: 'Primitives',
+    title: '행동이 아닌 상태의 표식',
+    meta: 'Badge · pill (status) · label (tag)',
+    axes: [
+      {
+        key: 'variant',
+        label: 'variant',
+        options: [
+          { value: 'pill', label: 'pill' },
+          { value: 'label', label: 'label' },
+        ],
+      },
+      {
+        key: 'color',
+        label: 'color',
+        options: [
+          { value: 'info', label: 'info' },
+          { value: 'success', label: 'success' },
+          { value: 'warning', label: 'warning' },
+          { value: 'danger', label: 'danger' },
+        ],
+      },
+    ],
+    stage: (state) => (
+      <div className="flex flex-wrap justify-center gap-2">
+        <Badge variant={state.variant as 'pill'} color={state.color as 'info'}>
+          {state.color === 'info' ? 'INFO' : state.color.toUpperCase()}
+        </Badge>
+        <Badge variant="label" color="danger">
+          DEPRECATED
+        </Badge>
+      </div>
+    ),
+  },
+  {
+    id: 'PL. 03',
+    slug: 'card',
+    name: 'Card',
+    category: 'Primitives',
+    title: '블러 섀도우 없는 평면 위계',
+    meta: 'Card · elevation · 2px stem · 4px radius',
+    axes: [
+      {
+        key: 'elevation',
+        label: 'elevation',
+        options: [
+          { value: 'flat', label: 'flat' },
+          { value: 'raised', label: 'raised' },
+          { value: 'floating', label: 'floating' },
+        ],
+      },
+    ],
+    stage: (state) => (
+      <Card elevation={state.elevation as 'raised'} className="w-full max-w-[230px]">
+        <span className="font-mono text-xs-tight text-brand-primary uppercase">
+          {state.elevation} surface
+        </span>
+        <span className="text-sm-tight font-medium">선으로만 층위를 만든다</span>
+      </Card>
+    ),
+  },
+  {
+    id: 'PL. 04',
+    slug: 'avatar',
+    name: 'Avatar',
+    category: 'Primitives',
+    title: '이미지 유실 시 이니셜 폴백',
+    meta: 'Avatar · sm / md / lg · 1px hairline frame',
+    axes: [
+      {
+        key: 'size',
+        label: 'size',
+        options: [
+          { value: 'sm', label: 'sm' },
+          { value: 'md', label: 'md' },
+          { value: 'lg', label: 'lg' },
+        ],
+      },
+    ],
+    stage: (state) => (
+      <div className="flex items-center gap-4">
+        <Avatar initials="MD" size={state.size as 'md'} />
+        <Avatar initials="SG" size="lg" />
+        <Avatar initials="DS" size="sm" />
+      </div>
+    ),
+  },
+  {
+    id: 'PL. 05',
+    slug: 'list-item',
+    name: 'ListItem',
+    category: 'Primitives',
+    title: '목록 한 행의 제목·설명·슬롯',
+    meta: 'ListItem · leftSlot / rightSlot · isInteractive',
+    axes: [
+      {
+        key: 'interactive',
+        label: 'isInteractive',
+        options: [
+          { value: 'true', label: 'true' },
+          { value: 'false', label: 'false' },
+        ],
+      },
+    ],
+    stage: (state) => (
+      <div className="w-full max-w-[280px] border-2 border-border-default rounded-sm bg-bg-surface">
+        <ListItem
+          title="민들레 스튜디오 코어"
+          description="@mindulle/tokens · @mindulle/ui"
+          isInteractive={state.interactive === 'true'}
+          leftSlot={<Avatar initials="MD" size="sm" />}
+        />
+        <ListItem
+          title="W3C 시맨틱 토큰"
+          description="Primitives → Semantics 2-Tier"
+          isInteractive={state.interactive === 'true'}
+          leftSlot={<Avatar initials="SO" size="sm" />}
+        />
+      </div>
+    ),
+  },
+
+  // ── Forms ─────────────────────────────────────────────────────────────────
+  {
+    id: 'PL. 06',
+    slug: 'input',
+    name: 'Input',
+    category: 'Forms',
+    title: '그림자 없이 선으로 구획된 입력',
+    meta: 'Input · 2px border · 4px radius',
+    axes: [
+      {
+        key: 'state',
+        label: 'state',
+        options: [
+          { value: 'resting', label: 'default' },
+          { value: 'error', label: 'error' },
+          { value: 'disabled', label: 'disabled' },
+        ],
+      },
+    ],
+    stage: (state) => (
+      <div className="w-full max-w-[240px]">
+        <Input
+          aria-label="Token key"
+          defaultValue="--mds-color-brand-primary"
+          error={state.state === 'error'}
+          disabled={state.state === 'disabled'}
+          readOnly
+        />
+      </div>
+    ),
+  },
+  {
+    id: 'PL. 07',
+    slug: 'textarea',
+    name: 'Textarea',
+    category: 'Forms',
+    title: '여러 줄 서술을 담는 2px 경계면',
+    meta: 'Textarea · label / description · resize-y',
+    axes: [
+      {
+        key: 'state',
+        label: 'state',
+        options: [
+          { value: 'resting', label: 'default' },
+          { value: 'error', label: 'error' },
+          { value: 'disabled', label: 'disabled' },
+        ],
+      },
+    ],
+    stage: (state) => (
+      <div className="w-full max-w-[260px]">
+        <Textarea
+          label="변경 사유"
+          description={
+            state.state === 'error' ? '필수 입력입니다.' : '릴리즈 노트에 그대로 반영됩니다.'
+          }
+          rows={2}
+          error={state.state === 'error'}
+          disabled={state.state === 'disabled'}
+          placeholder="이번 변경의 이유를 적어 주세요."
+        />
+      </div>
+    ),
+  },
+  {
+    id: 'PL. 08',
+    slug: 'select',
+    name: 'Select',
+    category: 'Forms',
+    title: '시스템 드롭다운 + 커스텀 셰브론',
+    meta: 'Select · label / description · appearance-none',
+    axes: [
+      {
+        key: 'state',
+        label: 'state',
+        options: [
+          { value: 'resting', label: 'default' },
+          { value: 'error', label: 'error' },
+          { value: 'disabled', label: 'disabled' },
+        ],
+      },
+    ],
+    stage: (state) => (
+      <div className="w-full max-w-[240px]">
+        <Select
+          label="표면 단계"
+          description={
+            state.state === 'error' ? '유효하지 않은 값입니다.' : '기본 표면은 Surface 입니다.'
+          }
+          placeholder="옵션을 선택하세요"
+          error={state.state === 'error'}
+          disabled={state.state === 'disabled'}
+          defaultValue=""
+        >
+          <option value="base">Base (0)</option>
+          <option value="surface">Surface (1)</option>
+          <option value="elevated">Elevated (2)</option>
+        </Select>
+      </div>
+    ),
+  },
+  {
+    id: 'PL. 09',
+    slug: 'checkbox',
+    name: 'Checkbox',
+    category: 'Forms',
+    title: '복수 선택의 2px 사각 문법',
+    meta: 'Checkbox · 4px radius · indeterminate',
+    axes: [
+      {
+        key: 'state',
+        label: 'state',
+        options: [
+          { value: 'checked', label: 'checked' },
+          { value: 'unchecked', label: 'unchecked' },
+          { value: 'indeterminate', label: 'indeterminate' },
+        ],
+      },
+    ],
+    stage: (state) => (
+      <div className="space-y-2.5">
+        <Checkbox
+          label="2px 획 기준 통과"
+          description="감사 루브릭 R8을 만족합니다."
+          checked={state.state === 'checked'}
+          indeterminate={state.state === 'indeterminate'}
+          readOnly
+        />
+        <Checkbox label="비활성 상태" disabled />
+      </div>
+    ),
+  },
+  {
+    id: 'PL. 10',
+    slug: 'radio',
+    name: 'Radio',
+    category: 'Forms',
+    title: '배타 선택의 full-round 문법',
+    meta: 'Radio · rounded-full · border-2',
+    axes: [
+      {
+        key: 'value',
+        label: 'checked',
+        options: [
+          { value: 'magazine', label: 'magazine' },
+          { value: 'broadsheet', label: 'broadsheet' },
+        ],
+      },
+    ],
+    stage: (state) => (
+      <div className="space-y-2.5">
+        <Radio
+          name="plate-radio"
+          value="magazine"
+          label="매거진 아키타입"
+          checked={state.value === 'magazine'}
+          readOnly
+        />
+        <Radio
+          name="plate-radio"
+          value="broadsheet"
+          label="브로드시트 아키타입"
+          checked={state.value === 'broadsheet'}
+          readOnly
+        />
+      </div>
+    ),
+  },
+
+  // ── Navigation ────────────────────────────────────────────────────────────
+  {
+    id: 'PL. 11',
+    slug: 'tabs',
+    name: 'Tabs',
+    category: 'Navigation',
+    title: '동일 위계의 뷰 전환',
+    meta: 'Tabs.Container · Tabs.Item · isActive',
+    axes: [
+      {
+        key: 'active',
+        label: 'isActive',
+        options: [
+          { value: 'tab-1', label: '전체보기' },
+          { value: 'tab-2', label: '파운데이션' },
+          { value: 'tab-3', label: '컴포넌트' },
+        ],
+      },
+    ],
+    stage: (state, setState) => (
+      <div className="w-full max-w-[280px]">
+        <Tabs.Container>
+          <Tabs.Item
+            isActive={state.active === 'tab-1'}
+            onClick={() => setState({ active: 'tab-1' })}
+          >
+            전체보기
+          </Tabs.Item>
+          <Tabs.Item
+            isActive={state.active === 'tab-2'}
+            onClick={() => setState({ active: 'tab-2' })}
+          >
+            파운데이션
+          </Tabs.Item>
+          <Tabs.Item
+            isActive={state.active === 'tab-3'}
+            onClick={() => setState({ active: 'tab-3' })}
+          >
+            컴포넌트
+          </Tabs.Item>
+        </Tabs.Container>
+      </div>
+    ),
+  },
+  {
+    id: 'PL. 12',
+    slug: 'accordion',
+    name: 'Accordion',
+    category: 'Navigation',
+    title: '문헌형 접기와 펼치기',
+    meta: 'Accordion.Container · Accordion.Item · defaultExpanded',
+    axes: [
+      {
+        key: 'expanded',
+        label: 'defaultExpanded',
+        options: [
+          { value: 'true', label: 'expanded' },
+          { value: 'false', label: 'collapsed' },
+        ],
+      },
+    ],
+    stage: (state) => (
+      <div className="w-full max-w-[280px] bg-bg-surface border-2 border-border-default rounded-sm">
+        <Accordion.Container key={state.expanded}>
+          <Accordion.Item
+            title="민들레 디자인 시스템이란?"
+            defaultExpanded={state.expanded === 'true'}
+          >
+            2px 획과 4px 곡률을 헌법으로 삼는 실무 디자인 시스템입니다.
+          </Accordion.Item>
+          <Accordion.Item title="W3C 토큰은 어떻게 공급되나요?">
+            @mindulle/tokens 패키지가 CSS Custom Properties로 주입합니다.
+          </Accordion.Item>
+        </Accordion.Container>
+      </div>
+    ),
+  },
+  {
+    id: 'PL. 13',
+    slug: 'pagination',
+    name: 'Pagination',
+    category: 'Navigation',
+    title: '판면 번호 이동 장치',
+    meta: 'Pagination · tabular-nums · 40px tap target',
+    axes: [
+      {
+        key: 'totalPages',
+        label: 'totalPages',
+        options: [
+          { value: '5', label: '5' },
+          { value: '10', label: '10' },
+        ],
+      },
+    ],
+    defaultState: { totalPages: '5', page: '2' },
+    stage: (state, setState) => (
+      <Pagination
+        currentPage={Number(state.page ?? 2)}
+        totalPages={Number(state.totalPages ?? 5)}
+        onPageChange={(page) => setState({ page: String(page) })}
+      />
+    ),
+  },
+  {
+    id: 'PL. 14',
+    slug: 'top-bar',
+    name: 'TopBar',
+    category: 'Navigation',
+    title: '데스크톱 공통 3분할 헤더',
+    meta: 'TopBar · brand / nav / actions · sticky',
+    axes: [
+      {
+        key: 'sticky',
+        label: 'sticky',
+        options: [
+          { value: 'true', label: 'true' },
+          { value: 'false', label: 'false' },
+        ],
+      },
+    ],
+    stage: (state) => (
+      <div className="w-full">
+        <TopBar
+          sticky={state.sticky === 'true'}
+          brand={<MindulleLogo size={22} />}
+          nav={
+            <>
+              <a className="text-xs text-text-secondary" href="#docs">
+                Docs
+              </a>
+              <a className="text-xs text-text-secondary" href="#components">
+                Components
+              </a>
+            </>
+          }
+          actions={<span className="font-mono text-xs-tight text-text-muted">ED. 04</span>}
+        />
+      </div>
+    ),
+  },
+  {
+    id: 'PL. 15',
+    slug: 'mobile-header',
+    name: 'MobileHeader',
+    category: 'Navigation',
+    title: '모바일 56px 타이틀 바',
+    meta: 'MobileHeader · menuExpanded · 40px menu',
+    axes: [
+      {
+        key: 'menu',
+        label: 'menuExpanded',
+        options: [
+          { value: 'true', label: 'open' },
+          { value: 'false', label: 'closed' },
+        ],
+      },
+    ],
+    stage: (state) => (
+      <div className="w-full max-w-[390px] border border-border-subtle">
+        <MobileHeader
+          title="민들레 정원"
+          menuExpanded={state.menu === 'true'}
+          onMenuClick={() => undefined}
+        />
+      </div>
+    ),
+  },
+  {
+    id: 'PL. 16',
+    slug: 'table-of-contents',
+    name: 'TableOfContents',
+    category: 'Navigation',
+    title: '문헌형 목차와 골드 활성 바',
+    meta: 'TableOfContents · activeId · 2px rail',
+    axes: [
+      {
+        key: 'active',
+        label: 'activeId',
+        options: [
+          { value: 'philosophy', label: 'philosophy' },
+          { value: 'colors', label: 'colors' },
+          { value: 'typography', label: 'typography' },
+        ],
+      },
+    ],
+    stage: (state) => (
+      <div className="w-full max-w-[250px]">
+        <TableOfContents
+          items={[
+            { id: 'philosophy', label: '1. 디자인 철학' },
+            { id: 'colors', label: '2. 색상 시스템' },
+            { id: 'typography', label: '3. 타이포그래피', depth: 1 },
+          ]}
+          activeId={state.active}
+        />
+      </div>
+    ),
+  },
+
+  // ── Overlays ──────────────────────────────────────────────────────────────
+  {
+    id: 'PL. 17',
+    slug: 'modal',
+    name: 'Modal',
+    category: 'Overlays',
+    title: '포커스 트랩 + Escape 닫기 다이얼로그',
+    meta: 'Modal · isOpen · role="dialog" · aria-modal',
+    axes: [
+      {
+        key: 'open',
+        label: 'isOpen',
+        options: [
+          { value: 'false', label: 'closed' },
+          { value: 'true', label: 'open' },
+        ],
+      },
+    ],
+    stage: (state, setState) => (
+      <div className="flex flex-col items-center gap-2">
+        <Button size="sm" onClick={() => setState({ open: 'true' })}>
+          모달 열기
+        </Button>
+        <span className="font-mono text-xs-tight text-text-muted">
+          Tab / Shift+Tab · Esc 로 닫힙니다
+        </span>
+        <Modal
+          isOpen={state.open === 'true'}
+          onClose={() => setState({ open: 'false' })}
+          title="MDS 표준 모달"
+          description="백드롭·포커스 트랩·Escape 닫기가 기본 내장됩니다."
+          footer={
+            <>
+              <Button variant="secondary" size="sm" onClick={() => setState({ open: 'false' })}>
+                취소
+              </Button>
+              <Button size="sm" onClick={() => setState({ open: 'false' })}>
+                확인
+              </Button>
+            </>
+          }
+        >
+          <p className="text-sm text-text-secondary">
+            모달 본문은 <code className="font-mono text-xs-tight">children</code> 슬롯에 들어갑니다.
+          </p>
+        </Modal>
+      </div>
+    ),
+  },
+  {
+    id: 'PL. 18',
+    slug: 'toast',
+    name: 'Toast',
+    category: 'Overlays',
+    title: '비차단 상태 알림',
+    meta: 'Toast · type · onClose · max-w-sm',
+    axes: [
+      {
+        key: 'type',
+        label: 'type',
+        options: [
+          { value: 'info', label: 'info' },
+          { value: 'success', label: 'success' },
+          { value: 'warning', label: 'warning' },
+          { value: 'danger', label: 'danger' },
+        ],
+      },
+    ],
+    stage: (state) => (
+      <div className="w-full max-w-[260px]">
+        <Toast
+          title="저장 완료"
+          description="변경 사항이 반영되었습니다."
+          type={state.type as 'info'}
+        />
+      </div>
+    ),
+  },
+  {
+    id: 'PL. 19',
+    slug: 'tooltip',
+    name: 'Tooltip',
+    category: 'Overlays',
+    title: '짧은 보조 설명의 반전 표면',
+    meta: 'Tooltip · content · position · hover',
+    axes: [
+      {
+        key: 'position',
+        label: 'position',
+        options: [
+          { value: 'top', label: 'top' },
+          { value: 'bottom', label: 'bottom' },
+        ],
+      },
+    ],
+    stage: (state) => (
+      <Tooltip content="검색" position={state.position as 'top'}>
+        <button
+          type="button"
+          aria-label="검색"
+          className="inline-flex items-center min-h-10 px-3 rounded-sm border-2 border-border-default bg-bg-surface text-text-primary text-sm"
+        >
+          검색 (호버)
+        </button>
+      </Tooltip>
+    ),
+  },
+  {
+    id: 'PL. 20',
+    slug: 'hover-preview',
+    name: 'HoverPreview',
+    category: 'Overlays',
+    title: '문맥을 벗어나지 않는 위키 미리보기',
+    meta: 'HoverPreview · fetchNote · 300ms delay',
+    stage: () => (
+      <div className="max-w-[250px] text-sm leading-relaxed text-text-secondary">
+        <span>자세한 내용은 </span>
+        <HoverPreview
+          slug="mds-docs"
+          href="https://design.sonagi.space"
+          fetchNote={async () => ({
+            title: '민들레 디자인 시스템',
+            excerpt: 'The True 2px Stem과 4px Weathered Radius가 적용된 공식 포털입니다.',
+          })}
+        >
+          <span className="font-semibold text-brand-primary underline decoration-1 underline-offset-2">
+            MDS 공식 문서
+          </span>
+        </HoverPreview>
+        <span>에서 확인하세요.</span>
+      </div>
+    ),
+  },
+
+  // ── Brand ─────────────────────────────────────────────────────────────────
+  {
+    id: 'PL. 21',
+    slug: 'mindulle-logo',
+    name: 'MindulleLogo',
+    category: 'Brand',
+    title: '2px 단일 획 브랜드 심볼',
+    meta: 'MindulleLogo · size · withBackground',
+    axes: [
+      {
+        key: 'size',
+        label: 'size',
+        options: [
+          { value: '24', label: '24' },
+          { value: '40', label: '40' },
+          { value: '56', label: '56' },
+        ],
+      },
+      {
+        key: 'background',
+        label: 'withBackground',
+        options: [
+          { value: 'false', label: 'false' },
+          { value: 'true', label: 'true' },
+        ],
+      },
+    ],
+    stage: (state) => (
+      <MindulleLogo size={Number(state.size)} withBackground={state.background === 'true'} />
+    ),
+  },
+  {
+    id: 'PL. 22',
+    slug: 'sonagi-logo',
+    name: 'SonagiLogo',
+    category: 'Brand',
+    title: 'Tier 3 에디토리얼 워드마크',
+    meta: 'SonagiLogo · height · Tier 3 only',
+    axes: [
+      {
+        key: 'height',
+        label: 'height',
+        options: [
+          { value: '24', label: '24' },
+          { value: '28', label: '28' },
+          { value: '40', label: '40' },
+        ],
+      },
+    ],
+    stage: (state) => (
+      <div className="text-text-primary">
+        <SonagiLogo height={Number(state.height)} />
+      </div>
+    ),
+  },
+];
+
+const FILTERS: { key: 'all' | PlateCategory; label: string; count: number }[] = [
+  { key: 'all', label: 'All', count: PLATES_REGISTRY.length },
+  ...CATEGORY_ORDER.map((category) => ({
+    key: category as 'all' | PlateCategory,
+    label: category,
+    count: PLATES_REGISTRY.filter((plate) => plate.category === category).length,
+  })),
+];
+
+function initialPlateState(plate: PlateDefinition): PlateState {
+  const state: PlateState = { ...(plate.defaultState ?? {}) };
+  for (const axis of plate.axes ?? []) {
+    if (!(axis.key in state)) state[axis.key] = axis.options[0].value;
+  }
+  return state;
+}
+
+function TogglePill({
+  active,
+  onClick,
+  children,
+  ariaLabel,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+  ariaLabel?: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      aria-label={ariaLabel}
+      className={[
+        'inline-flex items-center justify-center min-h-10 rounded-sm px-3',
+        'font-mono text-xs-tight border-2 transition-colors duration-150',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2',
+        active
+          ? 'border-brand-primary bg-fd-background text-brand-primary font-semibold'
+          : 'border-transparent text-text-secondary hover:text-fd-foreground hover:border-fd-border',
+      ].join(' ')}
+    >
+      {children}
+    </button>
+  );
+}
+
+function PlateCard({ plate }: { plate: PlateDefinition }) {
+  const [state, setState] = useState<PlateState>(() => initialPlateState(plate));
+  const patch = (next: PlateState) => setState((prev) => ({ ...prev, ...next }));
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[2px] bg-[var(--color-fd-border)] border border-[var(--color-fd-border)]">
-      {/* PL. 01 */}
-      <div className="bg-[var(--color-fd-background)] flex flex-col">
-        <div className="bg-[var(--color-fd-muted)] h-[180px] grid place-items-center relative p-6">
-          <span className="absolute top-3 left-3.5 font-mono text-xs-tight tracking-wider text-[var(--color-fd-muted-foreground)]">
-            PL. 01
-          </span>
-          <Button variant="primary" size="md">
-            Primary action
-          </Button>
-        </div>
-        <div className="p-4 flex-1 flex flex-col justify-between gap-2">
-          <div>
-            <b className="block text-sm-tight font-semibold mb-1">유일한 채움면</b>
-            <span className="font-mono text-xs-tight text-[var(--color-fd-muted-foreground)]">
-              Button · variant=&quot;primary&quot; · radius 4
-            </span>
-          </div>
-          <Link
-            href="/docs/components/button"
-            className="inline-flex items-center min-h-10 font-mono text-xs-tight text-[var(--mds-color-brand-primary)] underline underline-offset-4"
-          >
-            Spec →
-          </Link>
-        </div>
+    <article data-plate={plate.id} className="bg-fd-background flex flex-col">
+      <div className="bg-fd-muted min-h-[180px] grid place-items-center relative p-6 overflow-hidden">
+        <span className="absolute top-3 left-3.5 font-mono text-xs-tight tracking-wider text-fd-muted-foreground">
+          {plate.id}
+        </span>
+        <div className="w-full flex items-center justify-center">{plate.stage(state, patch)}</div>
       </div>
 
-      {/* PL. 02 */}
-      <div className="bg-[var(--color-fd-background)] flex flex-col">
-        <div className="bg-[var(--color-fd-muted)] h-[180px] grid place-items-center relative p-6">
-          <span className="absolute top-3 left-3.5 font-mono text-xs-tight tracking-wider text-[var(--color-fd-muted-foreground)]">
-            PL. 02
-          </span>
-          <div className="flex gap-2">
-            <Button variant="secondary" size="md">
-              Secondary
-            </Button>
-            <Button variant="danger" size="md">
-              Danger
-            </Button>
-          </div>
+      {plate.axes ? (
+        <div
+          role="group"
+          aria-label={`${plate.name} variant controls`}
+          className="border-t-2 border-fd-border bg-fd-muted/30 px-3 py-2 flex flex-wrap items-center gap-x-4 gap-y-1"
+        >
+          {plate.axes.map((axis) => (
+            <div key={axis.key} className="flex flex-wrap items-center gap-1">
+              <span className="font-mono text-xs-tight uppercase tracking-label text-fd-muted-foreground mr-1">
+                {axis.label}
+              </span>
+              {axis.options.map((option) => (
+                <TogglePill
+                  key={option.value}
+                  active={state[axis.key] === option.value}
+                  onClick={() => patch({ [axis.key]: option.value })}
+                >
+                  {option.label}
+                </TogglePill>
+              ))}
+            </div>
+          ))}
         </div>
-        <div className="p-4 flex-1 flex flex-col justify-between gap-2">
-          <div>
-            <b className="block text-sm-tight font-semibold mb-1">되돌릴 수 있는 행동과 경고</b>
-            <span className="font-mono text-xs-tight text-[var(--color-fd-muted-foreground)]">
-              Button · 2px stem · semantic danger
-            </span>
-          </div>
-          <Link
-            href="/docs/components/button"
-            className="inline-flex items-center min-h-10 font-mono text-xs-tight text-[var(--mds-color-brand-primary)] underline underline-offset-4"
+      ) : (
+        <div className="border-t-2 border-fd-border bg-fd-muted/30 px-4 py-2 font-mono text-xs-tight text-fd-muted-foreground">
+          live · hover to preview
+        </div>
+      )}
+
+      <div className="p-4 flex-1 flex flex-col justify-between gap-2">
+        <div>
+          <b className="block text-sm-tight font-semibold mb-1">{plate.title}</b>
+          <span className="font-mono text-xs-tight text-fd-muted-foreground">{plate.meta}</span>
+        </div>
+        <Link
+          href={`/docs/components/${plate.slug}`}
+          className="inline-flex items-center min-h-10 font-mono text-xs-tight text-brand-primary underline underline-offset-4"
+        >
+          Spec →
+        </Link>
+      </div>
+    </article>
+  );
+}
+
+export function PlatesCatalogue() {
+  const [filter, setFilter] = useState<'all' | PlateCategory>('all');
+  const visible = PLATES_REGISTRY.filter((plate) => filter === 'all' || plate.category === filter);
+
+  return (
+    <div className="not-prose">
+      <div
+        role="group"
+        aria-label="Filter specimen plates by category"
+        className="flex flex-wrap items-center gap-2 mb-6"
+      >
+        {FILTERS.map((item) => (
+          <TogglePill
+            key={item.key}
+            active={filter === item.key}
+            onClick={() => setFilter(item.key)}
           >
-            Spec →
-          </Link>
-        </div>
+            {item.key === 'all' ? `All ${item.count}` : `${item.label} ${item.count}`}
+          </TogglePill>
+        ))}
+        <span className="ml-auto font-mono text-xs-tight text-fd-muted-foreground">
+          {visible.length} / {PLATES_REGISTRY.length} plates
+        </span>
       </div>
 
-      {/* PL. 03 */}
-      <div className="bg-[var(--color-fd-background)] flex flex-col">
-        <div className="bg-[var(--color-fd-muted)] h-[180px] grid place-items-center relative p-6">
-          <span className="absolute top-3 left-3.5 font-mono text-xs-tight tracking-wider text-[var(--color-fd-muted-foreground)]">
-            PL. 03
-          </span>
-          <div className="flex flex-wrap justify-center gap-2">
-            <Badge variant="pill" color="info">
-              INFO
-            </Badge>
-            <Badge variant="pill" color="success">
-              ACTIVE
-            </Badge>
-            <Badge variant="pill" color="warning">
-              REVIEW
-            </Badge>
-            <Badge variant="label" color="danger">
-              DEPRECATED
-            </Badge>
-          </div>
-        </div>
-        <div className="p-4 flex-1 flex flex-col justify-between gap-2">
-          <div>
-            <b className="block text-sm-tight font-semibold mb-1">행동이 아닌 상태의 표식</b>
-            <span className="font-mono text-xs-tight text-[var(--color-fd-muted-foreground)]">
-              Badge · pill (status) · label (tag)
-            </span>
-          </div>
-          <Link
-            href="/docs/components/badge"
-            className="inline-flex items-center min-h-10 font-mono text-xs-tight text-[var(--mds-color-brand-primary)] underline underline-offset-4"
-          >
-            Spec →
-          </Link>
-        </div>
-      </div>
-
-      {/* PL. 04 */}
-      <div className="bg-[var(--color-fd-background)] flex flex-col">
-        <div className="bg-[var(--color-fd-muted)] h-[180px] grid place-items-center relative p-6">
-          <span className="absolute top-3 left-3.5 font-mono text-xs-tight tracking-wider text-[var(--color-fd-muted-foreground)]">
-            PL. 04
-          </span>
-          <div className="w-full max-w-[240px]">
-            <Input aria-label="Token key" defaultValue="--mds-color-brand-primary" readOnly />
-          </div>
-        </div>
-        <div className="p-4 flex-1 flex flex-col justify-between gap-2">
-          <div>
-            <b className="block text-sm-tight font-semibold mb-1">그림자 없이 선으로 구획된 입력</b>
-            <span className="font-mono text-xs-tight text-[var(--color-fd-muted-foreground)]">
-              Input · 2px border · 4px radius
-            </span>
-          </div>
-          <Link
-            href="/docs/components/input"
-            className="inline-flex items-center min-h-10 font-mono text-xs-tight text-[var(--mds-color-brand-primary)] underline underline-offset-4"
-          >
-            Spec →
-          </Link>
-        </div>
-      </div>
-
-      {/* PL. 05 */}
-      <div className="bg-[var(--color-fd-background)] flex flex-col">
-        <div className="bg-[var(--color-fd-muted)] h-[180px] grid place-items-center relative p-6">
-          <span className="absolute top-3 left-3.5 font-mono text-xs-tight tracking-wider text-[var(--color-fd-muted-foreground)]">
-            PL. 05
-          </span>
-          <div className="space-y-2.5">
-            <Checkbox label="2px 획 기준 통과" defaultChecked readOnly />
-            <Radio name="plate-radio" label="매거진 아키타입" defaultChecked readOnly />
-          </div>
-        </div>
-        <div className="p-4 flex-1 flex flex-col justify-between gap-2">
-          <div>
-            <b className="block text-sm-tight font-semibold mb-1">
-              복수 선택과 배타 선택의 시각 문법
-            </b>
-            <span className="font-mono text-xs-tight text-[var(--color-fd-muted-foreground)]">
-              Checkbox · Radio · 4px vs full
-            </span>
-          </div>
-          <Link
-            href="/docs/components/checkbox"
-            className="inline-flex items-center min-h-10 font-mono text-xs-tight text-[var(--mds-color-brand-primary)] underline underline-offset-4"
-          >
-            Spec →
-          </Link>
-        </div>
-      </div>
-
-      {/* PL. 06 */}
-      <div className="bg-[var(--color-fd-background)] flex flex-col">
-        <div className="bg-[var(--color-fd-muted)] h-[180px] grid place-items-center relative p-6">
-          <span className="absolute top-3 left-3.5 font-mono text-xs-tight tracking-wider text-[var(--color-fd-muted-foreground)]">
-            PL. 06
-          </span>
-          <Card elevation="flat" className="w-full max-w-[230px]">
-            <span className="font-mono text-xs-tight text-[var(--mds-color-brand-primary)]">
-              FLAT SURFACE
-            </span>
-            <span className="text-sm-tight font-medium">선으로만 층위를 만든다</span>
-          </Card>
-        </div>
-        <div className="p-4 flex-1 flex flex-col justify-between gap-2">
-          <div>
-            <b className="block text-sm-tight font-semibold mb-1">블러 섀도우 없는 평면 위계</b>
-            <span className="font-mono text-xs-tight text-[var(--color-fd-muted-foreground)]">
-              Card · elevation=&quot;flat&quot; · 4px radius
-            </span>
-          </div>
-          <Link
-            href="/docs/components/card"
-            className="inline-flex items-center min-h-10 font-mono text-xs-tight text-[var(--mds-color-brand-primary)] underline underline-offset-4"
-          >
-            Spec →
-          </Link>
-        </div>
-      </div>
-
-      {/* PL. 07 */}
-      <div className="bg-[var(--color-fd-background)] flex flex-col">
-        <div className="bg-[var(--color-fd-muted)] h-[180px] grid place-items-center relative p-6">
-          <span className="absolute top-3 left-3.5 font-mono text-xs-tight tracking-wider text-[var(--color-fd-muted-foreground)]">
-            PL. 07
-          </span>
-          <div className="flex items-center gap-4">
-            <Avatar initials="MD" size="md" />
-            <Avatar initials="SG" size="lg" />
-          </div>
-        </div>
-        <div className="p-4 flex-1 flex flex-col justify-between gap-2">
-          <div>
-            <b className="block text-sm-tight font-semibold mb-1">이미지 유실 시 이니셜 폴백</b>
-            <span className="font-mono text-xs-tight text-[var(--color-fd-muted-foreground)]">
-              Avatar · md / lg · 1px hairline frame
-            </span>
-          </div>
-          <Link
-            href="/docs/components/avatar"
-            className="inline-flex items-center min-h-10 font-mono text-xs-tight text-[var(--mds-color-brand-primary)] underline underline-offset-4"
-          >
-            Spec →
-          </Link>
-        </div>
-      </div>
-
-      {/* PL. 08 */}
-      <div className="bg-[var(--color-fd-background)] flex flex-col">
-        <div className="bg-[var(--color-fd-muted)] h-[180px] grid place-items-center relative p-6">
-          <span className="absolute top-3 left-3.5 font-mono text-xs-tight tracking-wider text-[var(--color-fd-muted-foreground)]">
-            PL. 08
-          </span>
-          <Pagination currentPage={page} totalPages={5} onPageChange={setPage} />
-        </div>
-        <div className="p-4 flex-1 flex flex-col justify-between gap-2">
-          <div>
-            <b className="block text-sm-tight font-semibold mb-1">판면 번호 이동 장치</b>
-            <span className="font-mono text-xs-tight text-[var(--color-fd-muted-foreground)]">
-              Pagination · tabular-nums
-            </span>
-          </div>
-          <Link
-            href="/docs/components/pagination"
-            className="inline-flex items-center min-h-10 font-mono text-xs-tight text-[var(--mds-color-brand-primary)] underline underline-offset-4"
-          >
-            Spec →
-          </Link>
-        </div>
-      </div>
-
-      {/* PL. 09 */}
-      <div className="bg-[var(--color-fd-background)] flex flex-col">
-        <div className="bg-[var(--color-fd-muted)] h-[180px] grid place-items-center relative p-6">
-          <span className="absolute top-3 left-3.5 font-mono text-xs-tight tracking-wider text-[var(--color-fd-muted-foreground)]">
-            PL. 09
-          </span>
-          <div className="flex items-center gap-6">
-            <MindulleLogo size={40} />
-            <SonagiLogo height={30} />
-          </div>
-        </div>
-        <div className="p-4 flex-1 flex flex-col justify-between gap-2">
-          <div>
-            <b className="block text-sm-tight font-semibold mb-1">2px 단일 획 브랜드 마크</b>
-            <span className="font-mono text-xs-tight text-[var(--color-fd-muted-foreground)]">
-              MindulleLogo · SonagiLogo
-            </span>
-          </div>
-          <Link
-            href="/docs/components/mindulle-logo"
-            className="inline-flex items-center min-h-10 font-mono text-xs-tight text-[var(--mds-color-brand-primary)] underline underline-offset-4"
-          >
-            Spec →
-          </Link>
-        </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[2px] bg-fd-border border border-fd-border">
+        {visible.map((plate) => (
+          <PlateCard key={plate.id} plate={plate} />
+        ))}
       </div>
     </div>
   );

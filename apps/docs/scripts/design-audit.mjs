@@ -43,14 +43,56 @@ const TARGETS = [
   { name: 'archetype-d-guide-brand', route: '/docs/brand', archetype: 'D' },
 ];
 
+/**
+ * `--all-docs` expands structural R5–R8 coverage to every `/docs/*` route.
+ * Derived from the MDX tree so a new page is audited the moment it ships.
+ */
+function allDocsTargets() {
+  const root = path.join(DOCS_DIR, 'content', 'docs');
+  if (!fs.existsSync(root)) return [];
+  const out = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+        continue;
+      }
+      if (!entry.name.endsWith('.mdx')) continue;
+      const rel = path
+        .relative(root, full)
+        .replace(/\\/g, '/')
+        .replace(/\.mdx$/, '');
+      const slug = rel === 'index' ? '' : rel.replace(/\/index$/, '');
+      const text = fs.readFileSync(full, 'utf8');
+      const archetype = (text.match(/^archetype:\s*(\S+)/m)?.[1] ?? 'component').trim();
+      out.push({
+        name: `docs-${slug ? slug.replace(/\//g, '-') : 'index'}`,
+        route: slug ? `/docs/${slug}` : '/docs',
+        archetype,
+      });
+    }
+  };
+  walk(root);
+  return out.sort((a, b) => a.route.localeCompare(b.route));
+}
+
 function parseArgs(argv) {
-  const out = { outDir: DEFAULT_OUT, failOnViolations: false, skipShots: false, file: false, dryRun: false };
+  const out = {
+    outDir: DEFAULT_OUT,
+    failOnViolations: false,
+    skipShots: false,
+    file: false,
+    dryRun: false,
+    allDocs: false,
+  };
   for (const arg of argv.slice(2)) {
     if (arg === '--') continue;
     if (arg === '--fail-on-violations') out.failOnViolations = true;
     else if (arg === '--skip-shots') out.skipShots = true;
     else if (arg === '--file') out.file = true;
     else if (arg === '--dry-run') out.dryRun = true;
+    else if (arg === '--all-docs') out.allDocs = true;
     else if (arg.startsWith('--out=')) out.outDir = path.resolve(arg.slice(6));
     else {
       console.error(`Unknown argument: ${arg}`);
@@ -148,11 +190,20 @@ function collectDomEvidence() {
     return expandHex(value);
   };
   const alphaOf = (color) => {
-    const match = color.match(/rgba?\(([^)]+)\)/);
-    if (!match) return 1;
-    const parts = match[1].split(',');
-    return parts.length === 4 ? Number.parseFloat(parts[3]) : 1;
+    const value = String(color);
+    const rgba = value.match(/rgba?\(([^)]+)\)/);
+    if (rgba) {
+      const parts = rgba[1].split(',');
+      return parts.length === 4 ? Number.parseFloat(parts[3]) : 1;
+    }
+    // oklab()/oklch()/color() serialize the alpha after a slash: `oklab(... / 0.1)`.
+    const slash = value.match(/\/\s*([\d.]+)\s*\)/);
+    if (slash) return Number.parseFloat(slash[1]);
+    return 1;
   };
+
+  /** Unparseable color functions (oklab/oklch) cannot be matched to the palette. */
+  const isUnverifiedColor = (color) => /^(oklab|oklch|color)\(/i.test(String(color).trim());
 
   const describe = (el) => {
     const id = el.id ? `#${el.id}` : '';
@@ -209,7 +260,11 @@ function collectDomEvidence() {
   const shadows = [];
   const backgroundDeviations = [];
   const legacyHits = [];
-  const legacyText = /S\s*O\s*N\s*A\s*G\s*I/i;
+  // R3 targets the old stencil wordmark ("S O N A G I") and the teal accent.
+  // The `SonagiLogo` TypeScript symbol is a legitimate identifier, not a remnant.
+  const legacyText = /(?:\b[Ss][Oo][Nn][Aa][Gg][Ii]\b|S\sO\sN\sA\sG\sI)/;
+  const legacyTextIsRemnant = (text) =>
+    legacyText.test(text) && !/\bSonagiLogo(?:Props)?\b/.test(text);
   const legacyColor = '#1991b9';
 
   let painted = 0;
@@ -227,7 +282,7 @@ function collectDomEvidence() {
 
     const background = style.backgroundColor;
     const area = rect.width * rect.height;
-    if (!shell && alphaOf(background) >= 0.99 && area >= 2500) {
+    if (!shell && alphaOf(background) >= 0.99 && !isUnverifiedColor(background) && area >= 2500) {
       painted++;
       const hex = toColor(background);
       if (!palette.has(hex)) {
@@ -254,7 +309,7 @@ function collectDomEvidence() {
 
   for (const heading of document.querySelectorAll('h1, h2, h3, header *, [role="banner"] *')) {
     const text = (heading.textContent || '').trim();
-    if (legacyText.test(text)) {
+    if (legacyTextIsRemnant(text)) {
       legacyHits.push({ type: 'text', ...describe(heading), text: text.slice(0, 120) });
     }
   }
@@ -265,9 +320,7 @@ function collectDomEvidence() {
   // Scope to the MDX prose container so Fumadocs pagination and chrome never
   // satisfy an archetype rule on the author's behalf.
   const scope =
-    document.querySelector('article .prose') ??
-    document.querySelector('article') ??
-    document.body;
+    document.querySelector('article .prose') ?? document.querySelector('article') ?? document.body;
   const offsetTop = (el) => el.getBoundingClientRect().top + window.scrollY;
   const previewEls = [...scope.querySelectorAll('[data-audit-block="preview"]')];
   const structure = {
@@ -290,6 +343,99 @@ function collectDomEvidence() {
     })),
   };
 
+  // R8 — computed CSS parity. Reads the *rendered* values, not class names,
+  // and skips the Fumadocs shell so third-party chrome is never counted.
+  const isInteractiveEl = (el) =>
+    // WCAG 2.5.8 exempts inline text links: only real controls are measured.
+    el.matches('button, [role="button"], input, select, textarea, summary') &&
+    !el.matches('input[type="checkbox"], input[type="radio"]') &&
+    !el.hasAttribute('disabled') &&
+    !el.closest('[data-mds-hairline]');
+
+  const radiusPx = (value, rect) => {
+    if (!value) return null;
+    if (value === '50%' || /e\+?38/.test(value)) return 'full';
+    const first = Number.parseFloat(value);
+    if (!Number.isFinite(first)) return null;
+    // Chrome serializes `rounded-full` as `50%` on some elements and as a huge
+    // px value on others; any radius at half the short side is a pill.
+    const pill = Math.min(rect.width, rect.height) / 2 - 0.5;
+    if (first >= pill && pill > 0) return 'full';
+    return Math.round(first * 100) / 100;
+  };
+
+  const radiusViolations = [];
+  const stemViolations = [];
+  const keepAllViolations = [];
+  const tapViolations = [];
+  const fontViolations = [];
+
+  for (const el of scope.querySelectorAll('*')) {
+    if (el.closest('svg')) continue;
+    if (isShell(el)) continue;
+    const style = getComputedStyle(el);
+    const rect = rectOf(el);
+    if (rect.width <= 0 || rect.height <= 0) continue;
+
+    const isControl =
+      el.matches('button, input, select, textarea, [role="button"]') &&
+      !el.hasAttribute('disabled');
+    const borders = [
+      parseFloat(style.borderTopWidth) || 0,
+      parseFloat(style.borderRightWidth) || 0,
+      parseFloat(style.borderBottomWidth) || 0,
+      parseFloat(style.borderLeftWidth) || 0,
+    ];
+    const framed = borders.every((w) => w > 0);
+    const isCard =
+      !isControl &&
+      framed &&
+      rect.height >= 56 &&
+      rect.width >= 80 &&
+      /^(div|section|article|li|aside|figure)$/i.test(el.tagName) &&
+      !el.closest('[data-mds-hairline]');
+
+    // R8-a — 0 / 4px / full only.
+    if (isControl || isCard) {
+      const radius = radiusPx(style.borderTopLeftRadius, rect);
+      if (!(radius === 'full' || radius === 0 || radius === 4)) {
+        radiusViolations.push({ ...describe(el), rect, radius, control: isControl, card: isCard });
+      }
+    }
+
+    // R8-b — framed controls carry a 2px stem on all four sides.
+    if (isControl && framed && !el.closest('[data-mds-hairline]')) {
+      if (!borders.every((w) => Math.abs(w - 2) < 0.01)) {
+        stemViolations.push({ ...describe(el), rect, borders });
+      }
+    }
+
+    // R8-d — interactive controls ≥ 40px tall.
+    if (isInteractiveEl(el) && rect.height < 40) {
+      tapViolations.push({ ...describe(el), rect, height: rect.height });
+    }
+
+    const hasText = Array.from(el.childNodes).some(
+      (node) => node.nodeType === 3 && /\S/.test(node.textContent || '')
+    );
+
+    // R8-c — Korean prose/headings/tables keep words intact.
+    if (hasText && /^(H1|H2|H3|H4|H5|H6|P|LI|TD|TH|DT|DD|BLOCKQUOTE)$/i.test(el.tagName)) {
+      const text = (el.textContent || '').trim();
+      if (/[가-힣]/.test(text) && style.wordBreak !== 'keep-all' && style.wordBreak !== 'normal') {
+        keepAllViolations.push({ ...describe(el), rect, wordBreak: style.wordBreak });
+      }
+    }
+
+    // R8-e — 12px font floor for anything with its own text node.
+    if (hasText) {
+      const size = parseFloat(style.fontSize) || 0;
+      if (size > 0 && size < 12) {
+        fontViolations.push({ ...describe(el), rect, fontSize: size });
+      }
+    }
+  }
+
   return {
     layers,
     paletteSize: palette.size,
@@ -297,6 +443,13 @@ function collectDomEvidence() {
     backgroundDeviations,
     legacyHits,
     structure,
+    r8: {
+      radius: radiusViolations,
+      stem: stemViolations,
+      keepAll: keepAllViolations,
+      tap: tapViolations,
+      font: fontViolations,
+    },
     stats: { painted, shellShadows },
   };
 }
@@ -345,7 +498,6 @@ async function accentRatio(page, screenshotBuffer) {
   }, screenshotBuffer.toString('base64'));
 }
 
-
 async function main() {
   const args = parseArgs(process.argv);
   const constants = loadConstants();
@@ -369,9 +521,12 @@ async function main() {
   const findings = [];
   const captures = [];
   const accentByTarget = [];
-  const ruleCounts = { R1: 0, R2: 0, R3: 0, R4: 0, R5: 0, R6: 0, R7: 0 };
+  const ruleCounts = { R1: 0, R2: 0, R3: 0, R4: 0, R5: 0, R6: 0, R7: 0, R8: 0 };
   let violationCount = 0;
   let currentScreenshot = null;
+
+  // `--all-docs` adds the structural (R5–R8) sweep over every /docs/* route.
+  const targets = args.allDocs ? [...TARGETS, ...allDocsTargets()] : TARGETS;
 
   const record = (rule, target, viewport, theme, evidence) => {
     violationCount++;
@@ -398,7 +553,7 @@ async function main() {
       });
       const page = await context.newPage();
 
-      for (const target of TARGETS) {
+      for (const target of targets) {
         for (const theme of constants.capture.themes) {
           await page.addInitScript((value) => {
             localStorage.setItem('theme', value);
@@ -572,6 +727,32 @@ async function main() {
             }
           }
 
+          // R8 — computed CSS parity (all targets, all docs routes).
+          const r8 = dom.r8 ?? { radius: [], stem: [], keepAll: [], tap: [], font: [] };
+          const r8Subrules = [
+            ['a-radius', r8.radius, 'border-radius outside 0 / 4px / full on control or card'],
+            ['b-stem', r8.stem, 'framed control without a uniform 2px stem'],
+            ['c-keep-all', r8.keepAll, 'Korean prose not using word-break: keep-all'],
+            ['d-tap', r8.tap, 'interactive control under the 40px tap target'],
+            ['e-font', r8.font, 'rendered font-size under the 12px floor'],
+          ];
+          const r8Tally = {};
+          const r8Items = [];
+          for (const [key, items, message] of r8Subrules) {
+            r8Tally[key] = items.length;
+            if (items.length > 0) {
+              r8Items.push({
+                subrule: key,
+                message,
+                count: items.length,
+                items: items.slice(0, 20),
+              });
+            }
+          }
+          if (r8Items.length > 0) {
+            record('R8', target, viewportName, theme, { subrules: r8Tally, groups: r8Items });
+          }
+
           captures.push(capture);
           const marks = [
             badShadows.length ? `R1:${badShadows.length}` : '',
@@ -580,6 +761,7 @@ async function main() {
               ? `R4:${dom.backgroundDeviations.length}${layersCollapsed ? '/collapsed' : ''}`
               : '',
             structureFailures > 0 ? `R5-7:${structureFailures}` : '',
+            r8Items.length > 0 ? `R8:${r8Items.length}` : '',
           ].filter(Boolean);
           console.log(
             `[${marks.length ? 'FAIL' : 'PASS'}] ${file}${marks.length ? ` — ${marks.join(' ')}` : ''}`
@@ -605,10 +787,20 @@ async function main() {
     constants_version: constants.version,
     generated_at: new Date().toISOString(),
     advisory: !args.failOnViolations,
+    scope: args.allDocs ? 'all-docs' : 'eight-targets',
     summary: {
       captures: captures.length,
+      routes: [...new Set(captures.map((capture) => capture.route))].length,
       violations: violationCount,
       by_rule: ruleCounts,
+      r8_subrules: findings
+        .filter((finding) => finding.rule === 'R8')
+        .reduce((acc, finding) => {
+          for (const [key, count] of Object.entries(finding.evidence.subrules ?? {})) {
+            acc[key] = (acc[key] ?? 0) + count;
+          }
+          return acc;
+        }, {}),
       max_accent_ratio: worstAccent
         ? {
             route: worstAccent.route,
@@ -648,7 +840,7 @@ async function main() {
       console.log(`plane: skipped (${filing.reason})`);
     } else {
       console.log(
-        `plane: ${filing.dry_run ? 'dry-run' : 'filed'} — created ${filing.created}, commented ${filing.commented}, reopened ${filing.reopened}, attachments ${filing.attachments}`,
+        `plane: ${filing.dry_run ? 'dry-run' : 'filed'} — created ${filing.created}, commented ${filing.commented}, reopened ${filing.reopened}, attachments ${filing.attachments}`
       );
       for (const error of filing.errors ?? []) console.log(`  ! ${error}`);
     }

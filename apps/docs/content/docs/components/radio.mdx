@@ -5,19 +5,71 @@ icon: CircleDot
 archetype: component
 ---
 
-이름(`name`)으로 그룹화되어 옵션 간 상호 배타적 선택을 보장합니다.
+이름(`name`)으로 그룹화되어 옵션 간 상호 배타적 선택을 보장합니다. 체크 표시는 골드 점(`bg-brand-primary`)으로 나타냅니다.
 
 <ComponentPreview name="Radio" />
 
 ## Props 명세
 
-| Prop | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `name` | `string` | — | 라디오 그룹 식별자 |
-| `value` | `string` | — | 라디오 선택 값 |
-| `label` | `React.ReactNode` | — | 라벨 |
-| `description` | `React.ReactNode` | — | 하단 보조 설명 |
+| Prop          | Type              | Default | Description                              |
+| :------------ | :---------------- | :------ | :--------------------------------------- |
+| `name`        | `string`          | —       | 라디오 그룹 식별자 (동일 그룹은 같은 값) |
+| `value`       | `string`          | —       | 라디오 선택 값                           |
+| `label`       | `React.ReactNode` | —       | 라벨                                     |
+| `description` | `React.ReactNode` | —       | 하단 보조 설명                           |
+| `checked`     | `boolean`         | —       | 제어 모드 선택 상태                      |
+| `disabled`    | `boolean`         | `false` | 비활성화 여부                            |
+| `className`   | `string`          | `''`    | 라벨 컨테이너 추가 클래스                |
+
+> `Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'>`를 확장하므로 `onChange` 등 네이티브 radio 속성을 그대로 전달합니다.
+
+## 상태·사이즈
+
+| 축        | 값                                     | 비고                                             |
+| :-------- | :------------------------------------- | :----------------------------------------------- |
+| `variant` | 해당 없음                              | 단일 원형(`rounded-full`) 라디오 고정            |
+| `size`    | 해당 없음                              | `18×18px` 박스, `border-2`, 골드 점 `8×8px` 고정 |
+| `state`   | `checked` \| `unchecked` \| `disabled` | 체크 시 보더 `brand-primary` + 내부 점 표시      |
+
+## 토큰
+
+- 박스 배경: `--mds-color-background-elevated`
+- 박스 보더: `--mds-color-border-default` (2px), 체크 시 `--mds-color-brand-primary`
+- 골드 점: `--mds-color-brand-primary`
+- 곡률: `--mds-radius-full`
+- 포커스 링: `--mds-color-brand-accent`
+
+## 사용 규칙
+
+- 같은 `name`으로 2~4개의 **배타 선택**을 묶습니다. 옵션이 4개를 넘으면 `Select`를 검토합니다.
+- 기본 선택값을 두어 미선택 상태를 방치하지 않습니다(단, 명시적 미선택이 의미 있을 때는 예외).
+- **쓰지 않는 경우**: 복수 선택에는 `Checkbox`를 씁니다. `Radio`는 항상 하나만 선택됩니다.
+
+```tsx
+import { Radio } from '@mindulle/ui';
+
+<div role="radiogroup" aria-label="아키타입">
+  <Radio
+    name="archetype"
+    value="magazine"
+    label="매거진"
+    checked={value === 'magazine'}
+    onChange={() => setValue('magazine')}
+  />
+  <Radio
+    name="archetype"
+    value="broadsheet"
+    label="브로드시트"
+    checked={value === 'broadsheet'}
+    onChange={() => setValue('broadsheet')}
+  />
+</div>;
+```
 
 ## 접근성
 
-- 네이티브 `<input type="radio">` 기반으로 `Tab`으로 그룹 진입 후 방향키(`Arrow`) 항목 전환과 `Space` 선택을 지원합니다. 동일 그룹 항목은 같은 `name` 속성으로 묶어야 합니다.
+- 네이티브 `<input type="radio">` 기반으로 `Tab`으로 그룹 진입 후 방향키(`Arrow`) 항목 전환과 `Space` 선택을 지원합니다. 동일 그룹 항목은 같은 `name` 속성으로 묶어야 하며, 시각적 그룹에는 `role="radiogroup"`과 라벨을 권장합니다.
+
+## 변경 이력
+
+- **ED. 04 (`v0.1.0`)**: Props에 `checked`/`className` 추가, `rounded-full` 명시, 상태·사이즈·토큰 섹션 추가, `/plates` `PL. 10` 전용 도판 부여
