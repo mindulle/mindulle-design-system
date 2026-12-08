@@ -262,10 +262,15 @@
   --mds-color-brand-cyan: var(--mds-primitive-brand-cyan);
   --mds-color-brand-ink: var(--mds-primitive-gold-600);
   --mds-color-background-base: var(--mds-primitive-neutral-50);
+  --mds-color-bg-base: var(--mds-color-background-base);
   --mds-color-background-surface: var(--mds-primitive-base-white);
+  --mds-color-bg-surface: var(--mds-color-background-surface);
   --mds-color-background-elevated: var(--mds-primitive-base-white);
+  --mds-color-bg-elevated: var(--mds-color-background-elevated);
   --mds-color-background-hover: var(--mds-primitive-neutral-100);
+  --mds-color-bg-hover: var(--mds-color-background-hover);
   --mds-color-background-pressed: var(--mds-primitive-neutral-200);
+  --mds-color-bg-pressed: var(--mds-color-background-pressed);
   --mds-color-text-primary: var(--mds-primitive-neutral-900);
   --mds-color-text-secondary: var(--mds-primitive-neutral-600);
   --mds-color-text-muted: var(--mds-primitive-neutral-500);
@@ -298,13 +303,18 @@
   --mds-color-brand-cyan: var(--mds-primitive-brand-cyan);
   --mds-color-brand-ink: var(--mds-primitive-gold-300);
   --mds-color-background-base: var(--mds-primitive-night-950);
+  --mds-color-bg-base: var(--mds-color-background-base);
   --mds-color-background-surface: var(--mds-primitive-night-900);
+  --mds-color-bg-surface: var(--mds-color-background-surface);
   --mds-color-background-elevated: var(--mds-primitive-night-800);
+  --mds-color-bg-elevated: var(--mds-color-background-elevated);
   --mds-color-background-hover: var(--mds-primitive-night-800);
+  --mds-color-bg-hover: var(--mds-color-background-hover);
   --mds-color-background-pressed: var(--mds-primitive-night-700);
+  --mds-color-bg-pressed: var(--mds-color-background-pressed);
   --mds-color-text-primary: var(--mds-primitive-slate-100);
   --mds-color-text-secondary: var(--mds-primitive-slate-400);
-  --mds-color-text-muted: var(--mds-primitive-slate-500);
+  --mds-color-text-muted: var(--mds-primitive-slate-400);
   --mds-color-text-disabled: var(--mds-primitive-stone-500);
   --mds-color-text-inverse: var(--mds-primitive-night-950);
   --mds-color-border-default: var(--mds-primitive-night-700);
@@ -335,13 +345,18 @@
     --mds-color-brand-cyan: var(--mds-primitive-brand-cyan);
     --mds-color-brand-ink: var(--mds-primitive-gold-300);
     --mds-color-background-base: var(--mds-primitive-night-950);
+    --mds-color-bg-base: var(--mds-color-background-base);
     --mds-color-background-surface: var(--mds-primitive-night-900);
+    --mds-color-bg-surface: var(--mds-color-background-surface);
     --mds-color-background-elevated: var(--mds-primitive-night-800);
+    --mds-color-bg-elevated: var(--mds-color-background-elevated);
     --mds-color-background-hover: var(--mds-primitive-night-800);
+    --mds-color-bg-hover: var(--mds-color-background-hover);
     --mds-color-background-pressed: var(--mds-primitive-night-700);
+    --mds-color-bg-pressed: var(--mds-color-background-pressed);
     --mds-color-text-primary: var(--mds-primitive-slate-100);
     --mds-color-text-secondary: var(--mds-primitive-slate-400);
-    --mds-color-text-muted: var(--mds-primitive-slate-500);
+    --mds-color-text-muted: var(--mds-primitive-slate-400);
     --mds-color-text-disabled: var(--mds-primitive-stone-500);
     --mds-color-text-inverse: var(--mds-primitive-night-950);
     --mds-color-border-default: var(--mds-primitive-night-700);
@@ -383,8 +398,11 @@
 /* --- Surface Scope: editorial (light) --- */
 [data-surface="editorial"] {
   --mds-color-background-base: var(--mds-primitive-paper-50);
+  --mds-color-bg-base: var(--mds-color-background-base);
   --mds-color-background-surface: var(--mds-primitive-paper-50);
+  --mds-color-bg-surface: var(--mds-color-background-surface);
   --mds-color-background-elevated: var(--mds-primitive-paper-50);
+  --mds-color-bg-elevated: var(--mds-color-background-elevated);
   --mds-color-text-primary: var(--mds-primitive-ink-900);
   --mds-color-text-secondary: var(--mds-primitive-ink-600);
   --mds-color-text-muted: var(--mds-primitive-ink-600);
@@ -402,8 +420,11 @@
 /* --- Surface Scope: editorial (dark) --- */
 [data-theme="dark"] [data-surface="editorial"], [data-theme="dark"][data-surface="editorial"] {
   --mds-color-background-base: var(--mds-primitive-paper-950);
+  --mds-color-bg-base: var(--mds-color-background-base);
   --mds-color-background-surface: var(--mds-primitive-paper-950);
+  --mds-color-bg-surface: var(--mds-color-background-surface);
   --mds-color-background-elevated: var(--mds-primitive-paper-950);
+  --mds-color-bg-elevated: var(--mds-color-background-elevated);
   --mds-color-text-primary: var(--mds-primitive-ink-100);
   --mds-color-text-secondary: var(--mds-primitive-ink-300);
   --mds-color-text-muted: var(--mds-primitive-ink-300);
@@ -421,8 +442,11 @@
 @media (prefers-color-scheme: dark) {
   [data-surface="editorial"]:not([data-theme="light"]) {
     --mds-color-background-base: var(--mds-primitive-paper-950);
+    --mds-color-bg-base: var(--mds-color-background-base);
     --mds-color-background-surface: var(--mds-primitive-paper-950);
+    --mds-color-bg-surface: var(--mds-color-background-surface);
     --mds-color-background-elevated: var(--mds-primitive-paper-950);
+    --mds-color-bg-elevated: var(--mds-color-background-elevated);
     --mds-color-text-primary: var(--mds-primitive-ink-100);
     --mds-color-text-secondary: var(--mds-primitive-ink-300);
     --mds-color-text-muted: var(--mds-primitive-ink-300);

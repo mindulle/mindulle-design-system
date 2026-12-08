@@ -90,9 +90,9 @@
   --color-fd-card: #ffffff;
   --color-fd-card-foreground: #18181b;
 
-  --mds-color-bg-base: #fbfbfa;
-  --mds-color-bg-surface: #ffffff;
-  --mds-color-bg-elevated: #ffffff;
+  /* Canonical surface tokens; --mds-color-bg-* compatibility aliases come from
+     @mindulle/tokens (build.js) and resolve through these values. */
+  --mds-color-background-base: #fbfbfa;
   --mds-color-background-surface: #ffffff;
   --mds-color-background-elevated: #ffffff;
   --mds-color-text-primary: #18181b;
@@ -112,9 +112,7 @@
 
   /* Synchronize MDS tokens with Fumadocs dark mode class */
   --mds-color-text-primary: #f1f5f9;
-  --mds-color-bg-base: #12151d;
-  --mds-color-bg-surface: #1b202c;
-  --mds-color-bg-elevated: #242b3b;
+  --mds-color-background-base: #12151d;
   --mds-color-background-surface: #1b202c;
   --mds-color-background-elevated: #242b3b;
   --mds-color-border-default: #2c3547;

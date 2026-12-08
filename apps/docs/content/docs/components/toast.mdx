@@ -20,17 +20,17 @@ archetype: component
 
 ## 상태·사이즈
 
-| 축                 | 값                                                   | 비고                                                                  |
-| :----------------- | :--------------------------------------------------- | :-------------------------------------------------------------------- |
-| `variant` (`type`) | `'info'` \| `'success'` \| `'warning'` \| `'danger'` | 4종 상태 토큰에 따라 보더·인디케이터 색상 전환                        |
-| `size`             | 해당 없음                                            | 최대 너비 `max-w-sm`, 패딩 `16px`(`p-4`), 곡률 `rounded-xl` 단일 규격 |
-| `state`            | `default` \| `closable`                              | `onClose` 전달 여부에 따라 닫기 버튼 표시                             |
+| 축                 | 값                                                   | 비고                                                                          |
+| :----------------- | :--------------------------------------------------- | :---------------------------------------------------------------------------- |
+| `variant` (`type`) | `'info'` \| `'success'` \| `'warning'` \| `'danger'` | 4종 상태 토큰에 따라 보더·인디케이터 색상 전환                                |
+| `size`             | 해당 없음                                            | 최대 너비 `max-w-sm`, 패딩 `16px`(`p-4`), 곡률 `rounded-sm` (`4px`) 단일 규격 |
+| `state`            | `default` \| `closable`                              | `onClose` 전달 여부에 따라 닫기 버튼 표시                                     |
 
 ## 토큰
 
 - 배경: `--mds-color-background-elevated`
 - 상태색: `--mds-color-state-{info|success|warning|danger}`
-- 곡률: `--mds-radius-lg` (12px)
+- 곡률: `--mds-radius-sm` (`4px`)
 - 표면: Floating (2) — `bg-elevated` + `border-strong` 2px (그림자 없음)
 
 ## 사용 규칙

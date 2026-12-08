@@ -153,7 +153,9 @@ export function PlatesCatalogue() {
         </div>
         <div className="p-4 flex-1 flex flex-col justify-between gap-2">
           <div>
-            <b className="block text-sm-tight font-semibold mb-1">복수 선택과 배타 선택의 시각 문법</b>
+            <b className="block text-sm-tight font-semibold mb-1">
+              복수 선택과 배타 선택의 시각 문법
+            </b>
             <span className="font-mono text-xs-tight text-[var(--color-fd-muted-foreground)]">
               Checkbox · Radio · 4px vs full
             </span>
@@ -211,7 +213,7 @@ export function PlatesCatalogue() {
           <div>
             <b className="block text-sm-tight font-semibold mb-1">이미지 유실 시 이니셜 폴백</b>
             <span className="font-mono text-xs-tight text-[var(--color-fd-muted-foreground)]">
-              Avatar · md / lg · 2px frame
+              Avatar · md / lg · 1px hairline frame
             </span>
           </div>
           <Link

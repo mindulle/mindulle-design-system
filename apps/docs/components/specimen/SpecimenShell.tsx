@@ -112,8 +112,36 @@ export function SpecimenShell({ active = 'specimen', children }: SpecimenShellPr
             </div>
           </div>
 
-          <div className="flex flex-wrap justify-between gap-2 font-mono text-xs-tight tracking-wider text-[var(--color-fd-muted-foreground)] pb-4">
+          <div className="flex flex-wrap justify-between items-center gap-x-4 gap-y-2 font-mono text-xs-tight tracking-wider text-[var(--color-fd-muted-foreground)] pb-4">
             <span>MINDULLE SPECIMEN — ED. 04</span>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="https://atelier.sonagi.space"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center min-h-10 text-fd-muted-foreground hover:text-brand-primary underline underline-offset-4 transition-colors"
+              >
+                atelier.sonagi.space
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href="https://blog.sonagi.space"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center min-h-10 text-fd-muted-foreground hover:text-brand-primary underline underline-offset-4 transition-colors"
+              >
+                blog.sonagi.space
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href="https://code.sonagi.space"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center min-h-10 text-fd-muted-foreground hover:text-brand-primary underline underline-offset-4 transition-colors"
+              >
+                code.sonagi.space
+              </a>
+            </div>
             <span>DESIGN.SONAGI.SPACE</span>
           </div>
         </footer>

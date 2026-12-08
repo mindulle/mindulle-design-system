@@ -17,6 +17,7 @@
     "foundations/spacing",
     "foundations/radius",
     "foundations/elevation",
+    "foundations/motion",
     "foundations/motifs",
     "foundations/iconography",
     "---기본 컴포넌트---",

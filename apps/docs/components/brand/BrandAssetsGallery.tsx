@@ -86,17 +86,17 @@ export function BrandAssetsGallery() {
   };
 
   return (
-    <div data-audit-block="specimen" className="w-full my-8 rounded-xl border border-fd-border bg-fd-card overflow-hidden not-prose">
+    <div data-audit-block="specimen" className="w-full my-8 rounded-sm border-2 border-fd-border bg-fd-card overflow-hidden not-prose">
       {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-fd-border bg-fd-muted/30 px-4 py-3">
-        <div className="flex items-center rounded-lg border border-fd-border bg-fd-background p-0.5 text-xs">
+        <div className="flex items-center rounded-sm border border-fd-border bg-fd-background p-0.5 text-xs">
           <button
             type="button"
             onClick={() => setPreviewTheme('light')}
-            className={`px-2.5 py-1 rounded-md font-medium transition-colors break-keep ${
+            className={`inline-flex items-center min-h-10 px-2.5 py-1 rounded-sm border font-medium transition-colors break-keep ${
               !isDark
-                ? 'bg-brand-primary/10 text-brand-primary font-bold'
-                : 'text-fd-muted-foreground hover:text-fd-foreground'
+                ? 'bg-fd-card text-brand-primary font-bold border-brand-primary'
+                : 'border-transparent text-fd-muted-foreground hover:text-fd-foreground'
             }`}
           >
             미색 신문지
@@ -104,10 +104,10 @@ export function BrandAssetsGallery() {
           <button
             type="button"
             onClick={() => setPreviewTheme('dark')}
-            className={`px-2.5 py-1 rounded-md font-medium transition-colors break-keep ${
+            className={`inline-flex items-center min-h-10 px-2.5 py-1 rounded-sm border font-medium transition-colors break-keep ${
               isDark
-                ? 'bg-brand-primary/20 text-brand-primary font-bold'
-                : 'text-fd-muted-foreground hover:text-fd-foreground'
+                ? 'bg-fd-card text-brand-primary font-bold border-brand-primary'
+                : 'border-transparent text-fd-muted-foreground hover:text-fd-foreground'
             }`}
           >
             아카이벌 다크
@@ -117,7 +117,7 @@ export function BrandAssetsGallery() {
         <a
           href="/brand-assets/mindulle-brand-kit-v0.1.0.zip"
           download="mindulle-brand-kit-v0.1.0.zip"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold border border-fd-border bg-fd-background text-fd-foreground hover:border-brand-primary transition-colors break-keep"
+          className="inline-flex items-center min-h-10 gap-1.5 px-3 py-1.5 rounded-sm text-xs font-semibold border border-fd-border bg-fd-background text-fd-foreground hover:border-brand-primary transition-colors break-keep"
         >
           <Package size={14} className="shrink-0 text-brand-primary dark:text-brand-primary" />
           <span>전체 브랜드 킷 (.zip)</span>
@@ -136,7 +136,7 @@ export function BrandAssetsGallery() {
           return (
             <div
               key={asset.id}
-              className={`rounded-lg border border-fd-border bg-fd-background overflow-hidden flex flex-col ${
+              className={`rounded-sm border border-fd-border bg-fd-background overflow-hidden flex flex-col ${
                 isSocial ? 'md:col-span-2' : ''
               }`}
             >
@@ -154,7 +154,7 @@ export function BrandAssetsGallery() {
                     isSocial
                       ? 'w-full h-full'
                       : isDark && asset.id !== 'master-seal'
-                        ? 'bg-paper p-3 rounded-lg border border-paper-line'
+                        ? 'bg-paper p-3 rounded-sm border border-paper-line'
                         : 'w-full h-full'
                   }`}
                 >
@@ -178,14 +178,14 @@ export function BrandAssetsGallery() {
                     <h4 className="text-sm font-bold text-fd-foreground break-keep">
                       {asset.title}
                     </h4>
-                    <span className="text-2xs font-mono text-fd-muted-foreground shrink-0">
+                    <span className="text-xs-tight font-mono text-fd-muted-foreground shrink-0">
                       SVG
                     </span>
                   </div>
                   <p className="text-xs text-fd-muted-foreground break-keep">
                     {asset.subtitle} · {asset.minSize}
                   </p>
-                  <code className="block text-2xs font-mono text-fd-muted-foreground truncate pt-0.5">
+                  <code className="block text-xs-tight font-mono text-fd-muted-foreground truncate pt-0.5">
                     {officialPath}
                   </code>
                 </div>
@@ -194,7 +194,7 @@ export function BrandAssetsGallery() {
                   <button
                     type="button"
                     onClick={() => handleCopySvg(asset.id, src)}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium border border-fd-border bg-fd-card text-fd-foreground hover:bg-fd-muted transition-colors break-keep"
+                    className="inline-flex items-center min-h-10 gap-1.5 px-2.5 py-1.5 rounded-sm text-xs font-medium border border-fd-border bg-fd-card text-fd-foreground hover:bg-fd-muted transition-colors break-keep"
                   >
                     {copiedId === asset.id ? (
                       <>
@@ -212,7 +212,7 @@ export function BrandAssetsGallery() {
                   <a
                     href={src}
                     download={fileName}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium border border-fd-border bg-fd-card text-fd-foreground hover:bg-fd-muted transition-colors break-keep"
+                    className="inline-flex items-center min-h-10 gap-1.5 px-2.5 py-1.5 rounded-sm text-xs font-medium border border-fd-border bg-fd-card text-fd-foreground hover:bg-fd-muted transition-colors break-keep"
                   >
                     <Download size={12} />
                     <span>다운로드</span>
