@@ -7,25 +7,66 @@ archetype: foundation
 
 깊이는 **3단계**만 사용합니다. 블러 그림자 대신 **보더 굵기와 표면 명도**로 위계를 만듭니다 (L-002). 정적 섹션은 여백과 보더로 나누고, 떠 있는 요소만 표면을 한 단계 올립니다.
 
-| 단계             | 표면                              | 보더                            | 용도                   |
-| :--------------- | :-------------------------------- | :------------------------------ | :--------------------- |
-| **Flat (0)**     | `--mds-color-background-base`     | `--mds-color-border-subtle`     | 기본 콘텐츠 영역       |
-| **Raised (1)**   | `--mds-color-background-surface`  | `--mds-color-border-default`    | 카드, 고정 헤더        |
-| **Floating (2)** | `--mds-color-background-elevated` | `--mds-color-border-strong` 2px | 드롭다운, 모달, 토스트 |
+## 깊이 토큰
 
-## 포커스 링
+| 토큰                              | 값                    | 용도                                |
+| :-------------------------------- | :-------------------- | :---------------------------------- |
+| `--mds-color-background-base`     | `#fbfbfa` / `#12151d` | Flat (0) — 기본 콘텐츠 영역         |
+| `--mds-color-background-surface`  | `#ffffff` / `#1b202c` | Raised (1) — 카드·고정 헤더         |
+| `--mds-color-background-elevated` | `#ffffff` / `#242b3b` | Floating (2) — 드롭다운·모달·토스트 |
+| `--mds-color-border-subtle`       | `#f4f4f5` / `#1f2635` | Flat 경계 1px 헤어라인              |
+| `--mds-color-border-default`      | `#e4e4e7` / `#2c3547` | Raised 경계 2px 스템                |
+| `--mds-color-border-strong`       | `#9e5a03` / `#ffc837` | Floating 강조 2px 경계              |
 
-포커스 링은 예외적으로 `box-shadow`를 쓰되 **블러 0** 스프레드만 허용합니다.
+## 시각 표본
 
-| 모드  | 값                                |
-| :---- | :-------------------------------- |
-| Light | `0 0 0 3px rgba(184,106,4,0.25)`  |
-| Dark  | `0 0 0 3px rgba(255,200,55,0.35)` |
+<div data-audit-block="specimen" className="not-prose my-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+  <div className="p-4 rounded-sm border-2 border-border-subtle bg-bg-base">
+    <div className="font-mono text-xs text-brand-primary mb-1">Flat (0)</div>
+    <div className="font-semibold text-sm">bg-base</div>
+    <div className="text-xs text-text-secondary mt-1">기본 콘텐츠 · 1px subtle</div>
+  </div>
+  <div className="p-4 rounded-sm border-2 border-border-default bg-bg-surface">
+    <div className="font-mono text-xs text-brand-primary mb-1">Raised (1)</div>
+    <div className="font-semibold text-sm">bg-surface</div>
+    <div className="text-xs text-text-secondary mt-1">카드 · 고정 헤더 · 2px default</div>
+  </div>
+  <div className="p-4 rounded-sm border-2 border-border-strong bg-bg-elevated">
+    <div className="font-mono text-xs text-brand-primary mb-1">Floating (2)</div>
+    <div className="font-semibold text-sm">bg-elevated</div>
+    <div className="text-xs text-text-secondary mt-1">모달 · 드롭다운 · 2px strong</div>
+  </div>
+</div>
+
+## 코드 사용법
+
+```css
+.card--raised {
+  background: var(--mds-color-background-surface);
+  border: 2px solid var(--mds-color-border-default);
+}
+.dropdown--floating {
+  background: var(--mds-color-background-elevated);
+  border: 2px solid var(--mds-color-border-strong);
+  border-radius: var(--mds-radius-sm);
+}
+```
+
+```tsx
+<Card elevation="floating">드롭다운과 동일한 표면 단차</Card>
+```
 
 ## 사용 규칙
 
-- **블러가 있는 그림자(`box-shadow` blur > 0)는 쓰지 않습니다.** 토큰에 `--mds-shadow-*`가 남아 있어도 사용하지 않습니다. 미정리 부채입니다.
+- **블러가 있는 그림자(`box-shadow` blur > 0)는 쓰지 않습니다.** 토큰에 `--mds-shadow-raised` / `--mds-shadow-floating`이 남아 있어도 사용하지 않습니다. 미정리 부채입니다.
 - 깊이는 표면 명도(`bg-base` → `bg-surface` → `bg-elevated`)와 보더로 표현합니다.
 - 입력 요소에는 그림자를 쓰지 않고, 보더 + 포커스 링으로 상태를 표현합니다.
-- 포커스 링은 **항상 표시**하며 제거하지 않습니다 (`outline: none` 금지).
+- 포커스 링은 **항상 표시**하며 제거하지 않습니다(`outline: none` 금지). 링은 `box-shadow: 0 0 0 3px`로 blur/spread만 `0`~`3px`을 허용합니다.
 - 표면 단계를 두 개 이상 겹쳐 중첩하지 않습니다.
+- **쓰지 않는 경우**: 장식적 글로우·다중 레이어 그림자를 넣지 않습니다. 깊이가 필요하면 표면 단차를 씁니다.
+
+### 기준 문서
+
+- [Colors](/docs/foundations/colors) — 표면·보더 시맨틱 토큰
+- [Radius](/docs/foundations/radius) — 표면 곡률 규칙
+- [Card](/docs/components/card) — 3단계 elevation 실제 구현

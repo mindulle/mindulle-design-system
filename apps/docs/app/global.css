@@ -274,12 +274,41 @@ body {
   overflow-wrap: break-word;
 }
 
+/* Every MDX table in /docs/* is wrapped by `MdxTable` (app/docs/[[...slug]]).
+   Same contract as the case-study wrapper: the region scrolls, the table keeps
+   its natural column width so 390px phones pan instead of crushing cells. */
+.mds-doc-table {
+  max-width: 100%;
+  margin: 1.5rem 0 2.25rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.mds-doc-table:focus-visible {
+  outline: 2px solid var(--mds-color-brand-accent);
+  outline-offset: 4px;
+}
+
+.mds-doc-table table {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.mds-doc-table :is(th, td) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 @media (max-width: 768px) {
   .mds-motif-grid {
     grid-template-columns: 1fr;
   }
 
-  .mds-case-study-table table {
+  .mds-case-study-table table,
+  .mds-doc-table table {
     display: table !important;
     min-width: 560px !important;
   }
@@ -467,13 +496,8 @@ h1[data-card-title] {
     padding-bottom: 4rem !important;
   }
 
-  .prose table {
-    display: block !important;
-    overflow-x: auto !important;
-    max-width: 100% !important;
-    -webkit-overflow-scrolling: touch;
-  }
-
+  /* Tables stay real tables on mobile: `MdxTable` wraps each one in a focusable
+     scroll region, so `display: block` here would break column alignment. */
   .prose h2 {
     margin-top: 3rem !important;
     margin-bottom: 1rem !important;

@@ -5,18 +5,59 @@ icon: TextCursorInput
 archetype: component
 ---
 
-MDS 인풋 컴포넌트는 The True 2px Stem 경계선과 포커스 링, 에러 상태 피드백을 제공합니다.
+MDS 인풋 컴포넌트는 The True 2px Stem 경계선과 포커스 링, 에러 상태 피드백을 제공합니다. 라벨은 컴포넌트 외부에서 `<label htmlFor>`로 연결합니다.
 
 <ComponentPreview name="Input" />
 
 ## Props 명세
 
-| Prop | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `error` | `boolean` | `false` | 유효성 검사 에러 상태 여부 |
-| `disabled` | `boolean` | `false` | 입력 비활성화 여부 |
-| `placeholder` | `string` | — | 힌트 텍스트 |
+| Prop          | Type      | Default | Description                   |
+| :------------ | :-------- | :------ | :---------------------------- |
+| `error`       | `boolean` | `false` | 유효성 검사 에러 상태 여부    |
+| `disabled`    | `boolean` | `false` | 입력 비활성화 여부            |
+| `placeholder` | `string`  | —       | 힌트 텍스트                   |
+| `className`   | `string`  | `''`    | 추가 Tailwind 유틸리티 클래스 |
+
+> `React.InputHTMLAttributes<HTMLInputElement>`를 확장하므로 `type`, `value`, `onChange`, `readOnly` 등 네이티브 input 속성을 그대로 전달합니다.
+
+## 상태·사이즈
+
+| 축        | 값                                                    | 비고                                                        |
+| :-------- | :---------------------------------------------------- | :---------------------------------------------------------- |
+| `variant` | 해당 없음                                             | 단일 아웃라인 입력 스타일 고정                              |
+| `size`    | 해당 없음                                             | 높이 `40px`(`h-10`), 패딩 `px-3`, 곡률 `4px` 단일 규격 고정 |
+| `state`   | `default` \| `focus-visible` \| `error` \| `disabled` | `error` 시 `aria-invalid`와 위험색 보더·링                  |
+
+## 토큰
+
+- 배경: `--mds-color-background-elevated`
+- 보더: `--mds-color-border-default` (2px), 포커스 시 `--mds-color-brand-accent`
+- 에러 보더/링: `--mds-color-state-error`
+- 텍스트: `--mds-color-text-primary`, 비활성 `--mds-color-text-disabled`
+- 곡률: `--mds-radius-sm` (`4px`)
+
+## 사용 규칙
+
+- 입력마다 `<label htmlFor>` 또는 `aria-label`을 반드시 연결합니다.
+- `error`는 값 검증 실패 시에만 켜고, 사유는 인접 설명 텍스트로 함께 안내합니다.
+- **쓰지 않는 경우**: 여러 줄 입력에는 `Textarea`, 옵션 목록 선택에는 `Select`를 씁니다.
+
+```tsx
+import { Input } from '@mindulle/ui';
+
+<label htmlFor="email" className="text-sm font-semibold">이메일</label>
+<Input
+  id="email"
+  type="email"
+  placeholder="name@example.com"
+  error={!isValid}
+/>
+```
 
 ## 접근성
 
 - 네이티브 `<input>`을 사용하며 오류 상태 시 `aria-invalid`로 상태를 전달하고, 키보드 포커스 시 `focus-visible:ring-2` 포커스 링이 노출됩니다. `<label htmlFor>` 또는 `aria-label` 연결이 필요합니다.
+
+## 변경 이력
+
+- **ED. 04 (`v0.1.0`)**: 상태·사이즈·토큰 섹션과 사용 규칙 추가, 2px 스템 고정 서술, `/plates` `PL. 06` 연동

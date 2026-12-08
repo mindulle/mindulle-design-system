@@ -1,4 +1,4 @@
-"use client";
+'use client';
 import React from 'react';
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
@@ -14,8 +14,9 @@ export function Badge({
   className = '',
   ...props
 }: BadgeProps) {
-  const baseClasses = 'inline-flex items-center justify-center font-sans font-medium whitespace-nowrap px-4 py-1.5 text-[13px] leading-[20px] gap-1';
-  
+  const baseClasses =
+    'inline-flex items-center justify-center font-sans font-medium whitespace-nowrap px-4 py-1.5 text-[13px] leading-[20px] gap-1';
+
   const variantClasses = {
     pill: 'rounded-full',
     label: 'rounded-sm px-2 py-1',
@@ -29,16 +30,17 @@ export function Badge({
     error: 'bg-state-danger-bg text-state-danger border border-state-danger/20', // v1.7 compat
   };
 
-  const badgeClass = [
-    baseClasses,
-    variantClasses[variant],
-    colorClasses[color],
-    className,
-  ].filter(Boolean).join(' ');
+  const badgeClass = [baseClasses, variantClasses[variant], colorClasses[color], className]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <span className={badgeClass} {...props}>
-      {variant === 'pill' && <span className="text-[10px]">●</span>}
+      {variant === 'pill' && (
+        <span className="text-xs leading-none" aria-hidden="true">
+          ●
+        </span>
+      )}
       {children}
     </span>
   );

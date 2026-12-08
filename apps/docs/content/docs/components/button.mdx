@@ -11,13 +11,30 @@ archetype: component
 
 ## Props 명세
 
-| Prop | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `variant` | `'primary' \| 'secondary' \| 'danger'` | `'primary'` | 버튼의 시각적 중요도 및 역할 |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 버튼의 패딩 및 폰트 크기 |
-| `state` | `'default' \| 'hover' \| 'active' \| 'disabled'` | `'default'` | 강제 시각 상태 주입 (스토리북용) |
-| `disabled` | `boolean` | `false` | 클릭 비활성화 여부 |
-| `children` | `React.ReactNode` | — | 버튼 내부 라벨 텍스트 |
+| Prop        | Type                                             | Default     | Description                                     |
+| :---------- | :----------------------------------------------- | :---------- | :---------------------------------------------- |
+| `variant`   | `'primary' \| 'secondary' \| 'danger'`           | `'primary'` | 버튼의 시각적 중요도 및 역할                    |
+| `size`      | `'sm' \| 'md' \| 'lg'`                           | `'md'`      | 버튼의 패딩 및 폰트 크기 (모두 `min-h-10` 이상) |
+| `state`     | `'default' \| 'hover' \| 'active' \| 'disabled'` | `'default'` | 강제 시각 상태 주입 (스토리북용)                |
+| `disabled`  | `boolean`                                        | `false`     | 클릭 비활성화 여부                              |
+| `children`  | `React.ReactNode`                                | —           | 버튼 내부 라벨 텍스트                           |
+| `className` | `string`                                         | `''`        | 추가 Tailwind 유틸리티 클래스                   |
+
+## 상태·사이즈
+
+| 축        | 값                                                     | 비고                                                                              |
+| :-------- | :----------------------------------------------------- | :-------------------------------------------------------------------------------- |
+| `variant` | `'primary'` \| `'secondary'` \| `'danger'`             | `primary`는 유일한 채움면, `secondary`는 아웃라인, `danger`는 위험 채움           |
+| `size`    | `'sm'` \| `'md'` \| `'lg'`                             | `sm` `text-xs`·`min-h-10`, `md` `text-sm`·`min-h-10`, `lg` `text-base`·`min-h-12` |
+| `state`   | `'default'` \| `'hover'` \| `'active'` \| `'disabled'` | `hover`/`active`는 강제 시각 상태, `disabled`는 비활성 표면                       |
+
+## 토큰
+
+- Primary 배경: `--mds-color-brand-primary`, 호버 `--mds-color-brand-primary-hover`
+- Secondary 보더: `--mds-color-border-default` (2px), 호버 `--mds-color-border-strong`
+- Danger 배경: `--mds-color-state-danger`
+- 곡률: `--mds-radius-sm` (`4px`)
+- 포커스 링: `--mds-color-brand-accent`
 
 ## 사용 규칙 (Do / Don't)
 
@@ -31,3 +48,4 @@ archetype: component
 ## 변경 이력
 
 - **ED. 04 (`v0.1.0`)**: 컴포넌트 문서 표준 템플릿(사용 규칙·변경 이력) 적용, `4px` Weathered Radius 정렬 및 `/plates` `PL. 01–02` 도판 연동
+- **ED. 04 (`Batch 2`)**: 상태·사이즈·토큰 섹션 추가, Props 표에 `className` 보강 및 `min-h-10` 탭 타깃 명시

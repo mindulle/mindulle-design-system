@@ -5,19 +5,62 @@ icon: SquareCheck
 archetype: component
 ---
 
-라벨과 서브 설명(description)을 함께 배치할 수 있으며, 불확정(indeterminate) 상태를 지원합니다.
+라벨과 서브 설명(description)을 함께 배치할 수 있으며, 불확정(indeterminate) 상태를 지원합니다. 단일 선택·배타 선택에는 `Radio`를 씁니다.
 
 <ComponentPreview name="Checkbox" />
 
 ## Props 명세
 
-| Prop | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `label` | `React.ReactNode` | — | 주 라벨 텍스트 |
-| `description` | `React.ReactNode` | — | 부차적 설명 텍스트 |
-| `indeterminate` | `boolean` | `false` | 불확정 중간 상태 |
-| `disabled` | `boolean` | `false` | 비활성화 여부 |
+| Prop             | Type              | Default | Description                            |
+| :--------------- | :---------------- | :------ | :------------------------------------- |
+| `label`          | `React.ReactNode` | —       | 주 라벨 텍스트                         |
+| `description`    | `React.ReactNode` | —       | 부차적 설명 텍스트                     |
+| `indeterminate`  | `boolean`         | `false` | 불확정 중간 상태 (하위 항목 일부 선택) |
+| `checked`        | `boolean`         | —       | 제어 모드 선택 상태                    |
+| `defaultChecked` | `boolean`         | —       | 비제어 모드 초기 선택 상태             |
+| `disabled`       | `boolean`         | `false` | 비활성화 여부                          |
+| `className`      | `string`          | `''`    | 라벨 컨테이너 추가 클래스              |
+
+> `Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'>`를 확장하므로 `name`, `value`, `onChange` 등 네이티브 input 속성을 그대로 전달합니다.
+
+## 상태·사이즈
+
+| 축        | 값                                                        | 비고                                             |
+| :-------- | :-------------------------------------------------------- | :----------------------------------------------- |
+| `variant` | 해당 없음                                                 | 단일 사각 체크박스(`rounded-sm`) 고정            |
+| `size`    | 해당 없음                                                 | `18×18px` 박스, `border-2`, 단일 규격 고정       |
+| `state`   | `checked` \| `unchecked` \| `indeterminate` \| `disabled` | 체크 시 `bg-brand-primary`, 불확정 시 가로선 SVG |
+
+## 토큰
+
+- 박스 배경: `--mds-color-background-elevated`
+- 박스 보더: `--mds-color-border-default` (2px), 체크 시 `--mds-color-brand-primary`
+- 체크 표시: `--mds-color-text-inverse`
+- 곡률: `--mds-radius-sm` (`4px`)
+- 포커스 링: `--mds-color-brand-accent`
+
+## 사용 규칙
+
+- 여러 항목을 **동시에** 선택할 수 있을 때만 씁니다. 상호 배타 선택은 `Radio`입니다.
+- 하위 항목 전체 선택을 표현할 때 `indeterminate`를 켜고, 사용자가 직접 조작해야만 상태가 풀리도록 둡니다.
+- **쓰지 않는 경우**: 즉시 실행되는 토글(예: 알림 켜기/끄기)에는 스위치나 `Button`의 `aria-pressed`를 씁니다.
+
+```tsx
+import { Checkbox } from '@mindulle/ui';
+
+<Checkbox
+  label="약관에 동의합니다"
+  description="MDS 디자인 가이드라인을 준수합니다"
+  checked={agreed}
+  onChange={(e) => setAgreed(e.target.checked)}
+/>
+<Checkbox label="전체 선택" indeterminate />
+```
 
 ## 접근성
 
 - 네이티브 `<input type="checkbox">`와 `<label>` 연결로 `Tab` 포커스 이동 및 `Space` 선택 토글을 지원합니다. 화면에 라벨을 숨길 때는 `aria-label`을 지정합니다.
+
+## 변경 이력
+
+- **ED. 04 (`v0.1.0`)**: Props에 `checked`/`defaultChecked`/`className` 추가, 상태·사이즈·토큰 섹션 추가, `rounded-[4px]` → `rounded-sm` 정렬, `/plates` `PL. 09` 연동

@@ -55,15 +55,16 @@ Plane 이슈 **MDS #61**의 판정 정본입니다. 배포된 화면이 민들�
 
 모든 항목은 `PASS` / `FAIL` 이진 판정입니다. `FAIL`에는 화면 좌표와 근거 1문장을 붙입니다.
 
-| ID  | 규칙                                                                   | 판정 방식                 | v1  |
-| --- | ---------------------------------------------------------------------- | ------------------------- | --- |
-| R1  | 소프트 섀도우·글로우 금지. 깊이는 보더와 surface 단차로만              | 결정론 (`box-shadow`)     | ✅  |
-| R2  | 포인트 컬러·그래픽 면적 15% 이하, 85%는 지면 골격                      | 결정론 (픽셀 히스토그램)  | ✅  |
-| R3  | 레거시 브랜드 잔재 금지 (`SONAGI` 스텐실, 틸-블루 `#1991B9`)           | 결정론 (DOM 텍스트·색)    | ✅  |
-| R4  | 테마 위계 보존. 순수 흑/백 남용 없음, Base→Surface→Elevated 단차 유지  | 결정론 (해석된 토큰 대조) | ✅  |
-| R5  | A. Landing: Hero → 시작 단계 → 링크 카드. 프리뷰·Props 표 금지         | 결정론 (DOM 구조)         | ✅  |
-| R6  | B. Component: 라이브 프리뷰 최상단, 섹션 순서 고정, 스크린샷 대체 금지 | 결정론 (DOM 구조)         | ✅  |
-| R7  | C/D: 표본과 산문의 역할 분리. Props 표가 Guide에 침범 금지             | 결정론 (DOM 구조)         | ✅  |
+| ID  | 규칙                                                                            | 판정 방식                   | v1  |
+| --- | ------------------------------------------------------------------------------- | --------------------------- | --- |
+| R1  | 소프트 섀도우·글로우 금지. 깊이는 보더와 surface 단차로만                       | 결정론 (`box-shadow`)       | ✅  |
+| R2  | 포인트 컬러·그래픽 면적 15% 이하, 85%는 지면 골격                               | 결정론 (픽셀 히스토그램)    | ✅  |
+| R3  | 레거시 브랜드 잔재 금지 (`SONAGI` 스텐실, 틸-블루 `#1991B9`)                    | 결정론 (DOM 텍스트·색)      | ✅  |
+| R4  | 테마 위계 보존. 순수 흑/백 남용 없음, Base→Surface→Elevated 단차 유지           | 결정론 (해석된 토큰 대조)   | ✅  |
+| R5  | A. Landing: Hero → 시작 단계 → 링크 카드. 프리뷰·Props 표 금지                  | 결정론 (DOM 구조)           | ✅  |
+| R6  | B. Component: 라이브 프리뷰 최상단, 섹션 순서 고정, 스크린샷 대체 금지          | 결정론 (DOM 구조)           | ✅  |
+| R7  | C/D: 표본과 산문의 역할 분리. Props 표가 Guide에 침범 금지                      | 결정론 (DOM 구조)           | ✅  |
+| R8  | 계산된 CSS 동등성: 4px/full 곡률, 2px 스템, `keep-all`, 40px 탭, 12px 폰트 하한 | 결정론 (`getComputedStyle`) | ✅  |
 
 ### R1 — 소프트 섀도우 금지 (ADR-0003, ADR-0013)
 
@@ -103,6 +104,22 @@ Plane 이슈 **MDS #61**의 판정 정본입니다. 배포된 화면이 민들�
 
 표 판별은 헤더 텍스트로 합니다. Props 표는 `Prop`+`Type`, 토큰 표는 `토큰`+`값`(또는 `Token`+`Value`)입니다.
 
+### R8 — 계산된 CSS 동등성 (컴포넌트·카드 조형 계약)
+
+`getComputedStyle`로 **실제 렌더 값**을 검사합니다. 클래스명이 아니라 계산값이 기준입니다. 검사 범위는 `article .prose`이며 Fumadocs 셸(`#nd-*`, `header`, `nav`, `aside`)은 **전 규칙 면제**입니다.
+
+| 하위 규칙      | 대상                                                                                                                            | 판정                                                                                                             |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| R8-a 곡률      | 비-셸 컨트롤(`button`, `[role=button]`, `input`, `select`, `textarea`) + 카드(4면 보더 + `radius>0` + 높이 `≥56px` div/section) | `border-radius`가 `0`, `4px`, `full` 중 하나가 아니면 `FAIL`                                                     |
+| R8-b 스템      | 4면 모두 보더가 있는 컨트롤                                                                                                     | `border-width` 합이 `2px`(상하좌우 각 `2px`)가 아니면 `FAIL`. `data-mds-hairline` 예외(아바타·구분선)만 1px 허용 |
+| R8-c 조판      | 한국어 텍스트를 가진 `h1~h6`, `p`, `li`, `th`, `td`                                                                             | `word-break`가 `keep-all`이 아니면 `FAIL`                                                                        |
+| R8-d 탭 타깃   | 비-셸 인터랙티브 컨트롤 (체크박스·라디오 실제 input은 라벨이 히트영역이므로 제외)                                               | 렌더 높이가 `40px` 미만이면 `FAIL`                                                                               |
+| R8-e 폰트 하한 | 텍스트 노드를 가진 모든 요소                                                                                                    | 계산된 `font-size`가 `12px` 미만이면 `FAIL`                                                                      |
+
+- R8-a/b의 "컨트롤"은 폼 조작 요소를, "카드"는 4면 보더를 가진 면 컨테이너를 뜻합니다. 뱃지·태그(`span`)처럼 배경/텍스트만 있는 표식은 카드로 보지 않습니다.
+- R8-c는 이미 `app/global.css`가 `.prose`·`#nd-docs-layout article`·`.mds-doc-table`에 `word-break: keep-all`을 적용합니다. 위반은 새 블록이 이 상속을 끊었을 때만 발생합니다.
+- R8-e는 컴포넌트 라이브러리까지 적용됩니다. 토큰에 `--mds-font-size-3xs(10px)`, `2xs(11px)`가 남아 있어도 **렌더에 쓰면 `FAIL`**입니다(부채).
+
 ## 4. 수치 상수
 
 ### 4.1 팔레트
@@ -140,22 +157,22 @@ Plane 이슈 **MDS #61**의 판정 정본입니다. 배포된 화면이 민들�
 
 ### 4.2 Border radius
 
-허용 집합(계산값 px): `0, 4, 8, 12, 16` + `full`
+허용 집합(계산값 px): `0, 4` + `full`
 
-`apps/docs`가 실제로 내보내는 값입니다. 토큰 파일의 `base(6px)`와 `2xl(24px)`는 테마에 연결되지 않아 **유틸리티로 도달할 수 없습니다**(부채).
+`apps/docs`가 렌더하는 비-셸 컨트롤·카드는 `4px`(`rounded-sm`) 또는 `0`, 알약/아바타/라디오는 `full`만 허용합니다(R8-a). `8, 12, 16`은 레거시 호환 값이며 신규 컴포넌트에는 쓰지 않습니다. 토큰 파일의 `base(6px)`와 `2xl(24px)`는 테마에 연결되지 않아 **유틸리티로 도달할 수 없습니다**(부채).
 
 | 계산값 | 클래스                      | 근거                                    |
 | ------ | --------------------------- | --------------------------------------- |
 | 0      | `rounded-none`              |                                         |
 | 4      | `rounded`, `rounded-sm`     | `--radius-sm: .25rem` = MDS `radius-sm` |
-| 8      | `rounded-md`                | `--mds-radius-md`                       |
-| 12     | `rounded-lg`                | `--mds-radius-lg`                       |
+| 8      | `rounded-md`                | `--mds-radius-md` (레거시)              |
+| 12     | `rounded-lg`                | `--mds-radius-lg` (레거시)              |
 | 16     | `rounded-xl`, `rounded-2xl` | `--mds-radius-xl` / Tailwind 기본 1rem  |
 | full   | `rounded-full`              | 계산값 `3.40282e+38px`                  |
 
-- `rounded-[4px]`는 `rounded-sm`과 같은 값이므로 **arbitrary 사용 금지**(현재 14곳).
+- `rounded-[4px]`는 `rounded-sm`과 같은 값이므로 **arbitrary 사용 금지**입니다.
 - `rounded-2xl`은 MDS `radius-2xl(24px)`가 아니라 Tailwind 기본 16px입니다. 24px이 필요하면 테마 매핑을 먼저 추가합니다.
-- 그 외 값, 그리고 토큰이 있는데 arbitrary로 쓴 경우는 `FAIL`입니다.
+- 그 외 값, 그리고 토큰이 있는데 arbitrary로 쓴 경우는 R8-a `FAIL`입니다.
 
 ### 4.3 Shadow
 
@@ -184,17 +201,18 @@ Plane 이슈 **MDS #61**의 판정 정본입니다. 배포된 화면이 민들�
 
 ### 4.5 Typography
 
-허용 font-size(px): `10, 11, 12, 13, 14, 16, 18, 20, 24, 25, 30, 31, 36, 39, 48, 49, 56, 61, 64`
+허용 font-size(px): `12, 13, 14, 16, 18, 20, 24, 25, 30, 31, 36, 39, 48, 49, 56, 61, 64`
 
 | 구간                   | 근거                                            |
 | ---------------------- | ----------------------------------------------- |
-| 10, 11                 | `--mds-font-size-3xs`, `2xs`                    |
 | 12, 13, 14             | `xs`, semantic `body-small`·`ui-label-13`, `sm` |
 | 16, 18, 20, 24, 30, 36 | Tailwind 기본 + primitive                       |
 | 48                     | Tailwind `5xl`                                  |
 | 25, 31, 39, 49, 61     | semantic h5~h1                                  |
 | 56                     | 디스플레이 예외 (`docs/token-decisions.json`)   |
 | 64                     | display-hero                                    |
+
+**12px 폰트 하한**: `10, 11px`(`--mds-font-size-3xs`, `2xs`)은 허용 목록에서 제거했습니다. 렌더된 모든 텍스트는 `12px` 이상이어야 하며, 이를 어기면 R8-e `FAIL`입니다. 토큰 자체는 남아 있으나 사용하지 않는 부채로 둡니다.
 
 `13px`은 토큰에 있으나 Tailwind `text-*` 유틸리티가 없습니다. 이 상태에서는 arbitrary로 세지 않고 **허용**하되, 유틸리티 추가는 별도 부채로 둡니다.
 
@@ -242,18 +260,19 @@ VLM 2단계에서 "민들레다움"의 기준점으로 쓰는 이미지입니다
 
 VLM Pairwise Judge는 2단계이며, **결정론 필터를 통과한 화면에만** 호출합니다. 오탐률 측정 전에는 켜지 않습니다.
 
-### 6.1 구현 상태 (2026-11-20)
+### 6.1 구현 상태 (2026-12-08)
 
-| 항목       | 상태                                                             |
-| ---------- | ---------------------------------------------------------------- |
-| 스크립트   | `apps/docs/scripts/design-audit.mjs`                             |
-| 실행       | `pnpm --filter @mindulle/docs audit:design`                      |
-| 규칙       | R1~R7 결정론. R2는 스크린샷 픽셀 히스토그램, R5~R7은 구조 계약   |
-| 출력       | `apps/docs/tests/audit-runs/<run>/report.json` (gitignore)       |
-| 차단       | 기본 advisory. `--fail-on-violations` 또는 `audit:design:strict` |
-| Plane 발행 | `--file` — external_id dedup, 재오픈, v2 첨부                    |
-| 스케줄     | GitHub Actions `Design Audit`, 매일 18:00 UTC (03:00 KST)        |
-| 산출물     | Actions artifact `design-audit-<run_id>` (14일 보관)             |
+| 항목       | 상태                                                                          |
+| ---------- | ----------------------------------------------------------------------------- |
+| 스크립트   | `apps/docs/scripts/design-audit.mjs`                                          |
+| 실행       | `pnpm --filter @mindulle/docs audit:design`                                   |
+| 규칙       | R1~R8 결정론. R2는 스크린샷 픽셀 히스토그램, R5~R7은 구조 계약, R8은 계산 CSS |
+| 전 라우트  | `--all-docs` — `/docs/*` 37개 라우트 R5–R8 검증                               |
+| 출력       | `apps/docs/tests/audit-runs/<run>/report.json` (gitignore)                    |
+| 차단       | 기본 advisory. `--fail-on-violations` 또는 `audit:design:strict`              |
+| Plane 발행 | `--file` — external_id dedup, 재오픈, v2 첨부                                 |
+| 스케줄     | GitHub Actions `Design Audit`, 매일 18:00 UTC (03:00 KST)                     |
+| 산출물     | Actions artifact `design-audit-<run_id>` (14일 보관)                          |
 
 **첫 실행 결과**: 32 캡처, 위반 4건 (R1 4 / R2 0 / R3 0 / R4 0), 최대 액센트 면적 0.93%.
 
@@ -317,8 +336,8 @@ screenshot_url
 
 ```json
 {
-  "version": "1.0.0",
-  "updated": "2026-11-20",
+  "version": "1.1.0",
+  "updated": "2026-12-08",
   "capture": {
     "viewports": {
       "desktop": { "width": 1440, "height": 900 },
@@ -330,7 +349,7 @@ screenshot_url
     "diffRatioMax": 0.005
   },
   "radius": {
-    "allowedPx": [0, 4, 8, 12, 16],
+    "allowedPx": [0, 4],
     "allowFull": true,
     "forbiddenClasses": ["rounded-[4px]"]
   },
@@ -344,9 +363,16 @@ screenshot_url
     "exceptionsPx": [1, 2, 56]
   },
   "typography": {
-    "allowedPx": [10, 11, 12, 13, 14, 16, 18, 20, 24, 25, 30, 31, 36, 39, 48, 49, 56, 61, 64],
+    "allowedPx": [12, 13, 14, 16, 18, 20, 24, 25, 30, 31, 36, 39, 48, 49, 56, 61, 64],
+    "minPx": 12,
     "v1BaselinePx": [14.5, 15, 15.5, 21, 28, 34, 44, 78]
   },
+  "interactive": {
+    "minTapPx": 40,
+    "stemPx": 2,
+    "radiusPx": 4
+  },
+  "typographyKeepAll": true,
   "layout": {
     "sidebarPx": 268,
     "sidebarLgPx": 286,

@@ -5,18 +5,61 @@ icon: ChevronsUpDown
 archetype: component
 ---
 
-커스텀 SVG 셰브론 아이콘과 시스템 기본 드롭다운 메뉴를 결합한 접근성 표준 셀렉트입니다.
+커스텀 SVG 셰브론 아이콘과 시스템 기본 드롭다운 메뉴를 결합한 접근성 표준 셀렉트입니다. `label`·`description`을 함께 배치할 수 있습니다.
 
 <ComponentPreview name="Select" />
 
 ## Props 명세
 
-| Prop | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `placeholder` | `string` | — | 미선택 시 기본 힌트 |
-| `error` | `boolean` | `false` | 유효성 에러 여부 |
-| `disabled` | `boolean` | `false` | 비활성화 여부 |
+| Prop           | Type              | Default | Description                                  |
+| :------------- | :---------------- | :------ | :------------------------------------------- |
+| `label`        | `React.ReactNode` | —       | 상단 라벨 텍스트                             |
+| `description`  | `React.ReactNode` | —       | 하단 보조 설명 (에러 시 위험색)              |
+| `placeholder`  | `string`          | —       | 미선택 시 기본 힌트 (disabled hidden option) |
+| `error`        | `boolean`         | `false` | 유효성 에러 여부                             |
+| `disabled`     | `boolean`         | `false` | 비활성화 여부                                |
+| `defaultValue` | `string`          | `""`    | 비제어 초기 선택값                           |
+| `children`     | `React.ReactNode` | —       | `<option>` 목록                              |
+| `className`    | `string`          | `''`    | 라벨 래퍼 추가 클래스                        |
+
+> `React.SelectHTMLAttributes<HTMLSelectElement>`를 확장하므로 `value`, `onChange`, `name` 등 네이티브 select 속성을 그대로 전달합니다.
+
+## 상태·사이즈
+
+| 축        | 값                                                  | 비고                                                        |
+| :-------- | :-------------------------------------------------- | :---------------------------------------------------------- |
+| `variant` | 해당 없음                                           | 단일 아웃라인 셀렉트 + 우측 셰브론 고정                     |
+| `size`    | 해당 없음                                           | 높이 `40px`(`h-10`), 패딩 `px-3`, 곡률 `4px` 단일 규격 고정 |
+| `state`   | `default` \| `placeholder` \| `error` \| `disabled` | `error` 시 위험색 보더, `disabled` 시 비활성 표면           |
+
+## 토큰
+
+- 배경: `--mds-color-background-elevated`
+- 보더: `--mds-color-border-default` (2px), 포커스 시 `--mds-color-brand-accent`
+- 셰브론: `--mds-color-text-muted`
+- 에러 보더/링: `--mds-color-state-danger`
+- 곡률: `--mds-radius-sm` (`4px`)
+
+## 사용 규칙
+
+- 옵션이 **4개 이상**이면 `Select`, 2~3개의 단순 선택은 `Radio`를 씁니다.
+- `placeholder`는 초기 미선택 상태를 명확히 알릴 때만 쓰고, 첫 옵션으로 대체하지 않습니다.
+- **쓰지 않는 경우**: 여러 개를 동시에 선택해야 하는 목록에는 쓰지 않습니다(멀티 셀렉트 미지원).
+
+```tsx
+import { Select } from '@mindulle/ui';
+
+<Select label="표면 단계" placeholder="옵션을 선택하세요" defaultValue="">
+  <option value="base">Base (0)</option>
+  <option value="surface">Surface (1)</option>
+  <option value="elevated">Elevated (2)</option>
+</Select>;
+```
 
 ## 접근성
 
 - 네이티브 `<select>` 요소를 사용해 `Tab` 포커스 이동 및 `Space`/`Enter`/방향키 옵션 탐색을 지원하며, 키보드 포커스 시 `focus-visible:ring-2` 포커스 링이 노출됩니다.
+
+## 변경 이력
+
+- **ED. 04 (`v0.1.0`)**: Props에 `label`·`description`·`defaultValue`·`className` 추가, 상태·사이즈·토큰 섹션 추가, `/plates` `PL. 08` 연동

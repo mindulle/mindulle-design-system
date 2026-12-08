@@ -5,19 +5,51 @@ icon: ListOrdered
 archetype: component
 ---
 
-현재 페이지, 총 페이지 수, 표시할 페이지 버튼 수를 기반으로 번호 목록을 자동 계산합니다.
+현재 페이지, 총 페이지 수, 표시할 페이지 버튼 수를 기반으로 번호 목록과 생략 부호(`...`)를 자동 계산합니다.
 
 <ComponentPreview name="Pagination" />
 
 ## Props 명세
 
-| Prop | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `currentPage` | `number` | — | 현재 활성 페이지 번호 |
-| `totalPages` | `number` | — | 전체 페이지 개수 |
-| `onPageChange` | `(page: number) => void` | — | 페이지 클릭 콜백 |
-| `maxVisiblePages` | `number` | `5` | 한 번에 노출할 최대 페이지 번호 수 |
+| Prop              | Type                     | Default | Description                        |
+| :---------------- | :----------------------- | :------ | :--------------------------------- |
+| `currentPage`     | `number`                 | —       | 현재 활성 페이지 번호 (필수)       |
+| `totalPages`      | `number`                 | —       | 전체 페이지 개수 (필수)            |
+| `onPageChange`    | `(page: number) => void` | —       | 페이지 클릭 콜백 (필수)            |
+| `maxVisiblePages` | `number`                 | `5`     | 한 번에 노출할 최대 페이지 번호 수 |
+| `className`       | `string`                 | `''`    | `<nav>` 추가 Tailwind 클래스       |
+
+## 상태·사이즈
+
+| 축        | 값                                  | 비고                                                              |
+| :-------- | :---------------------------------- | :---------------------------------------------------------------- |
+| `variant` | 해당 없음                           | 단일 사각(`rounded-sm`) 번호 버튼 고정                            |
+| `size`    | 해당 없음                           | 버튼 `40×40px`, 폰트 `text-sm`, 간격 `gap-mds-sm` 고정            |
+| `state`   | `active` \| `default` \| `disabled` | 현재 페이지 `bg-brand-primary`, 첫/끝 페이지에서 이전/다음 비활성 |
+
+## 토큰
+
+- 활성 배경: `--mds-color-brand-primary`, 텍스트 `--mds-color-text-inverse`
+- 기본 버튼 배경: `--mds-color-background-base`, 보더 `--mds-color-border-default` (2px)
+- 비활성: `--mds-color-text-disabled`, `--mds-color-border-subtle`
+- 곡률: `--mds-radius-sm` (`4px`)
+
+## 사용 규칙
+
+- 총 페이지가 1 이하면 컴포넌트가 `null`을 반환합니다(자동 숨김).
+- 목록 상단 또는 하단, 한 위치에만 두고 스크롤로 분리된 이중 페이지네이션은 피합니다.
+- **쓰지 않는 경우**: 무한 스크롤·“더 보기” 패턴에는 `Button`을 씁니다.
+
+```tsx
+import { Pagination } from '@mindulle/ui';
+
+<Pagination currentPage={page} totalPages={10} onPageChange={(next) => setPage(next)} />;
+```
 
 ## 접근성
 
-- `<nav aria-label>` 랜드마크와 현재 페이지 `aria-current="page"`를 기본 제공하며, `<button>` 기반 `Tab`·`Enter`/`Space` 이동 및 `focus-visible:ring-2` 포커스 링을 지원합니다.
+- `<nav aria-label="Pagination">` 랜드마크와 현재 페이지 `aria-current="page"`를 기본 제공하며, `<button>` 기반 `Tab`·`Enter`/`Space` 이동 및 `focus-visible:ring-2` 포커스 링을 지원합니다. 이전/다음 버튼에는 `aria-label`이 지정되어 있습니다.
+
+## 변경 이력
+
+- **ED. 04 (`v0.1.0`)**: Props에 `className` 추가 및 필수 여부 명시, 상태·사이즈·토큰 섹션 추가, `40px` 탭 타깃 명시, `/plates` `PL. 13` 연동

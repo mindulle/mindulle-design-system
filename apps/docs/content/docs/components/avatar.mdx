@@ -5,20 +5,52 @@ icon: User
 archetype: component
 ---
 
-이미지 URL이 없을 경우 이니셜 텍스트로 자연스럽게 폴백(Fallback) 처리됩니다.
+이미지 URL이 없을 경우 이니셜 텍스트로 자연스럽게 폴백(Fallback) 처리됩니다. 한 행에 여러 크기를 섞지 않고 문맥에 맞는 단일 크기를 씁니다.
 
 <ComponentPreview name="Avatar" />
 
 ## Props 명세
 
-| Prop       | Type                   | Default | Description                           |
-| :--------- | :--------------------- | :------ | :------------------------------------ |
-| `size`     | `'sm' \| 'md' \| 'lg'` | `'md'`  | 아바타 크기 (32px, 40px, 56px)        |
-| `src`      | `string`               | —       | 이미지 리소스 URL                     |
-| `initials` | `string`               | `'?'`   | 이미지 부재 시 대체 이니셜 (최대 2자) |
+| Prop        | Type                   | Default    | Description                                           |
+| :---------- | :--------------------- | :--------- | :---------------------------------------------------- |
+| `size`      | `'sm' \| 'md' \| 'lg'` | `'md'`     | 아바타 지름 (32px, 40px, 56px)                        |
+| `src`       | `string`               | —          | 이미지 리소스 URL. 없으면 `initials`로 폴백           |
+| `alt`       | `string`               | `'Avatar'` | `<img>` 대체 텍스트. 장식용·중복 텍스트 문맥이면 `""` |
+| `initials`  | `string`               | —          | 이미지 부재 시 대체 이니셜 (최대 2자, 대문자 변환)    |
+| `className` | `string`               | `''`       | 추가 Tailwind 유틸리티 클래스                         |
 
-> 프레임은 `border-subtle` 1px 헤어라인입니다(`avatar` 예외). 2px 스템은 버튼·입력·카드에 적용됩니다.
+## 상태·사이즈
+
+| 축        | 값                               | 비고                                                                    |
+| :-------- | :------------------------------- | :---------------------------------------------------------------------- |
+| `variant` | 해당 없음                        | 단일 원형(`rounded-full`) 프레임 고정                                   |
+| `size`    | `'sm'` \| `'md'` \| `'lg'`       | 지름 `32px` / `40px` / `56px`, 폰트 `text-xs` / `text-sm` / `text-base` |
+| `state`   | `image` \| `initials` \| `empty` | `src` 유무에 따라 이미지·이니셜·`?` 폴백                                |
+
+## 토큰
+
+- 배경: `--mds-color-background-elevated`
+- 프레임: `--mds-color-border-subtle` 1px 헤어라인 (`avatar`는 2px 스템 예외)
+- 텍스트: `--mds-color-text-primary`
+- 곡률: `--mds-radius-full`
+
+## 사용 규칙
+
+- 프레임은 `border-subtle` **1px 헤어라인**입니다. 2px 스템은 버튼·입력·카드 등 조작·구획 요소에만 적용합니다.
+- 이니셜은 이름의 앞 두 글자로 제한하고, 한글은 성+이름 첫 자, 영문은 이름+성 이니셜 순으로 씁니다.
+- **쓰지 않는 경우**: 순수 아이콘·로그 심볼을 사용자 이미지처럼 쓰지 않습니다. 로고는 `MindulleLogo`/`SonagiLogo`를 씁니다.
+
+```tsx
+import { Avatar } from '@mindulle/ui';
+
+<Avatar size="md" src="/avatars/mindulle.png" alt="김민들레" />
+<Avatar size="sm" initials="MD" />
+```
 
 ## 접근성
 
 - `<img>` 시맨틱 요소로 렌더링되므로 의미 있는 `alt`를 전달하고, 장식용 프로필이나 인접 텍스트와 중복될 때는 `alt=""`로 처리합니다. 비인터랙티브 요소이므로 키보드·포커스 동작은 해당 없습니다.
+
+## 변경 이력
+
+- **ED. 04 (`v0.1.0`)**: Props 명세를 `alt`·`className` 포함 실제 `AvatarProps`와 일치, 상태·사이즈·토큰 섹션 추가, `/plates` `PL. 04` 연동
