@@ -1,5 +1,15 @@
 ## [1.13.1](https://github.com/mindulle/sonagi-design-system/compare/tokens-v1.13.0...tokens-v1.13.1) (2026-08-31)
 
+## 1.20.0
+
+### Minor Changes
+
+- 605208a: Add the `--mds-ease-golden` easing token, document a motion foundation (100/150/250ms, role matrix, reduced motion), align Card/Elevation docs with L-002 (no blurred shadows), and replace `transition-all` and off-scale durations in `@mindulle/ui` with named properties and the 100/150/250ms scale.
+
+### Patch Changes
+
+- 438052c: Fix dark-mode `text.muted` contrast to WCAG AA, standardize `--mds-color-background-*` as the surface SSOT (with a `--mds-color-bg-*` compatibility alias), expand the token contrast validator to 28 pairs, and align UI radii, 2px stems, and tap targets (Checkbox `rounded-sm`, Button `sm` `min-h-10`, Modal Escape/focus-trap, HoverPreview keyboard focus).
+
 ## 1.19.1
 
 ### Patch Changes
