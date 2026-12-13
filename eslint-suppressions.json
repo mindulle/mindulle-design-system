@@ -64,11 +64,6 @@
       "count": 3
     }
   },
-  "packages/ui/src/components/Badge/Badge.tsx": {
-    "tailwindcss/no-arbitrary-value": {
-      "count": 1
-    }
-  },
   "packages/ui/src/components/Card/Card.stories.tsx": {
     "tailwindcss/no-arbitrary-value": {
       "count": 2

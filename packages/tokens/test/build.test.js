@@ -23,6 +23,9 @@ describe('Token Build Output Verification', () => {
     expect(cssContent).toContain('--mds-space-gap-item');
     expect(cssContent).toContain('--mds-opacity-hover');
     expect(cssContent).toContain('--mds-component-button-bg-primary');
+    expect(cssContent).toContain('--mds-component-badge-bg-neutral');
+    expect(cssContent).toContain('--mds-component-badge-border-hairline');
+    expect(cssContent).toContain('--mds-component-badge-bg-info');
     expect(cssContent).toContain('[data-surface="editorial"]');
   });
 

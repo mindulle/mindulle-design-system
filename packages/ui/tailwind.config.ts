@@ -1,9 +1,7 @@
-import type { Config } from 'tailwindcss'
+import type { Config } from 'tailwindcss';
 
 export default {
-  content: [
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
@@ -12,7 +10,7 @@ export default {
           'primary-hover': 'var(--mds-color-brand-primary-hover)',
           accent: 'var(--mds-color-brand-accent)',
           'accent-hover': 'var(--mds-color-brand-accent-hover)',
-          cyan: 'var(--mds-color-brand-cyan)'
+          cyan: 'var(--mds-color-brand-cyan)',
         },
         bg: {
           base: 'var(--mds-color-background-base)',
@@ -43,7 +41,34 @@ export default {
           /* v1.7 compat */
           error: 'var(--mds-color-state-danger)',
           'error-bg': 'var(--mds-color-state-danger-bg, #fde8e8)',
-        }
+        },
+        badge: {
+          'bg-neutral': 'var(--mds-component-badge-bg-neutral)',
+          'border-neutral': 'var(--mds-component-badge-border-neutral)',
+          'text-neutral': 'var(--mds-component-badge-text-neutral)',
+          'border-hairline': 'var(--mds-component-badge-border-hairline)',
+          'text-hairline': 'var(--mds-component-badge-text-hairline)',
+          'bg-info': 'var(--mds-component-badge-bg-info)',
+          'border-info':
+            'color-mix(in srgb, var(--mds-component-badge-border-info) 20%, transparent)',
+          'text-info': 'var(--mds-component-badge-text-info)',
+          'bg-success': 'var(--mds-component-badge-bg-success)',
+          'border-success':
+            'color-mix(in srgb, var(--mds-component-badge-border-success) 20%, transparent)',
+          'text-success': 'var(--mds-component-badge-text-success)',
+          'bg-warning': 'var(--mds-component-badge-bg-warning)',
+          'border-warning':
+            'color-mix(in srgb, var(--mds-component-badge-border-warning) 20%, transparent)',
+          'text-warning': 'var(--mds-component-badge-text-warning)',
+          'bg-danger': 'var(--mds-component-badge-bg-danger)',
+          'border-danger':
+            'color-mix(in srgb, var(--mds-component-badge-border-danger) 20%, transparent)',
+          'text-danger': 'var(--mds-component-badge-text-danger)',
+        },
+      },
+      fontSize: {
+        'badge-sm': ['11px', { lineHeight: '16px' }],
+        'badge-md': ['12px', { lineHeight: '16px' }],
       },
       fontFamily: {
         sans: ['var(--mds-font-sans)'],
@@ -82,8 +107,8 @@ export default {
         'mds-pressed': 'var(--mds-opacity-pressed)',
         'mds-disabled': 'var(--mds-opacity-disabled)',
         'mds-overlay': 'var(--mds-opacity-overlay)',
-      }
+      },
     },
   },
   plugins: [],
-}
+};

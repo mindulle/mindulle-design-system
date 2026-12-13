@@ -7,8 +7,15 @@ export type { SonagiLogoProps } from './components/SonagiLogo';
 // Core Primitives
 export { Button } from './components/Button';
 export type { ButtonProps } from './components/Button';
-export { Badge } from './components/Badge';
-export type { BadgeProps } from './components/Badge';
+export { Badge, BadgeGroup } from './components/Badge';
+export type {
+  BadgeProps,
+  BadgeGroupProps,
+  BadgeVariant,
+  BadgeColor,
+  BadgeTone,
+  BadgeSize,
+} from './components/Badge';
 export { Card } from './components/Card';
 export type { CardProps } from './components/Card';
 export { Input } from './components/Input';

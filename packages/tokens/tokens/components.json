@@ -60,6 +60,76 @@
         "$value": "{semantic.light.color.brand.primary}",
         "$type": "color"
       }
+    },
+    "badge": {
+      "bg-neutral": {
+        "$value": "{semantic.light.color.background.surface}",
+        "$type": "color"
+      },
+      "border-neutral": {
+        "$value": "{semantic.light.color.border.default}",
+        "$type": "color"
+      },
+      "text-neutral": {
+        "$value": "{semantic.light.color.text.secondary}",
+        "$type": "color"
+      },
+      "border-hairline": {
+        "$value": "{semantic.light.color.border.default}",
+        "$type": "color"
+      },
+      "text-hairline": {
+        "$value": "{semantic.light.color.text.primary}",
+        "$type": "color"
+      },
+      "bg-info": {
+        "$value": "{semantic.light.color.state.info-bg}",
+        "$type": "color"
+      },
+      "border-info": {
+        "$value": "{semantic.light.color.state.info}",
+        "$type": "color"
+      },
+      "text-info": {
+        "$value": "{semantic.light.color.state.info}",
+        "$type": "color"
+      },
+      "bg-success": {
+        "$value": "{semantic.light.color.state.success-bg}",
+        "$type": "color"
+      },
+      "border-success": {
+        "$value": "{semantic.light.color.state.success}",
+        "$type": "color"
+      },
+      "text-success": {
+        "$value": "{semantic.light.color.state.success}",
+        "$type": "color"
+      },
+      "bg-warning": {
+        "$value": "{semantic.light.color.state.warning-bg}",
+        "$type": "color"
+      },
+      "border-warning": {
+        "$value": "{semantic.light.color.state.warning}",
+        "$type": "color"
+      },
+      "text-warning": {
+        "$value": "{semantic.light.color.state.warning}",
+        "$type": "color"
+      },
+      "bg-danger": {
+        "$value": "{semantic.light.color.state.danger-bg}",
+        "$type": "color"
+      },
+      "border-danger": {
+        "$value": "{semantic.light.color.state.danger}",
+        "$type": "color"
+      },
+      "text-danger": {
+        "$value": "{semantic.light.color.state.danger}",
+        "$type": "color"
+      }
     }
   }
 }
