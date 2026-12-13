@@ -393,6 +393,23 @@
   --mds-component-input-border: var(--mds-color-border-default);
   --mds-component-input-border-focus: var(--mds-color-brand-primary);
   --mds-component-focus-ring: var(--mds-color-brand-primary);
+  --mds-component-badge-bg-neutral: var(--mds-color-background-surface);
+  --mds-component-badge-border-neutral: var(--mds-color-border-default);
+  --mds-component-badge-text-neutral: var(--mds-color-text-secondary);
+  --mds-component-badge-border-hairline: var(--mds-color-border-default);
+  --mds-component-badge-text-hairline: var(--mds-color-text-primary);
+  --mds-component-badge-bg-info: var(--mds-color-state-info-bg);
+  --mds-component-badge-border-info: var(--mds-color-state-info);
+  --mds-component-badge-text-info: var(--mds-color-state-info);
+  --mds-component-badge-bg-success: var(--mds-color-state-success-bg);
+  --mds-component-badge-border-success: var(--mds-color-state-success);
+  --mds-component-badge-text-success: var(--mds-color-state-success);
+  --mds-component-badge-bg-warning: var(--mds-color-state-warning-bg);
+  --mds-component-badge-border-warning: var(--mds-color-state-warning);
+  --mds-component-badge-text-warning: var(--mds-color-state-warning);
+  --mds-component-badge-bg-danger: var(--mds-color-state-danger-bg);
+  --mds-component-badge-border-danger: var(--mds-color-state-danger);
+  --mds-component-badge-text-danger: var(--mds-color-state-danger);
 }
 
 /* --- Surface Scope: editorial (light) --- */
@@ -506,6 +523,23 @@
   --sng-color-text-muted: var(--mds-color-text-muted);
   --sng-color-text-primary: var(--mds-color-text-primary);
   --sng-color-text-secondary: var(--mds-color-text-secondary);
+  --sng-component-badge-bg-danger: var(--mds-component-badge-bg-danger);
+  --sng-component-badge-bg-info: var(--mds-component-badge-bg-info);
+  --sng-component-badge-bg-neutral: var(--mds-component-badge-bg-neutral);
+  --sng-component-badge-bg-success: var(--mds-component-badge-bg-success);
+  --sng-component-badge-bg-warning: var(--mds-component-badge-bg-warning);
+  --sng-component-badge-border-danger: var(--mds-component-badge-border-danger);
+  --sng-component-badge-border-hairline: var(--mds-component-badge-border-hairline);
+  --sng-component-badge-border-info: var(--mds-component-badge-border-info);
+  --sng-component-badge-border-neutral: var(--mds-component-badge-border-neutral);
+  --sng-component-badge-border-success: var(--mds-component-badge-border-success);
+  --sng-component-badge-border-warning: var(--mds-component-badge-border-warning);
+  --sng-component-badge-text-danger: var(--mds-component-badge-text-danger);
+  --sng-component-badge-text-hairline: var(--mds-component-badge-text-hairline);
+  --sng-component-badge-text-info: var(--mds-component-badge-text-info);
+  --sng-component-badge-text-neutral: var(--mds-component-badge-text-neutral);
+  --sng-component-badge-text-success: var(--mds-component-badge-text-success);
+  --sng-component-badge-text-warning: var(--mds-component-badge-text-warning);
   --sng-component-button-bg-primary: var(--mds-component-button-bg-primary);
   --sng-component-button-bg-primary-hover: var(--mds-component-button-bg-primary-hover);
   --sng-component-button-bg-secondary: var(--mds-component-button-bg-secondary);

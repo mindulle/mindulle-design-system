@@ -27,6 +27,8 @@ function load(file: string): Tree {
 
 const primitives = load('primitives.json');
 const semantics = load('semantics.json');
+const surfaces = load('surfaces.json');
+const components = load('components.json');
 
 function at(tree: Tree, path: string): unknown {
   let node: unknown = tree;
@@ -75,10 +77,43 @@ describe('Badge 색 대비', () => {
         const ratio = contrast(text, background);
 
         // 실패하면 숫자를 메시지에 남긴다 — 어느 조합이 얼마나 모자란지 바로 보이게.
-        expect(ratio, `${base} ${text} on ${background} = ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(
-          MIN_CONTRAST
-        );
+        expect(
+          ratio,
+          `${base} ${text} on ${background} = ${ratio.toFixed(2)}:1`
+        ).toBeGreaterThanOrEqual(MIN_CONTRAST);
       });
     }
+
+    it(`${theme} · neutral: 컴포넌트 토큰 텍스트가 배경에서 AA(4.5:1)를 넘는다`, () => {
+      const bgAlias = (at(components, 'component.badge.bg-neutral') as Leaf).$value;
+      const textAlias = (at(components, 'component.badge.text-neutral') as Leaf).$value;
+      const bgPath = bgAlias.slice(1, -1).replace('semantic.light.', `semantic.${theme}.`);
+      const textPath = textAlias.slice(1, -1).replace('semantic.light.', `semantic.${theme}.`);
+
+      const ratio = contrast(resolve(textPath), resolve(bgPath));
+      expect(
+        ratio,
+        `${theme} neutral ${textPath} on ${bgPath} = ${ratio.toFixed(2)}:1`
+      ).toBeGreaterThanOrEqual(MIN_CONTRAST);
+    });
+
+    it(`${theme} · editorial surface: paper/ink 재매핑 텍스트가 AA(4.5:1)를 넘는다`, () => {
+      const bgLeaf = at(surfaces, `surface.editorial.${theme}.color.background.surface`) as Leaf;
+      const neutralTextLeaf = at(
+        surfaces,
+        `surface.editorial.${theme}.color.text.secondary`
+      ) as Leaf;
+      const hairlineTextLeaf = at(
+        surfaces,
+        `surface.editorial.${theme}.color.text.primary`
+      ) as Leaf;
+
+      const bg = resolve(bgLeaf.$value.slice(1, -1));
+      const neutralText = resolve(neutralTextLeaf.$value.slice(1, -1));
+      const hairlineText = resolve(hairlineTextLeaf.$value.slice(1, -1));
+
+      expect(contrast(neutralText, bg)).toBeGreaterThanOrEqual(MIN_CONTRAST);
+      expect(contrast(hairlineText, bg)).toBeGreaterThanOrEqual(MIN_CONTRAST);
+    });
   }
 });
