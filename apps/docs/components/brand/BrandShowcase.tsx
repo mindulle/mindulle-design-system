@@ -387,7 +387,7 @@ export function BrandShowcase() {
         {activeTab === 'motifs' && (
           <div className="space-y-4">
             <p className="text-xs text-fd-muted-foreground break-keep">
-              신문 칼럼 여백과 기사 종결부에 1도 단색 먹색으로 얹히는 보태니컬 펜 선화 4종 에셋입니다.
+              신문 칼럼 여백과 표본 지면에 1도 단색 먹색으로 얹히는 보태니컬 목판화 선화 3단계(발아 · 홀씨 · 비상)와 기사 종결부호입니다.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -396,60 +396,57 @@ export function BrandShowcase() {
                 className="p-5 rounded-sm border flex flex-col items-center justify-between gap-3 text-center"
                 style={{
                   backgroundColor: !isDark ? '#FBF9F5' : '#12100E',
-                  borderColor: !isDark ? '#E5E7EB' : '#2D2A27',
+                  borderColor: !isDark ? '#D6D3CD' : '#2D2A27',
                   color: !isDark ? '#161616' : '#F7EEEC',
                 }}
               >
                 <span className="text-xs-tight font-mono uppercase tracking-wider text-brand-primary font-bold">
                   MOTIF 01 • SPROUT
                 </span>
-                <div className="p-3">
-                  <svg width="40" height="40" viewBox="0 0 32 32" fill="none" stroke="currentColor">
-                    <path
-                      d="M 16 30 L 16 14 C 16 9, 23 8, 26 12 C 26 7, 19 6, 16 11 C 13 6, 6 7, 6 12 C 9 8, 16 9, 16 14"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <line x1="8" y1="30" x2="24" y2="30" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="2 3" opacity="0.6" />
-                  </svg>
+                <div className="h-24 w-full flex items-center justify-center p-2">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/brand-assets/motif-sprout.svg"
+                    alt="돌 틈의 싹 목판 선화"
+                    className={`max-h-full max-w-full object-contain ${isDark ? 'invert opacity-90' : ''}`}
+                  />
                 </div>
                 <div>
                   <h4 className="text-xs font-bold font-sans break-keep" style={{ color: !isDark ? '#161616' : '#F7EEEC' }}>
                     돌 틈의 싹
                   </h4>
                   <p className="text-xs-tight mt-0.5 break-keep" style={{ color: !isDark ? '#57534E' : '#A8A29E' }}>
-                    2px 줄기와 떡잎 선화
+                    초기 발아 목판 에칭
                   </p>
                 </div>
               </div>
 
-              {/* Motif 2: Golden Seed */}
+              {/* Motif 2: Dandelion Clock */}
               <div
                 className="p-5 rounded-sm border flex flex-col items-center justify-between gap-3 text-center"
                 style={{
                   backgroundColor: !isDark ? '#FBF9F5' : '#12100E',
-                  borderColor: !isDark ? '#E5E7EB' : '#2D2A27',
+                  borderColor: !isDark ? '#D6D3CD' : '#2D2A27',
                   color: !isDark ? '#161616' : '#F7EEEC',
                 }}
               >
                 <span className="text-xs-tight font-mono uppercase tracking-wider text-brand-primary font-bold">
-                  MOTIF 02 • SEED
+                  MOTIF 02 • CLOCK
                 </span>
-                <div className="p-3" style={{ color: !isDark ? '#9E5A03' : '#FFC837' }}>
-                  <svg width="40" height="40" viewBox="0 0 32 32" fill="none">
-                    <circle cx="16" cy="16" r="3.5" fill="currentColor" />
-                    <line x1="16" y1="10" x2="16" y2="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                    <line x1="21.2" y1="19" x2="26.4" y2="22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                    <line x1="10.8" y1="19" x2="5.6" y2="22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  </svg>
+                <div className="h-24 w-full flex items-center justify-center p-2">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/brand-assets/motif-clock.svg"
+                    alt="민들레 홀씨 목판 선화"
+                    className={`max-h-full max-w-full object-contain ${isDark ? 'invert opacity-90' : ''}`}
+                  />
                 </div>
                 <div>
                   <h4 className="text-xs font-bold font-sans break-keep" style={{ color: !isDark ? '#161616' : '#F7EEEC' }}>
-                    생명력의 씨앗
+                    민들레 홀씨
                   </h4>
                   <p className="text-xs-tight mt-0.5 break-keep" style={{ color: !isDark ? '#57534E' : '#A8A29E' }}>
-                    3방향 방사선 오르빗
+                    완성된 구조와 방사형 결실
                   </p>
                 </div>
               </div>
@@ -459,19 +456,20 @@ export function BrandShowcase() {
                 className="p-5 rounded-sm border flex flex-col items-center justify-between gap-3 text-center"
                 style={{
                   backgroundColor: !isDark ? '#FBF9F5' : '#12100E',
-                  borderColor: !isDark ? '#E5E7EB' : '#2D2A27',
+                  borderColor: !isDark ? '#D6D3CD' : '#2D2A27',
                   color: !isDark ? '#161616' : '#F7EEEC',
                 }}
               >
                 <span className="text-xs-tight font-mono uppercase tracking-wider text-brand-primary font-bold">
                   MOTIF 03 • PAPPUS
                 </span>
-                <div className="p-3">
-                  <svg width="40" height="40" viewBox="0 0 32 32" fill="none" stroke="currentColor">
-                    <path d="M 16 14 L 6 6 M 16 14 L 11 4 M 16 14 L 16 3 M 16 14 L 21 4 M 16 14 L 26 6" strokeWidth="1.75" strokeLinecap="round" />
-                    <line x1="16" y1="14" x2="16" y2="22" strokeWidth="2" strokeLinecap="round" />
-                    <path d="M 16 22 C 14.5 24, 14.5 27, 16 29 C 17.5 27, 17.5 24, 16 22 Z" fill={!isDark ? '#9E5A03' : '#FFC837'} stroke="none" />
-                  </svg>
+                <div className="h-24 w-full flex items-center justify-center p-2">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/brand-assets/motif-pappus.svg"
+                    alt="비행하는 깃털 홀씨 목판 선화"
+                    className={`max-h-full max-w-full object-contain ${isDark ? 'invert opacity-90' : ''}`}
+                  />
                 </div>
                 <div>
                   <h4 className="text-xs font-bold font-sans break-keep" style={{ color: !isDark ? '#161616' : '#F7EEEC' }}>
@@ -488,14 +486,14 @@ export function BrandShowcase() {
                 className="p-5 rounded-sm border flex flex-col items-center justify-between gap-3 text-center"
                 style={{
                   backgroundColor: !isDark ? '#FBF9F5' : '#12100E',
-                  borderColor: !isDark ? '#E5E7EB' : '#2D2A27',
+                  borderColor: !isDark ? '#D6D3CD' : '#2D2A27',
                   color: !isDark ? '#161616' : '#F7EEEC',
                 }}
               >
                 <span className="text-xs-tight font-mono uppercase tracking-wider text-brand-primary font-bold">
                   MOTIF 04 • END MARK
                 </span>
-                <div className="p-3" style={{ color: !isDark ? '#9E5A03' : '#FFC837' }}>
+                <div className="h-24 w-full flex items-center justify-center p-2" style={{ color: !isDark ? '#9E5A03' : '#FFC837' }}>
                   <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
                     <circle cx="12" cy="11" r="2.5" />
                     <path d="M 10 11 C 6 10, 4 14, 8 16 C 10 17, 11 14, 10 11 Z" />

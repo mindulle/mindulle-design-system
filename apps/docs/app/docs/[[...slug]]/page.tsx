@@ -9,6 +9,7 @@ import { TypographySpecimen } from '@/components/tokens/TypographySpecimen';
 import { IconGalleryViewer } from '@/components/tokens/IconGalleryViewer';
 import { BrandShowcase } from '@/components/brand/BrandShowcase';
 import { BrandAssetsGallery } from '@/components/brand/BrandAssetsGallery';
+import { MotionChoreographyPlate } from '@/components/specimen/MotionChoreographyPlate';
 
 /**
  * Every Markdown table in `/docs/*` gets the same horizontal-scroll shell the
@@ -53,6 +54,7 @@ export default async function Page({ params }: PageProps) {
               IconGalleryViewer,
               BrandShowcase,
               BrandAssetsGallery,
+              MotionChoreographyPlate,
             } as any
           }
         />

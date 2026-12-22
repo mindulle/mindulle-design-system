@@ -11,12 +11,14 @@ archetype: component
 
 ## Props 명세
 
-| Prop        | Type                                                      | Default  | Description                                |
-| :---------- | :-------------------------------------------------------- | :------- | :----------------------------------------- |
-| `variant`   | `'pill' \| 'label'`                                       | `'pill'` | 알약형 둥근 형태 또는 직각 라벨 형태       |
-| `color`     | `'info' \| 'success' \| 'warning' \| 'danger' \| 'error'` | `'info'` | 시맨틱 상태 컬러 (`error`는 `danger` 별칭) |
-| `children`  | `React.ReactNode`                                         | —        | 뱃지 텍스트                                |
-| `className` | `string`                                                  | `''`     | 추가 Tailwind 유틸리티 클래스              |
+| Prop        | Type                                                                       | Default     | Description                                                                        |
+| :---------- | :------------------------------------------------------------------------- | :---------- | :--------------------------------------------------------------------------------- |
+| `variant`   | `'label' \| 'pill' \| 'spec'`                                              | `'label'`   | 직각 라벨(`label`), 알약형 상태(`pill`), 모노 스펙(`spec`) 형태                     |
+| `tone`      | `'neutral' \| 'hairline' \| 'tinted'`                                      | `'neutral'` | Quiet-depth 표면 절제 단계 (`neutral` 기본, `hairline` 에디토리얼, `tinted` 강조)  |
+| `color`     | `'neutral' \| 'hairline' \| 'info' \| 'success' \| 'warning' \| 'danger'`  | `'neutral'` | 시맨틱 상태 역할 (`statusDot` 및 `tinted` 톤에 매핑, `error`는 `danger` 별칭)      |
+| `statusDot` | `boolean`                                                                  | `false`     | 6px 시맨틱 상태 점 인디케이터 표시 여부                                            |
+| `children`  | `React.ReactNode`                                                          | —           | 뱃지 텍스트                                                                        |
+| `className` | `string`                                                                   | `''`        | 추가 Tailwind 유틸리티 클래스                                                      |
 
 ## 상태·사이즈
 
@@ -41,8 +43,8 @@ archetype: component
 ```tsx
 import { Badge } from '@mindulle/ui';
 
-<Badge variant="pill" color="success">ACTIVE</Badge>
-<Badge variant="label" color="danger">DEPRECATED</Badge>
+<Badge variant="pill" tone="neutral" color="success" statusDot>ACTIVE</Badge>
+<Badge variant="label" tone="hairline">DEPRECATED</Badge>
 ```
 
 ## 접근성

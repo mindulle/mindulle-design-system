@@ -112,8 +112,8 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
     slug: 'badge',
     name: 'Badge',
     category: 'Primitives',
-    title: '행동이 아닌 상태의 표식',
-    meta: 'Badge · pill (status) · label (tag)',
+    title: '행동이 아닌 상태의 표식 (Quiet-Depth)',
+    meta: 'Badge · neutral / hairline / tinted · statusDot',
     axes: [
       {
         key: 'variant',
@@ -121,6 +121,16 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
         options: [
           { value: 'pill', label: 'pill' },
           { value: 'label', label: 'label' },
+          { value: 'spec', label: 'spec' },
+        ],
+      },
+      {
+        key: 'tone',
+        label: 'tone',
+        options: [
+          { value: 'neutral', label: 'neutral' },
+          { value: 'hairline', label: 'hairline' },
+          { value: 'tinted', label: 'tinted' },
         ],
       },
       {
@@ -135,11 +145,16 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
       },
     ],
     stage: (state) => (
-      <div className="flex flex-wrap justify-center gap-2">
-        <Badge variant={state.variant as 'pill'} color={state.color as 'info'}>
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        <Badge
+          variant={state.variant as 'pill'}
+          tone={state.tone as 'neutral'}
+          color={state.color as 'info'}
+          statusDot
+        >
           {state.color === 'info' ? 'INFO' : state.color.toUpperCase()}
         </Badge>
-        <Badge variant="label" color="danger">
+        <Badge variant="label" tone="hairline">
           DEPRECATED
         </Badge>
       </div>
@@ -387,6 +402,7 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
         <Radio
           name="plate-radio"
           value="magazine"
+          aria-label="매거진 아키타입"
           label="매거진 아키타입"
           checked={state.value === 'magazine'}
           readOnly
@@ -394,6 +410,7 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
         <Radio
           name="plate-radio"
           value="broadsheet"
+          aria-label="브로드시트 아키타입"
           label="브로드시트 아키타입"
           checked={state.value === 'broadsheet'}
           readOnly
@@ -529,10 +546,10 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
           brand={<MindulleLogo size={22} />}
           nav={
             <>
-              <a className="text-xs text-text-secondary" href="#docs">
+              <a className="inline-flex items-center justify-center min-h-11 sm:min-h-10 min-w-11 sm:min-w-10 px-2 text-xs text-text-secondary" href="#docs">
                 Docs
               </a>
-              <a className="text-xs text-text-secondary" href="#components">
+              <a className="inline-flex items-center justify-center min-h-11 sm:min-h-10 min-w-11 sm:min-w-10 px-2 text-xs text-text-secondary" href="#components">
                 Components
               </a>
             </>
@@ -701,7 +718,7 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
         <button
           type="button"
           aria-label="검색"
-          className="inline-flex items-center min-h-10 px-3 rounded-sm border-2 border-border-default bg-bg-surface text-text-primary text-sm"
+          className="inline-flex items-center min-h-11 sm:min-h-10 px-3 rounded-sm border-2 border-border-default bg-bg-surface text-text-primary text-sm"
         >
           검색 (호버)
         </button>
@@ -716,8 +733,8 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
     title: '문맥을 벗어나지 않는 위키 미리보기',
     meta: 'HoverPreview · fetchNote · 300ms delay',
     stage: () => (
-      <div className="max-w-[250px] text-sm leading-relaxed text-text-secondary">
-        <span>자세한 내용은 </span>
+      <p className="m-0 max-w-[250px] text-sm leading-relaxed text-text-secondary break-keep">
+        자세한 내용은{' '}
         <HoverPreview
           slug="mds-docs"
           href="https://design.sonagi.space"
@@ -730,8 +747,8 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
             MDS 공식 문서
           </span>
         </HoverPreview>
-        <span>에서 확인하세요.</span>
-      </div>
+        에서 확인하세요.
+      </p>
     ),
   },
 
@@ -809,16 +826,25 @@ function initialPlateState(plate: PlateDefinition): PlateState {
   return state;
 }
 
+const SEMANTIC_DOT_BY_VALUE: Record<string, string> = {
+  info: 'bg-state-info',
+  success: 'bg-state-success',
+  warning: 'bg-state-warning',
+  danger: 'bg-state-danger',
+};
+
 function TogglePill({
   active,
   onClick,
   children,
   ariaLabel,
+  dotClass,
 }: {
   active: boolean;
   onClick: () => void;
   children: React.ReactNode;
   ariaLabel?: string;
+  dotClass?: string;
 }) {
   return (
     <button
@@ -827,15 +853,18 @@ function TogglePill({
       aria-pressed={active}
       aria-label={ariaLabel}
       className={[
-        'inline-flex items-center justify-center min-h-10 rounded-sm px-3',
-        'font-mono text-xs-tight border-2 transition-colors duration-150',
+        'inline-flex items-center justify-center gap-1.5 min-h-11 sm:min-h-10 min-w-11 sm:min-w-10 rounded-sm px-3',
+        'font-mono text-xs-tight border-2 transition-colors duration-150 cursor-pointer',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2',
         active
-          ? 'border-brand-primary bg-fd-background text-brand-primary font-semibold'
-          : 'border-transparent text-text-secondary hover:text-fd-foreground hover:border-fd-border',
+          ? 'border-fd-foreground bg-fd-background text-fd-foreground font-semibold'
+          : 'border-fd-border bg-transparent text-text-secondary hover:text-fd-foreground hover:border-fd-foreground',
       ].join(' ')}
     >
-      {children}
+      {dotClass ? (
+        <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dotClass}`} aria-hidden="true" />
+      ) : null}
+      <span>{children}</span>
     </button>
   );
 }
@@ -869,6 +898,11 @@ function PlateCard({ plate }: { plate: PlateDefinition }) {
                   key={option.value}
                   active={state[axis.key] === option.value}
                   onClick={() => patch({ [axis.key]: option.value })}
+                  dotClass={
+                    axis.key === 'color' || axis.key === 'type'
+                      ? SEMANTIC_DOT_BY_VALUE[option.value]
+                      : undefined
+                  }
                 >
                   {option.label}
                 </TogglePill>
@@ -889,7 +923,7 @@ function PlateCard({ plate }: { plate: PlateDefinition }) {
         </div>
         <Link
           href={`/docs/components/${plate.slug}`}
-          className="inline-flex items-center min-h-10 font-mono text-xs-tight text-brand-primary underline underline-offset-4"
+          className="inline-flex items-center min-h-11 sm:min-h-10 font-mono text-xs-tight text-brand-primary underline underline-offset-4"
         >
           Spec →
         </Link>
