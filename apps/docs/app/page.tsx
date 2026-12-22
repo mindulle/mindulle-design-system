@@ -2,14 +2,15 @@ import Link from 'next/link';
 import { Button } from '@mindulle/ui';
 import { SpecimenShell } from '@/components/specimen/SpecimenShell';
 import { InstrumentWorkbench } from '@/components/specimen/InstrumentWorkbench';
+import { MotionChoreographyPlate } from '@/components/specimen/MotionChoreographyPlate';
 import { getSystemMetrics } from '@/lib/metrics';
 
 const SECTION_INDEX = [
   { n: '01', t: 'The three laws', d: '왜 2px·4px·이중 매트릭스인가', href: '#laws' },
   { n: '02', t: 'Specimen plates', d: '라이브 빌드에서 렌더한 도판', href: '#plates' },
   { n: '03', t: 'Instrument', d: '값을 직접 바꾸는 작업대', href: '#instrument' },
-  { n: '04', t: 'Errata', d: '결정과 번복의 기록', href: '#errata' },
-  { n: '05', t: 'Colophon', d: '서체·스택·기여자', href: '#colophon' },
+  { n: '04', t: 'Motion plate', d: '85% 텐션·60ms 스태거 도판', href: '#motion' },
+  { n: '05', t: 'Errata', d: '결정과 번복의 기록', href: '#errata' },
 ];
 
 const ERRATA_HIGHLIGHTS = [
@@ -233,6 +234,86 @@ export default function HomePage() {
         </aside>
       </section>
 
+      {/* Editorial Archetypes & Botanical Surface Context Showcase */}
+      <section
+        id="surface-context"
+        aria-labelledby="surface-context-heading"
+        className="py-10 border-b border-fd-border text-left"
+      >
+        <div className="flex flex-wrap justify-between items-baseline gap-2 mb-6">
+          <div>
+            <span className="font-mono text-xs-tight tracking-label uppercase text-brand-primary block mb-1.5">
+              Atelier Surface · Materiality &amp; Woodcut
+            </span>
+            <h3 id="surface-context-heading" className="text-base font-semibold m-0 break-keep">
+              종이의 물성과 1도 목판 선화의 85:15 균형
+            </h3>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              href="/docs/brand"
+              className="inline-flex items-center min-h-11 sm:min-h-10 font-mono text-xs-tight tracking-wider uppercase text-brand-primary underline underline-offset-4 transition-colors"
+            >
+              Master Brand Book →
+            </Link>
+            <Link
+              href="/docs/foundations/motifs"
+              className="inline-flex items-center min-h-11 sm:min-h-10 font-mono text-xs-tight tracking-wider uppercase text-fd-muted-foreground hover:text-fd-foreground underline underline-offset-4 transition-colors"
+            >
+              Woodcut Motifs →
+            </Link>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 border-2 border-fd-border rounded-sm overflow-hidden bg-fd-card divide-y-2 lg:divide-y-0 lg:divide-x-2 divide-fd-border">
+          {/* Studio Desk Still Life */}
+          <figure className="lg:col-span-5 m-0 flex flex-col justify-between bg-fd-background">
+            <div className="overflow-hidden bg-fd-muted h-72 sm:h-80">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/specimen/editorial-desk-specimen.webp"
+                alt="민들레 아틀리에 작업대 — 미색 종이 그리드 시트, 스케치북, 만년필과 건조 식물 표본"
+                className="w-full h-full object-cover object-center"
+              />
+            </div>
+            <figcaption className="px-4 py-3 border-t border-fd-border flex items-center justify-between gap-2">
+              <div>
+                <b className="block text-xs-tight font-semibold text-fd-foreground">
+                  85% 조판 골격 — 아틀리에 지면
+                </b>
+                <span className="font-mono text-xs-tight text-fd-muted-foreground">
+                  Newsprint #FBF9F5 · Night #12151D · 6px grid
+                </span>
+              </div>
+              <span className="font-mono text-xs-tight text-brand-primary shrink-0">FIG. 01</span>
+            </figcaption>
+          </figure>
+
+          {/* 3-Stage Botanical Woodcut Etching */}
+          <figure className="lg:col-span-7 m-0 flex flex-col justify-between bg-fd-background">
+            <div className="p-6 sm:p-8 flex items-center justify-center bg-fd-muted h-72 sm:h-80">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand-assets/garden-botanical-etching.svg"
+                alt="민들레 정원 3단계 보태니컬 목판 에칭 — 발아(Sprout), 홀씨(Clock), 비상하는 깃털(Pappus)"
+                className="max-h-full max-w-full object-contain dark:invert dark:opacity-90"
+              />
+            </div>
+            <figcaption className="px-4 py-3 border-t border-fd-border flex items-center justify-between gap-2">
+              <div>
+                <b className="block text-xs-tight font-semibold text-fd-foreground">
+                  15% 보태니컬 목판 에칭 — 발아 · 홀씨 · 비상
+                </b>
+                <span className="font-mono text-xs-tight text-fd-muted-foreground">
+                  Sprout → Clock → Pappus · 1-color woodcut currentColor
+                </span>
+              </div>
+              <span className="font-mono text-xs-tight text-brand-primary shrink-0">FIG. 02</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
       {/* Specimen Plates: catalogue row with 2px divider */}
       <section
         id="plates"
@@ -331,6 +412,9 @@ export default function HomePage() {
       {/* Instrument: Live Component & Token Workbench */}
       <InstrumentWorkbench />
 
+      {/* Motion Choreography: Live 2D Editorial Cadence Plate */}
+      <MotionChoreographyPlate />
+
       {/* Errata: Architectural Decisions Summary */}
       <section
         id="errata"
@@ -340,7 +424,7 @@ export default function HomePage() {
         <div className="flex flex-wrap justify-between items-baseline gap-2 mb-6">
           <div>
             <span className="font-mono text-xs-tight tracking-label uppercase text-brand-primary block mb-1.5">
-              04 · Errata
+              05 · Errata
             </span>
             <h3 id="errata-heading" className="text-[15px] font-semibold m-0 break-keep">
               결정과 번복의 기록

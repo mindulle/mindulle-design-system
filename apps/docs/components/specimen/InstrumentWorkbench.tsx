@@ -9,14 +9,22 @@ export function InstrumentWorkbench() {
   const [badgeColor, setBadgeColor] = useState<'info' | 'success' | 'warning' | 'danger'>(
     'success'
   );
+  const [badgeTone, setBadgeTone] = useState<'neutral' | 'hairline' | 'tinted'>('neutral');
   const [inputText, setInputText] = useState('겨울 끝, 민들레');
   const [isChecked, setIsChecked] = useState(true);
   const [copied, setCopied] = useState(false);
 
+  const BADGE_DOT_CLASSES: Record<'info' | 'success' | 'warning' | 'danger', string> = {
+    info: 'bg-state-info',
+    success: 'bg-state-success',
+    warning: 'bg-state-warning',
+    danger: 'bg-state-danger',
+  };
+
   const snippet = `<Button variant="${buttonVariant}" size="${buttonSize}">
   확인
 </Button>
-<Badge variant="pill" color="${badgeColor}">
+<Badge variant="pill" tone="${badgeTone}" color="${badgeColor}" statusDot>
   ${badgeColor.toUpperCase()}
 </Badge>`;
 
@@ -106,7 +114,7 @@ export function InstrumentWorkbench() {
 
           <div>
             <span className="font-mono text-xs-tight tracking-label uppercase text-[var(--color-fd-muted-foreground)] block mb-2">
-              Badge Semantic Role
+              Badge Semantic Role (Quiet-Depth)
             </span>
             <div className="flex flex-wrap gap-1.5">
               {(['info', 'success', 'warning', 'danger'] as const).map((c) => (
@@ -117,11 +125,38 @@ export function InstrumentWorkbench() {
                   onClick={() => setBadgeColor(c)}
                   className={
                     badgeColor === c
-                      ? 'inline-flex items-center justify-center min-h-11 sm:min-h-10 min-w-11 sm:min-w-10 font-mono text-xs-tight font-semibold px-3 rounded-sm border-2 border-brand-primary bg-fd-muted text-fd-foreground transition-colors cursor-pointer'
-                      : 'inline-flex items-center justify-center min-h-11 sm:min-h-10 min-w-11 sm:min-w-10 font-mono text-xs-tight px-3 rounded-sm border-2 border-fd-border bg-transparent text-text-secondary hover:border-fd-foreground transition-colors cursor-pointer'
+                      ? 'inline-flex items-center justify-center gap-1.5 min-h-11 sm:min-h-10 min-w-11 sm:min-w-10 font-mono text-xs-tight font-semibold px-3 rounded-sm border-2 border-fd-foreground bg-fd-muted text-fd-foreground transition-colors cursor-pointer'
+                      : 'inline-flex items-center justify-center gap-1.5 min-h-11 sm:min-h-10 min-w-11 sm:min-w-10 font-mono text-xs-tight px-3 rounded-sm border-2 border-fd-border bg-transparent text-text-secondary hover:border-fd-foreground hover:text-fd-foreground transition-colors cursor-pointer'
                   }
                 >
-                  {c}
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${BADGE_DOT_CLASSES[c]}`}
+                    aria-hidden="true"
+                  />
+                  <span>{c}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <span className="font-mono text-xs-tight tracking-label uppercase text-[var(--color-fd-muted-foreground)] block mb-2">
+              Badge Surface Tone
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {(['neutral', 'hairline', 'tinted'] as const).map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  aria-pressed={badgeTone === t}
+                  onClick={() => setBadgeTone(t)}
+                  className={
+                    badgeTone === t
+                      ? 'inline-flex items-center justify-center min-h-11 sm:min-h-10 min-w-11 sm:min-w-10 font-mono text-xs-tight font-semibold px-3 rounded-sm border-2 border-fd-foreground bg-fd-muted text-fd-foreground transition-colors cursor-pointer'
+                      : 'inline-flex items-center justify-center min-h-11 sm:min-h-10 min-w-11 sm:min-w-10 font-mono text-xs-tight px-3 rounded-sm border-2 border-fd-border bg-transparent text-text-secondary hover:border-fd-foreground hover:text-fd-foreground transition-colors cursor-pointer'
+                  }
+                >
+                  {t}
                 </button>
               ))}
             </div>
@@ -146,7 +181,7 @@ export function InstrumentWorkbench() {
               <span className="font-mono text-xs-tight tracking-wider uppercase text-[var(--color-fd-muted-foreground)]">
                 Token Specimen
               </span>
-              <Badge variant="pill" color={badgeColor}>
+              <Badge variant="pill" tone={badgeTone} color={badgeColor} statusDot>
                 {badgeColor.toUpperCase()}
               </Badge>
             </div>

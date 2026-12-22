@@ -65,6 +65,46 @@ const BRAND_ASSETS: BrandAssetItem[] = [
     lightPath: '04_touchpoints/social_cards/social-card-light.svg',
     darkPath: '04_touchpoints/social_cards/social-card-dark.svg',
   },
+  {
+    id: 'motif-triptych',
+    title: '보태니컬 목판 삼연작 (Woodcut Triptych)',
+    subtitle: 'Sprout · Clock · Pappus 3단계 1도 목판 선화',
+    minSize: '1200×420 viewBox · currentColor',
+    lightSrc: '/brand-assets/mindulle-motif-system.svg',
+    darkSrc: '/brand-assets/mindulle-motif-system.svg',
+    lightPath: '04_touchpoints/motifs/mindulle-motif-system.svg',
+    darkPath: '04_touchpoints/motifs/mindulle-motif-system.svg',
+  },
+  {
+    id: 'motif-sprout',
+    title: '목판 모티프 01 — 돌 틈의 싹 (Sprout)',
+    subtitle: '초기 발아 · 단면 지면 15% 악센트',
+    minSize: '323×280 viewBox · currentColor',
+    lightSrc: '/brand-assets/motif-sprout.svg',
+    darkSrc: '/brand-assets/motif-sprout.svg',
+    lightPath: '04_touchpoints/motifs/motif-sprout.svg',
+    darkPath: '04_touchpoints/motifs/motif-sprout.svg',
+  },
+  {
+    id: 'motif-clock',
+    title: '목판 모티프 02 — 민들레 홀씨 (Clock)',
+    subtitle: '성숙과 응집 · 브랜드 커버 · 아카이브 도판',
+    minSize: '497×650 viewBox · currentColor',
+    lightSrc: '/brand-assets/motif-clock.svg',
+    darkSrc: '/brand-assets/motif-clock.svg',
+    lightPath: '04_touchpoints/motifs/motif-clock.svg',
+    darkPath: '04_touchpoints/motifs/motif-clock.svg',
+  },
+  {
+    id: 'motif-pappus',
+    title: '목판 모티프 03 — 비상하는 깃털 (Pappus)',
+    subtitle: '확산과 이동 · 섹션 전환 · 여백 에칭',
+    minSize: '342×277 viewBox · currentColor',
+    lightSrc: '/brand-assets/motif-pappus.svg',
+    darkSrc: '/brand-assets/motif-pappus.svg',
+    lightPath: '04_touchpoints/motifs/motif-pappus.svg',
+    darkPath: '04_touchpoints/motifs/motif-pappus.svg',
+  },
 ];
 
 export function BrandAssetsGallery() {
@@ -131,19 +171,20 @@ export function BrandAssetsGallery() {
           const src = isDark ? asset.darkSrc : asset.lightSrc;
           const officialPath = isDark ? asset.darkPath : asset.lightPath;
           const fileName = src.split('/').pop() || `${asset.id}.svg`;
-          const isSocial = asset.id === 'social-card';
+          const isWide = asset.id === 'social-card' || asset.id === 'motif-triptych';
+          const isWoodcut = asset.id.startsWith('motif-');
 
           return (
             <div
               key={asset.id}
               className={`rounded-sm border border-fd-border bg-fd-background overflow-hidden flex flex-col ${
-                isSocial ? 'md:col-span-2' : ''
+                isWide ? 'md:col-span-2' : ''
               }`}
             >
               {/* Preview Canvas */}
               <div
                 className={`w-full flex items-center justify-center border-b border-fd-border transition-colors ${
-                  isSocial ? 'h-56 sm:h-64 p-4' : 'h-36 p-6'
+                  isWide ? 'h-56 sm:h-64 p-4' : 'h-40 p-5'
                 }`}
                 style={{
                   backgroundColor: isDark ? '#12100E' : '#FBF9F5',
@@ -151,7 +192,7 @@ export function BrandAssetsGallery() {
               >
                 <div
                   className={`flex items-center justify-center ${
-                    isSocial
+                    isWide || isWoodcut
                       ? 'w-full h-full'
                       : isDark && asset.id !== 'master-seal'
                         ? 'bg-paper p-3 rounded-sm border border-paper-line'
@@ -162,11 +203,11 @@ export function BrandAssetsGallery() {
                   <img
                     src={src}
                     alt={asset.title}
-                    className={
-                      isSocial
+                    className={`${
+                      isWide
                         ? 'w-full h-full object-contain'
                         : 'max-h-full max-w-full object-contain'
-                    }
+                    } ${isWoodcut && isDark ? 'invert opacity-90' : ''}`}
                   />
                 </div>
               </div>

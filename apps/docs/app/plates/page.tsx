@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { SpecimenShell } from '@/components/specimen/SpecimenShell';
 import { PlatesCatalogue } from '@/components/specimen/PlatesCatalogue';
+import { MotionChoreographyPlate } from '@/components/specimen/MotionChoreographyPlate';
 import { getSystemMetrics } from '@/lib/metrics';
 
 export default function PlatesPage() {
@@ -20,20 +21,23 @@ export default function PlatesPage() {
           {componentCount}개 컴포넌트
           <b className="font-semibold"> 전량</b>을 라이브 빌드에서 직접 렌더링한 것입니다. 카테고리
           필터로 좁혀 보고, 각 도판의 variant·state 토글로 실제 컴포넌트를 즉시 바꿔 확인할 수
-          있습니다. 모든 도판은 자기 스펙 문서로 연결되며, 전체 색인은 아래와{' '}
+          있습니다. 모든 도판은 자기 스펙 문서로 연결됩니다.
+        </p>
+        <div className="mt-3">
           <Link
             href="/docs/components"
-            className="text-fd-foreground underline underline-offset-4"
+            className="inline-flex items-center min-h-11 sm:min-h-10 font-mono text-xs-tight tracking-wider uppercase text-brand-primary underline underline-offset-4 hover:text-fd-foreground transition-colors"
           >
-            /docs/components
+            All component specs in /docs/components →
           </Link>
-          에서 확인할 수 있습니다.
-        </p>
+        </div>
       </section>
 
       <section className="py-10 border-b border-fd-border text-left">
         <PlatesCatalogue />
       </section>
+
+      <MotionChoreographyPlate />
 
       <section aria-labelledby="all-components-heading" className="py-10 text-left">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6">

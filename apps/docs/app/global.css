@@ -31,6 +31,28 @@
   --color-state-danger-bg: var(--mds-color-state-danger-bg);
   --color-state-error: var(--mds-color-state-error);
   --color-state-error-bg: var(--mds-color-state-error-bg);
+  /* Tier 3 Badge Quiet-depth tokens (@mindulle/ui Badge parity) */
+  --color-badge-bg-neutral: var(--mds-component-badge-bg-neutral);
+  --color-badge-border-neutral: var(--mds-component-badge-border-neutral);
+  --color-badge-text-neutral: var(--mds-component-badge-text-neutral);
+  --color-badge-border-hairline: var(--mds-component-badge-border-hairline);
+  --color-badge-text-hairline: var(--mds-component-badge-text-hairline);
+  --color-badge-bg-info: var(--mds-component-badge-bg-info);
+  --color-badge-border-info: color-mix(in srgb, var(--mds-component-badge-border-info) 24%, transparent);
+  --color-badge-text-info: var(--mds-component-badge-text-info);
+  --color-badge-bg-success: var(--mds-component-badge-bg-success);
+  --color-badge-border-success: color-mix(in srgb, var(--mds-component-badge-border-success) 24%, transparent);
+  --color-badge-text-success: var(--mds-component-badge-text-success);
+  --color-badge-bg-warning: var(--mds-component-badge-bg-warning);
+  --color-badge-border-warning: color-mix(in srgb, var(--mds-component-badge-border-warning) 24%, transparent);
+  --color-badge-text-warning: var(--mds-component-badge-text-warning);
+  --color-badge-bg-danger: var(--mds-component-badge-bg-danger);
+  --color-badge-border-danger: color-mix(in srgb, var(--mds-component-badge-border-danger) 24%, transparent);
+  --color-badge-text-danger: var(--mds-component-badge-text-danger);
+  --text-badge-sm: 12px;
+  --text-badge-sm--line-height: 16px;
+  --text-badge-md: 12px;
+  --text-badge-md--line-height: 16px;
   --spacing-mds-gap-sm: var(--mds-space-gap-sm);
   --spacing-mds-gap-group: var(--mds-space-gap-group);
   --spacing-mds-element-px: var(--mds-space-element-px);
@@ -80,23 +102,27 @@
 @source '../../../packages/icons/src/**/*.{ts,tsx}';
 
 :root {
-  --color-fd-background: #fbfbfa;
-  --color-fd-foreground: #18181b;
+  --color-fd-background: #fbf9f5;
+  --color-fd-foreground: #161616;
   --color-fd-primary: #9e5a03;
   --color-fd-primary-foreground: #ffffff;
-  --color-fd-muted: #f4f4f5;
-  --color-fd-muted-foreground: #71717a;
-  --color-fd-border: #e4e4e7;
+  --color-fd-muted: #f3efe8;
+  --color-fd-muted-foreground: #57534e;
+  --color-fd-border: #d6d3cd;
   --color-fd-card: #ffffff;
-  --color-fd-card-foreground: #18181b;
+  --color-fd-card-foreground: #161616;
+  --color-fd-secondary: #f3efe8;
+  --color-fd-secondary-foreground: #161616;
+  --color-fd-accent: #f3efe8;
+  --color-fd-accent-foreground: #161616;
 
   /* Canonical surface tokens; --mds-color-bg-* compatibility aliases come from
      @mindulle/tokens (build.js) and resolve through these values. */
-  --mds-color-background-base: #fbfbfa;
+  --mds-color-background-base: #fbf9f5;
   --mds-color-background-surface: #ffffff;
   --mds-color-background-elevated: #ffffff;
-  --mds-color-text-primary: #18181b;
-  --mds-color-border-default: #e4e4e7;
+  --mds-color-text-primary: #161616;
+  --mds-color-border-default: #d6d3cd;
 }
 
 .dark {
@@ -109,6 +135,10 @@
   --color-fd-border: #2c3547;
   --color-fd-card: #1b202c;
   --color-fd-card-foreground: #f1f5f9;
+  --color-fd-secondary: #1b202c;
+  --color-fd-secondary-foreground: #f1f5f9;
+  --color-fd-accent: #242b3b;
+  --color-fd-accent-foreground: #f1f5f9;
 
   /* Synchronize MDS tokens with Fumadocs dark mode class */
   --mds-color-text-primary: #f1f5f9;
@@ -118,21 +148,262 @@
   --mds-color-border-default: #2c3547;
 }
 
-/* MDS 2px Stem styling on FumaDocs elements */
+/* MDS 2px Stem & Editorial Shell styling on FumaDocs elements */
 nav.fd-nav,
-aside.fd-sidebar {
+aside.fd-sidebar,
+#nd-sidebar {
   border-width: 2px !important;
+  border-color: var(--color-fd-border) !important;
+  background-color: var(--color-fd-background) !important;
 }
 
 /* Persistent Magazine top header (#nd-subnav) across desktop & mobile */
 #nd-subnav {
-  border-bottom: 2px solid var(--color-fd-border);
-  background-color: var(--color-fd-background);
+  border-bottom: 2px solid var(--color-fd-border) !important;
+  background-color: var(--color-fd-background) !important;
+  backdrop-filter: none !important;
 }
 
 #nd-subnav a,
 #nd-subnav button {
   min-height: 40px;
+  min-width: 40px;
+  padding-inline: 8px;
+}
+
+@media (max-width: 767px) {
+  #nd-subnav a,
+  #nd-subnav button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .prose figure.shiki button,
+  #nd-page figure.shiki button {
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+
+  .prose :is(h1, h2, h3, h4) > a[data-card] {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+.prose :is(h1, h2, h3, h4) > a[data-card] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+
+/* Editorial Search Trigger: 2px stem + 4px weathered radius (never rounded-full pill) */
+#nd-subnav button[data-search-full],
+#nd-sidebar button[data-search-full],
+button[data-search-full] {
+  border-radius: var(--mds-radius-sm, 4px) !important;
+  border: 2px solid var(--color-fd-border) !important;
+  background-color: var(--color-fd-card) !important;
+  color: var(--color-fd-muted-foreground) !important;
+  font-family: var(--mds-font-mono, monospace) !important;
+  font-size: 12px !important;
+  letter-spacing: 0.04em !important;
+  box-shadow: none !important;
+  transition:
+    border-color var(--mds-duration-base) var(--mds-ease-default),
+    color var(--mds-duration-base) var(--mds-ease-default),
+    background-color var(--mds-duration-base) var(--mds-ease-default) !important;
+}
+
+button[data-search-full]:hover {
+  border-color: var(--mds-color-brand-primary) !important;
+  color: var(--color-fd-foreground) !important;
+  background-color: var(--color-fd-muted) !important;
+}
+
+button[data-search-full] kbd {
+  border-radius: var(--mds-radius-sm, 4px) !important;
+  border: 1px solid var(--color-fd-border) !important;
+  background-color: var(--color-fd-muted) !important;
+  color: var(--color-fd-foreground) !important;
+  font-family: var(--mds-font-mono, monospace) !important;
+}
+
+/* Sidebar collapse button & icon controls in subnav */
+#nd-subnav button.rounded-full {
+  border-radius: var(--mds-radius-sm, 4px) !important;
+  border: 2px solid var(--color-fd-border) !important;
+  background-color: var(--color-fd-card) !important;
+  transition:
+    border-color var(--mds-duration-base) var(--mds-ease-default),
+    color var(--mds-duration-base) var(--mds-ease-default) !important;
+}
+
+#nd-subnav button.rounded-full:hover {
+  border-color: var(--mds-color-brand-primary) !important;
+  color: var(--color-fd-foreground) !important;
+}
+
+/* Crisp 2px typographic stem marker replacing casual icons in /docs sidebar */
+.mds-sidebar-marker {
+  display: inline-block;
+  width: 8px;
+  height: 2px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  opacity: 0.45;
+  transition:
+    opacity var(--mds-duration-base) var(--mds-ease-default),
+    background-color var(--mds-duration-base) var(--mds-ease-default);
+}
+
+a[data-active='true'] .mds-sidebar-marker {
+  width: 12px;
+  opacity: 1;
+  background-color: var(--mds-color-brand-primary);
+}
+
+a:hover .mds-sidebar-marker {
+  opacity: 0.85;
+}
+
+/* Editorial Code Blocks (2px stem, 4px radius, zero blur shadow) */
+.prose figure.shiki,
+#nd-page figure.shiki {
+  border-radius: var(--mds-radius-sm, 4px) !important;
+  border: 2px solid var(--color-fd-border) !important;
+  background-color: var(--color-fd-card) !important;
+  box-shadow: none !important;
+}
+
+.prose figure.shiki pre,
+#nd-page figure.shiki pre {
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+.prose figure.shiki button,
+#nd-page figure.shiki button {
+  min-height: 40px !important;
+  min-width: 40px !important;
+  border-radius: var(--mds-radius-sm, 4px) !important;
+}
+
+/* Editorial Callouts & Blockquotes (2px brand stem, warm paper muted surface) */
+.prose blockquote {
+  margin: 1.5rem 0 !important;
+  padding: 1rem 1.25rem !important;
+  border-top: 1px solid var(--color-fd-border) !important;
+  border-right: 1px solid var(--color-fd-border) !important;
+  border-bottom: 1px solid var(--color-fd-border) !important;
+  border-left: 2px solid var(--mds-color-brand-primary) !important;
+  border-radius: 0 var(--mds-radius-sm, 4px) var(--mds-radius-sm, 4px) 0 !important;
+  background-color: var(--color-fd-muted) !important;
+  font-style: normal !important;
+  color: var(--color-fd-foreground) !important;
+  box-shadow: none !important;
+}
+
+.prose blockquote p {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.prose blockquote p + p {
+  margin-top: 0.5rem !important;
+}
+
+.prose div[style*='--callout-color'] {
+  border-radius: var(--mds-radius-sm, 4px) !important;
+  border: 2px solid var(--color-fd-border) !important;
+  background-color: var(--color-fd-muted) !important;
+  box-shadow: none !important;
+}
+
+/* Fumadocs <Cards> & Prev/Next Footer Cards: 2px stem + 4px weathered radius */
+.prose a[data-card]:not(:is(h1, h2, h3, h4, h5, h6) > a),
+.prose div[data-card],
+#nd-page footer a,
+#nd-page a.rounded-lg.border,
+#nd-page a.rounded-xl.border {
+  border-radius: var(--mds-radius-sm, 4px) !important;
+  border: 2px solid var(--color-fd-border) !important;
+  background-color: var(--color-fd-card) !important;
+  box-shadow: none !important;
+  transition:
+    border-color var(--mds-duration-base) var(--mds-ease-default),
+    background-color var(--mds-duration-base) var(--mds-ease-default),
+    color var(--mds-duration-base) var(--mds-ease-default) !important;
+}
+
+.prose a[data-card]:not(:is(h1, h2, h3, h4, h5, h6) > a):hover,
+#nd-page footer a:hover,
+#nd-page a.rounded-lg.border:hover,
+#nd-page a.rounded-xl.border:hover {
+  border-color: var(--mds-color-brand-primary) !important;
+  background-color: var(--color-fd-muted) !important;
+}
+
+/* Motion Choreography Plate animations (explicit properties only — zero transition-all) */
+@keyframes mds-matte-reveal {
+  0% {
+    transform: translateY(105%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+@keyframes mds-slide-editorial {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(var(--mds-slide-distance, 100%));
+  }
+}
+
+@keyframes mds-curve-dot {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.mds-motion-matte {
+  animation-name: mds-matte-reveal;
+  animation-duration: 250ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+}
+
+.mds-motion-matte--reduced {
+  animation: none !important;
+  transform: translateY(0%) !important;
+  opacity: 1 !important;
+}
+
+.mds-motion-track-150 {
+  transition-property: transform, background-color, border-color;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mds-motion-track-250 {
+  transition-property: transform, background-color, border-color;
+  transition-duration: 250ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mds-motion-track-instant {
+  transition-property: background-color, border-color, opacity;
+  transition-duration: 0.01ms;
+  transition-timing-function: linear;
 }
 
 body {
@@ -321,14 +592,18 @@ body {
 
 /* Section Titles (개요, 기본 컴포넌트, 입력 폼, 내비게이션, 오버레이) */
 :is([id*='sidebar'], aside.fd-sidebar) p {
-  margin-top: 48px !important;
-  margin-bottom: 10px !important;
+  margin-top: 36px !important;
+  margin-bottom: 8px !important;
   padding-left: 10px !important;
+  padding-bottom: 6px !important;
+  font-family: var(--mds-font-mono, monospace) !important;
   font-size: 12px !important;
   font-weight: 700 !important;
-  letter-spacing: 0.05em !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
   color: var(--color-fd-muted-foreground) !important;
   border-top: none !important;
+  border-bottom: 1px solid var(--color-fd-border) !important;
   word-break: keep-all;
 }
 
@@ -339,7 +614,7 @@ body {
   margin-top: 12px !important;
 }
 
-/* Sidebar List Items (Clean Sleek Row Style) */
+/* Sidebar List Items (Clean Editorial Index Row Style) */
 :is([id*='sidebar'], aside.fd-sidebar) button[aria-expanded],
 :is([id*='sidebar'], aside.fd-sidebar) a {
   margin-top: 2px !important;
@@ -349,32 +624,38 @@ body {
   font-size: 13.5px !important;
   font-weight: 500 !important;
   border: none !important;
+  border-left: 2px solid transparent !important;
   background: transparent !important;
-  border-radius: var(--mds-radius-sm, 4px) !important;
+  border-radius: 0 var(--mds-radius-sm, 4px) var(--mds-radius-sm, 4px) 0 !important;
   align-items: center !important;
-  gap: 8px !important;
+  gap: 10px !important;
   color: var(--color-fd-muted-foreground) !important;
   transition:
     color var(--mds-duration-base) var(--mds-ease-default),
-    background-color var(--mds-duration-base) var(--mds-ease-default);
+    background-color var(--mds-duration-base) var(--mds-ease-default),
+    border-color var(--mds-duration-base) var(--mds-ease-default);
 }
 
 /* Hover State */
 :is([id*='sidebar'], aside.fd-sidebar) button[aria-expanded]:hover,
 :is([id*='sidebar'], aside.fd-sidebar) a:hover {
-  background-color: color-mix(in srgb, var(--mds-color-brand-primary) 8%, transparent) !important;
+  background-color: var(--color-fd-muted) !important;
   color: var(--color-fd-foreground) !important;
 }
 
-/* Active Item (Currently Selected Page) */
+/* Active Item (Currently Selected Page) — 2px editorial stem */
 :is([id*='sidebar'], aside.fd-sidebar) a[data-active='true'] {
-  background-color: color-mix(in srgb, var(--mds-color-brand-primary) 12%, transparent) !important;
+  background-color: var(--color-fd-muted) !important;
+  border-left: 2px solid var(--mds-color-brand-primary) !important;
   color: var(--mds-color-brand-primary) !important;
   font-weight: 600 !important;
 }
 
 /* Table of Contents (TOC) Items */
 #nd-toc a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
   color: var(--color-fd-muted-foreground) !important;
   transition: color var(--mds-duration-base) var(--mds-ease-default);
 }
