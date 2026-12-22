@@ -17,26 +17,35 @@ body {
 
 /* Checkbox / Radio — Tailwind 유틸이 없는 소비 문맥에서도 UA 기본(파란) 스타일을 쓰지 않는다.
    유틸리티가 있으면 그쪽이 우선하고(소스 순서상 utilities가 뒤), 이 규칙은 폴백이다. */
-.sng-checkbox,
-.sng-radio {
+.sng-checkbox {
   -webkit-appearance: none;
   appearance: none;
-  accent-color: var(--mds-color-brand-primary);
+  background-color: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.sng-checkbox__box,
+.sng-radio {
   background-color: var(--mds-color-background-elevated);
   border: 2px solid var(--mds-color-border-default);
   border-radius: 4px;
-  cursor: pointer;
   transition:
     background-color var(--mds-duration-base) var(--mds-ease-default),
     border-color var(--mds-duration-base) var(--mds-ease-default);
 }
 
 .sng-radio {
+  -webkit-appearance: none;
+  appearance: none;
+  accent-color: var(--mds-color-brand-primary);
   border-radius: 9999px;
+  cursor: pointer;
 }
 
-.sng-checkbox:checked,
-.sng-checkbox:indeterminate {
+.sng-checkbox:checked + .sng-checkbox__box,
+.sng-checkbox:indeterminate + .sng-checkbox__box {
   background-color: var(--mds-color-brand-primary);
   border-color: var(--mds-color-brand-primary);
 }
@@ -45,7 +54,11 @@ body {
   border-color: var(--mds-color-brand-primary);
 }
 
-.sng-checkbox:disabled,
+.sng-checkbox:disabled {
+  cursor: not-allowed;
+}
+
+.sng-checkbox:disabled + .sng-checkbox__box,
 .sng-radio:disabled {
   background-color: var(--mds-color-background-base);
   border-color: var(--mds-color-border-subtle);

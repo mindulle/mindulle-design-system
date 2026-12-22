@@ -354,7 +354,9 @@ body {
   align-items: center !important;
   gap: 8px !important;
   color: var(--color-fd-muted-foreground) !important;
-  transition: all 120ms ease-in-out;
+  transition:
+    color var(--mds-duration-base) var(--mds-ease-default),
+    background-color var(--mds-duration-base) var(--mds-ease-default);
 }
 
 /* Hover State */
@@ -374,7 +376,7 @@ body {
 /* Table of Contents (TOC) Items */
 #nd-toc a {
   color: var(--color-fd-muted-foreground) !important;
-  transition: all 120ms ease-in-out;
+  transition: color var(--mds-duration-base) var(--mds-ease-default);
 }
 
 #nd-toc a:hover {

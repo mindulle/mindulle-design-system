@@ -37,7 +37,7 @@ export function InstrumentWorkbench() {
           <span className="font-mono text-xs-tight tracking-label uppercase text-[var(--mds-color-brand-primary)] block mb-1.5">
             03 · Instrument
           </span>
-          <h3 id="instrument-heading" className="text-[15px] font-semibold m-0">
+          <h3 id="instrument-heading" className="text-[15px] font-semibold m-0 break-keep">
             값을 직접 바꾸는 작업대
           </h3>
         </div>
@@ -48,7 +48,7 @@ export function InstrumentWorkbench() {
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center min-h-10 font-mono text-xs-tight tracking-wide px-3 border border-[var(--color-fd-border)] rounded-sm bg-[var(--color-fd-card)] text-[var(--color-fd-foreground)] hover:border-[var(--mds-color-brand-primary)] transition-colors cursor-pointer"
+            className="inline-flex items-center min-h-11 sm:min-h-10 font-mono text-xs-tight tracking-wide px-3 border-2 border-[var(--color-fd-border)] rounded-sm bg-[var(--color-fd-card)] text-[var(--color-fd-foreground)] hover:border-[var(--mds-color-brand-primary)] transition-colors cursor-pointer"
           >
             {copied ? 'COPIED' : 'COPY JSX'}
           </button>
@@ -67,11 +67,12 @@ export function InstrumentWorkbench() {
                 <button
                   key={v}
                   type="button"
+                  aria-pressed={buttonVariant === v}
                   onClick={() => setButtonVariant(v)}
                   className={
                     buttonVariant === v
-                      ? 'inline-flex items-center min-h-10 font-mono text-xs-tight px-3 rounded-sm border border-[var(--mds-color-brand-primary)] bg-[var(--mds-color-brand-primary)] text-[var(--color-fd-primary-foreground)] cursor-pointer'
-                      : 'inline-flex items-center min-h-10 font-mono text-xs-tight px-3 rounded-sm border border-[var(--color-fd-border)] bg-transparent text-[var(--mds-color-text-secondary)] hover:border-[var(--color-fd-foreground)] cursor-pointer'
+                      ? 'inline-flex items-center justify-center min-h-11 sm:min-h-10 min-w-11 sm:min-w-10 font-mono text-xs-tight font-semibold px-3 rounded-sm border-2 border-brand-primary bg-fd-muted text-fd-foreground transition-colors cursor-pointer'
+                      : 'inline-flex items-center justify-center min-h-11 sm:min-h-10 min-w-11 sm:min-w-10 font-mono text-xs-tight px-3 rounded-sm border-2 border-fd-border bg-transparent text-text-secondary hover:border-fd-foreground transition-colors cursor-pointer'
                   }
                 >
                   {v}
@@ -89,11 +90,12 @@ export function InstrumentWorkbench() {
                 <button
                   key={s}
                   type="button"
+                  aria-pressed={buttonSize === s}
                   onClick={() => setButtonSize(s)}
                   className={
                     buttonSize === s
-                      ? 'inline-flex items-center min-h-10 font-mono text-xs-tight px-3 rounded-sm border border-[var(--mds-color-brand-primary)] bg-[var(--mds-color-brand-primary)] text-[var(--color-fd-primary-foreground)] cursor-pointer'
-                      : 'inline-flex items-center min-h-10 font-mono text-xs-tight px-3 rounded-sm border border-[var(--color-fd-border)] bg-transparent text-[var(--mds-color-text-secondary)] hover:border-[var(--color-fd-foreground)] cursor-pointer'
+                      ? 'inline-flex items-center justify-center min-h-11 sm:min-h-10 min-w-11 sm:min-w-10 font-mono text-xs-tight font-semibold px-3 rounded-sm border-2 border-brand-primary bg-fd-muted text-fd-foreground transition-colors cursor-pointer'
+                      : 'inline-flex items-center justify-center min-h-11 sm:min-h-10 min-w-11 sm:min-w-10 font-mono text-xs-tight px-3 rounded-sm border-2 border-fd-border bg-transparent text-text-secondary hover:border-fd-foreground transition-colors cursor-pointer'
                   }
                 >
                   {s.toUpperCase()}
@@ -111,11 +113,12 @@ export function InstrumentWorkbench() {
                 <button
                   key={c}
                   type="button"
+                  aria-pressed={badgeColor === c}
                   onClick={() => setBadgeColor(c)}
                   className={
                     badgeColor === c
-                      ? 'inline-flex items-center min-h-10 font-mono text-xs-tight px-3 rounded-sm border border-[var(--mds-color-brand-primary)] bg-[var(--mds-color-brand-primary)] text-[var(--color-fd-primary-foreground)] cursor-pointer'
-                      : 'inline-flex items-center min-h-10 font-mono text-xs-tight px-3 rounded-sm border border-[var(--color-fd-border)] bg-transparent text-[var(--mds-color-text-secondary)] hover:border-[var(--color-fd-foreground)] cursor-pointer'
+                      ? 'inline-flex items-center justify-center min-h-11 sm:min-h-10 min-w-11 sm:min-w-10 font-mono text-xs-tight font-semibold px-3 rounded-sm border-2 border-brand-primary bg-fd-muted text-fd-foreground transition-colors cursor-pointer'
+                      : 'inline-flex items-center justify-center min-h-11 sm:min-h-10 min-w-11 sm:min-w-10 font-mono text-xs-tight px-3 rounded-sm border-2 border-fd-border bg-transparent text-text-secondary hover:border-fd-foreground transition-colors cursor-pointer'
                   }
                 >
                   {c}

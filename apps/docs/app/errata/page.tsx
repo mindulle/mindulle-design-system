@@ -89,7 +89,7 @@ export default function ErrataPage() {
                 · {d.status}
               </div>
               <div>
-                <h2 className="text-[15px] font-semibold text-[var(--color-fd-foreground)] m-0 mb-1.5">
+                <h2 className="text-[15px] font-semibold text-[var(--color-fd-foreground)] m-0 mb-1.5 break-keep">
                   {d.title}
                 </h2>
                 <p className="text-sm-tight leading-[1.72] text-[var(--mds-color-text-secondary)] m-0 break-keep">

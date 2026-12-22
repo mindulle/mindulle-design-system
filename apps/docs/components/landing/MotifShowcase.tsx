@@ -162,7 +162,7 @@ export function MotifShowcase() {
             <div
               key={motif.id}
               onClick={() => setActiveMotif(motif.id)}
-              className={`cursor-pointer p-6 rounded-sm border-2 transition-all duration-200 flex flex-col justify-between ${
+              className={`cursor-pointer p-6 rounded-sm border-2 transition-colors duration-150 flex flex-col justify-between ${
                 isSelected
                   ? 'border-brand-primary bg-brand-primary/[0.04]'
                   : 'border-fd-border bg-fd-card/70 hover:border-fd-foreground/40'

@@ -186,7 +186,7 @@ export default function HomePage() {
           <div className="mt-4">
             <Link
               href="/rules"
-              className="inline-flex items-center min-h-10 font-mono text-xs-tight tracking-wider uppercase text-brand-primary underline underline-offset-4 hover:text-fd-foreground"
+              className="inline-flex items-center min-h-11 sm:min-h-10 font-mono text-xs-tight tracking-wider uppercase text-brand-primary underline underline-offset-4 hover:text-fd-foreground transition-colors"
             >
               Read all 5 essays in Rules →
             </Link>
@@ -249,7 +249,7 @@ export default function HomePage() {
             </span>
             <Link
               href="/plates"
-              className="inline-flex items-center min-h-10 font-mono text-xs-tight tracking-wider uppercase text-brand-primary underline underline-offset-4"
+              className="inline-flex items-center min-h-11 sm:min-h-10 font-mono text-xs-tight tracking-wider uppercase text-brand-primary underline underline-offset-4 transition-colors"
             >
               All Plates →
             </Link>
@@ -342,13 +342,13 @@ export default function HomePage() {
             <span className="font-mono text-xs-tight tracking-label uppercase text-brand-primary block mb-1.5">
               04 · Errata
             </span>
-            <h3 id="errata-heading" className="text-[15px] font-semibold m-0">
+            <h3 id="errata-heading" className="text-[15px] font-semibold m-0 break-keep">
               결정과 번복의 기록
             </h3>
           </div>
           <Link
             href="/errata"
-            className="inline-flex items-center min-h-10 font-mono text-xs-tight tracking-wider uppercase text-brand-primary underline underline-offset-4"
+            className="inline-flex items-center min-h-11 sm:min-h-10 font-mono text-xs-tight tracking-wider uppercase text-brand-primary underline underline-offset-4 transition-colors"
           >
             Full Errata Ledger →
           </Link>
