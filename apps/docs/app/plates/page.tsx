@@ -22,7 +22,7 @@ export default function PlatesPage() {
           필터로 좁혀 보고, 각 도판의 variant·state 토글로 실제 컴포넌트를 즉시 바꿔 확인할 수
           있습니다. 모든 도판은 자기 스펙 문서로 연결되며, 전체 색인은 아래와{' '}
           <Link
-            href="/docs/components/button"
+            href="/docs/components"
             className="text-fd-foreground underline underline-offset-4"
           >
             /docs/components

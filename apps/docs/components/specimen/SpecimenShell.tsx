@@ -23,7 +23,7 @@ export function SpecimenShell({ active = 'specimen', children }: SpecimenShellPr
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-[56px] pt-6 sm:pt-[34px]">
         {/* Top strip: magazine issue line, left aligned */}
         <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[var(--color-fd-border)] pb-[11px]">
-          <Link href="/" className="inline-flex items-baseline gap-3 min-h-10 pt-2 no-underline group">
+          <Link href="/" className="inline-flex items-baseline gap-3 min-h-11 sm:min-h-10 pt-2 no-underline group">
             <span className="font-mono text-xs-tight tracking-wider text-[var(--mds-color-brand-primary)] font-semibold">
               ED. 04
             </span>
@@ -42,8 +42,8 @@ export function SpecimenShell({ active = 'specimen', children }: SpecimenShellPr
                   aria-current={isActive ? 'page' : undefined}
                   className={
                     isActive
-                      ? 'inline-flex items-center min-h-10 px-2 font-semibold text-[var(--color-fd-foreground)] no-underline'
-                      : 'inline-flex items-center min-h-10 px-2 text-[var(--mds-color-text-secondary)] hover:text-[var(--color-fd-foreground)] no-underline transition-colors'
+                      ? 'inline-flex items-center justify-center min-h-11 sm:min-h-10 min-w-11 sm:min-w-0 px-2 font-semibold text-[var(--color-fd-foreground)] no-underline'
+                      : 'inline-flex items-center justify-center min-h-11 sm:min-h-10 min-w-11 sm:min-w-0 px-2 text-[var(--mds-color-text-secondary)] hover:text-[var(--color-fd-foreground)] no-underline transition-colors'
                   }
                 >
                   {item.label}
@@ -79,36 +79,38 @@ export function SpecimenShell({ active = 'specimen', children }: SpecimenShellPr
                 Correspondence
               </h4>
               <p className="text-xs-tight leading-[1.65] text-[var(--mds-color-text-secondary)] m-0 break-keep">
-                결정과 번복은 공개 기록에 남는다.{' '}
+                결정과 번복은 공개 기록에 남는다. 전체 이력은 아래에서 확인할 수 있다.
+              </p>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-xs-tight">
                 <Link
                   href="/errata"
-                  className="text-[var(--color-fd-foreground)] underline underline-offset-4 hover:text-[var(--mds-color-brand-primary)]"
+                  className="inline-flex items-center min-h-11 sm:min-h-10 whitespace-nowrap text-[var(--color-fd-foreground)] underline underline-offset-4 hover:text-[var(--mds-color-brand-primary)] transition-colors"
                 >
                   정오표(Errata)
                 </Link>
-                와{' '}
                 <Link
                   href="/docs/portfolio"
-                  className="text-[var(--color-fd-foreground)] underline underline-offset-4 hover:text-[var(--mds-color-brand-primary)]"
+                  className="inline-flex items-center min-h-11 sm:min-h-10 whitespace-nowrap text-[var(--color-fd-foreground)] underline underline-offset-4 hover:text-[var(--mds-color-brand-primary)] transition-colors"
                 >
                   케이스 스터디
                 </Link>
-                에서 전체 이력을 확인할 수 있다.
-              </p>
+              </div>
             </div>
             <div>
               <h4 className="font-mono text-xs-tight tracking-label uppercase text-[var(--color-fd-muted-foreground)] mb-2 font-semibold">
                 Next edition
               </h4>
               <p className="text-xs-tight leading-[1.65] text-[var(--mds-color-text-secondary)] m-0 break-keep">
-                Edition 05 — 폼, 검증, 그리고 빨간 별표의 비용.{' '}
+                Edition 05 — 폼, 검증, 그리고 빨간 별표의 비용.
+              </p>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-xs-tight">
                 <Link
                   href="/docs"
-                  className="text-[var(--color-fd-foreground)] underline underline-offset-4 hover:text-[var(--mds-color-brand-primary)]"
+                  className="inline-flex items-center min-h-11 sm:min-h-10 whitespace-nowrap text-[var(--color-fd-foreground)] underline underline-offset-4 hover:text-[var(--mds-color-brand-primary)] transition-colors"
                 >
-                  실무 레퍼런스(/docs)
+                  실무 레퍼런스
                 </Link>
-              </p>
+              </div>
             </div>
           </div>
 
@@ -119,7 +121,7 @@ export function SpecimenShell({ active = 'specimen', children }: SpecimenShellPr
                 href="https://atelier.sonagi.space"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center min-h-10 text-fd-muted-foreground hover:text-brand-primary underline underline-offset-4 transition-colors"
+                className="inline-flex items-center min-h-11 sm:min-h-10 text-fd-muted-foreground hover:text-brand-primary underline underline-offset-4 transition-colors"
               >
                 atelier.sonagi.space
               </a>
@@ -128,7 +130,7 @@ export function SpecimenShell({ active = 'specimen', children }: SpecimenShellPr
                 href="https://blog.sonagi.space"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center min-h-10 text-fd-muted-foreground hover:text-brand-primary underline underline-offset-4 transition-colors"
+                className="inline-flex items-center min-h-11 sm:min-h-10 text-fd-muted-foreground hover:text-brand-primary underline underline-offset-4 transition-colors"
               >
                 blog.sonagi.space
               </a>
@@ -137,7 +139,7 @@ export function SpecimenShell({ active = 'specimen', children }: SpecimenShellPr
                 href="https://code.sonagi.space"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center min-h-10 text-fd-muted-foreground hover:text-brand-primary underline underline-offset-4 transition-colors"
+                className="inline-flex items-center min-h-11 sm:min-h-10 text-fd-muted-foreground hover:text-brand-primary underline underline-offset-4 transition-colors"
               >
                 code.sonagi.space
               </a>

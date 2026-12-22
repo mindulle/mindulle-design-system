@@ -25,7 +25,7 @@ export function BrandShowcase() {
           <button
             type="button"
             onClick={() => setActiveTab('masthead')}
-            className={`inline-flex items-center min-h-10 gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-sm border transition-all break-keep ${
+            className={`inline-flex items-center min-h-10 gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-sm border transition-colors duration-150 break-keep ${
               activeTab === 'masthead'
                 ? 'bg-fd-background text-fd-foreground border-brand-primary'
                 : 'border-transparent text-fd-muted-foreground hover:text-fd-foreground'
@@ -38,7 +38,7 @@ export function BrandShowcase() {
           <button
             type="button"
             onClick={() => setActiveTab('optical')}
-            className={`inline-flex items-center min-h-10 gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-sm border transition-all break-keep ${
+            className={`inline-flex items-center min-h-10 gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-sm border transition-colors duration-150 break-keep ${
               activeTab === 'optical'
                 ? 'bg-fd-background text-fd-foreground border-brand-primary'
                 : 'border-transparent text-fd-muted-foreground hover:text-fd-foreground'
@@ -51,7 +51,7 @@ export function BrandShowcase() {
           <button
             type="button"
             onClick={() => setActiveTab('motifs')}
-            className={`inline-flex items-center min-h-10 gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-sm border transition-all break-keep ${
+            className={`inline-flex items-center min-h-10 gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-sm border transition-colors duration-150 break-keep ${
               activeTab === 'motifs'
                 ? 'bg-fd-background text-fd-foreground border-brand-primary'
                 : 'border-transparent text-fd-muted-foreground hover:text-fd-foreground'
@@ -64,7 +64,7 @@ export function BrandShowcase() {
           <button
             type="button"
             onClick={() => setActiveTab('constitution')}
-            className={`inline-flex items-center min-h-10 gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-sm border transition-all break-keep ${
+            className={`inline-flex items-center min-h-10 gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-sm border transition-colors duration-150 break-keep ${
               activeTab === 'constitution'
                 ? 'bg-fd-background text-fd-foreground border-brand-primary'
                 : 'border-transparent text-fd-muted-foreground hover:text-fd-foreground'
@@ -137,7 +137,7 @@ export function BrandShowcase() {
 
             {/* Live Masthead Rendering Container */}
             <div
-              className={`w-full min-h-[210px] rounded-sm border transition-all p-6 sm:p-8 flex flex-col items-center justify-center overflow-hidden ${
+              className={`w-full min-h-[210px] rounded-sm border transition-colors duration-150 p-6 sm:p-8 flex flex-col items-center justify-center overflow-hidden ${
                 !isDark
                   ? 'bg-paper border-paper-line text-ink'
                   : 'bg-ink-deep border-ink-soft text-paper-soft'

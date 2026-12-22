@@ -119,7 +119,7 @@ export function TypographySpecimen() {
         {typographyScales.map((scale) => (
           <div
             key={scale.id}
-            className="p-5 sm:p-6 rounded-sm border-2 border-fd-border bg-fd-card hover:border-brand-primary/50 transition-all duration-200"
+            className="p-5 sm:p-6 rounded-sm border-2 border-fd-border bg-fd-card hover:border-brand-primary/50 transition-colors duration-150"
           >
             {/* Header info row */}
             <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-fd-border/70">
