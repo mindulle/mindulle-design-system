@@ -1,34 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" fill="none">
-  <!-- Mindulle Favicon 16 (Direction A: Floating Pappus Seed) -->
-  <style>
-    :root {
-      --stem-color: #161616;
-      --seed-color: #D97706;
-      --plume-color: #161616;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --stem-color: #F7EEEC;
-        --seed-color: #F59E0B;
-        --plume-color: #F7EEEC;
-      }
-    }
-    .stem { stroke: var(--stem-color); }
-    .seed { fill: var(--seed-color); }
-    .plume { stroke: var(--plume-color); }
-  </style>
-
-  <!-- 1. Parachute Plumes (3-way clean rays for 16px pixel grid) -->
-  <line x1="8" y1="7.5" x2="8" y2="2" stroke-width="1.75" stroke-linecap="round" class="plume" />
-  <line x1="8" y1="7.5" x2="3" y2="3.5" stroke-width="1.75" stroke-linecap="round" class="plume" />
-  <line x1="8" y1="7.5" x2="13" y2="3.5" stroke-width="1.75" stroke-linecap="round" class="plume" />
-
-  <!-- 2. Delicate connecting canopy arc -->
-  <path d="M 3 3.5 Q 8 1.5 13 3.5" stroke-width="1" stroke-linecap="round" stroke-dasharray="1.5 1.5" class="plume" opacity="0.75" />
-
-  <!-- 3. Central Stalk (The True 2px Stem) -->
-  <line x1="8" y1="7.5" x2="8" y2="12" stroke-width="2" stroke-linecap="round" class="stem" />
-
-  <!-- 4. Teardrop Seed Core (Gold payload at bottom) -->
-  <path d="M 8 11.5 C 6.8 12.8, 6.8 14.5, 8 15.2 C 9.2 14.5, 9.2 12.8, 8 11.5 Z" class="seed" />
+  <!-- Option 1: THE SINGLE SEED — 16px Favicon (Optically Simplified 3-Element Core) -->
+  <rect x="0.75" y="0.75" width="14.5" height="14.5" rx="3.5" fill="#090B10" stroke="rgba(245,240,230,0.16)" stroke-width="0.75"/>
+  <!-- Outer calibrated open arc -->
+  <path d="M 3.5 7.6 A 4.8 4.8 0 0 1 12.5 7.6" stroke="#F5F0E6" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Architectural vertical stem -->
+  <line x1="8" y1="4.8" x2="8" y2="12" stroke="#F5F0E6" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Burnished amber seed dot -->
+  <circle cx="8" cy="12" r="1.5" fill="#FFC852"/>
 </svg>
