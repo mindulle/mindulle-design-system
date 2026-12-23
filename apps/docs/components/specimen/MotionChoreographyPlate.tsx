@@ -13,14 +13,14 @@ const STAGGER_LINES = [
     index: '01',
     delayMs: 0,
     delayLabel: '0ms',
-    headline: '획은 2px이다, 뼈가 얇아서',
+    headline: '선은 2px, 그보다 얇으면 사라진다',
     meta: 'TRACK-MATTE REVEAL · BASELINE LOCK',
   },
   {
     index: '02',
     delayMs: 60,
     delayLabel: '+60ms',
-    headline: '곡률 4px, 비바람에 마모된 경계',
+    headline: '모서리 4px, 딱딱하지도 둥글지도 않은 경계',
     meta: 'STAGGER CADENCE · 60ms STEP',
   },
   {
