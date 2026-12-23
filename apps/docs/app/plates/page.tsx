@@ -11,7 +11,7 @@ export default function PlatesPage() {
     <SpecimenShell active="plates">
       <section className="py-10 border-b border-fd-border text-left">
         <div className="font-mono text-xs-tight tracking-display uppercase text-brand-primary mb-4">
-          Edition 04 — Specimen Plates (22 Interactive Specimen Plates)
+          Edition 05 — Specimen Plates (22 Interactive Specimen Plates)
         </div>
         <h1 className="font-cinematic font-normal text-4xl sm:text-[56px] leading-[1.02] tracking-tight m-0 mb-4">
           Component <em className="italic text-brand-primary">Plates</em>

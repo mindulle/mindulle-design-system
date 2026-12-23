@@ -6,13 +6,13 @@ export const baseOptions: BaseLayoutProps = {
   nav: {
     title: (
       <span className="flex items-center gap-2 sm:gap-2.5 font-semibold tracking-tight text-sm py-1">
-        <MindulleLogo size={22} />
+        <MindulleLogo size={20} aria-hidden="true" />
         <span className="font-mono text-xs tracking-wider text-[var(--mds-color-brand-primary)] whitespace-nowrap shrink-0">
-          ED. 04
+          ED. 05
         </span>
         <span className="whitespace-nowrap">Mindulle Specimen</span>
         <span className="hidden sm:inline text-xs font-mono text-[var(--color-fd-muted-foreground)] font-normal">
-          v0.1.0
+          v0.2.0
         </span>
       </span>
     ),

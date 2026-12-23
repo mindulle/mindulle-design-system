@@ -321,6 +321,195 @@ function build() {
   fs.writeFileSync(path.join(DIST_DIR, 'index.mjs'), esmContent);
   fs.writeFileSync(path.join(DIST_DIR, 'index.d.ts'), dts);
   console.log(`✅  Generated JS/TS exports`);
+
+  // ---------------------------------------------------------
+  // Generate Deterministic Figma Variables JSON (W3C DTCG + Figma Collections)
+  // ---------------------------------------------------------
+  function cssVarToFigmaName(cssVar) {
+    return cssVar.replace(/^--mds-/, '').replace(/-/g, '/');
+  }
+
+  function resolveCssVarValue(val, lookup, depth = 0) {
+    if (typeof val !== 'string' || depth > 8) return val;
+    const match = val.match(/^var\((--mds-[^)]+)\)$/);
+    if (match && lookup[match[1]] !== undefined) {
+      return resolveCssVarValue(lookup[match[1]], lookup, depth + 1);
+    }
+    return val;
+  }
+
+  function inferTokenTypes(cssVar, resolvedVal) {
+    const str = String(resolvedVal);
+    if (cssVar.includes('-color-') || /^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(str) || str.startsWith('rgba(')) {
+      return { dtcgType: 'color', figmaType: 'COLOR' };
+    }
+    if (cssVar.startsWith('--mds-shadow-')) {
+      return { dtcgType: 'shadow', figmaType: 'STRING' };
+    }
+    if (cssVar.startsWith('--mds-ease-')) {
+      return { dtcgType: 'cubicBezier', figmaType: 'STRING' };
+    }
+    if (cssVar.startsWith('--mds-duration-')) {
+      return { dtcgType: 'duration', figmaType: 'FLOAT' };
+    }
+    if (cssVar.startsWith('--mds-font-weight-')) {
+      return { dtcgType: 'fontWeight', figmaType: 'FLOAT' };
+    }
+    if (cssVar.startsWith('--mds-font-') && !cssVar.startsWith('--mds-font-size-')) {
+      return { dtcgType: 'fontFamily', figmaType: 'STRING' };
+    }
+    if (cssVar.startsWith('--mds-z-') || cssVar.startsWith('--mds-opacity-') || cssVar.startsWith('--mds-line-height-')) {
+      return { dtcgType: 'number', figmaType: 'FLOAT' };
+    }
+    if (/^-?\d+(\.\d+)?(px|rem|em|ms|%)$/.test(str)) {
+      return { dtcgType: 'dimension', figmaType: 'FLOAT' };
+    }
+    return { dtcgType: 'string', figmaType: 'STRING' };
+  }
+
+  function toFigmaValue(figmaType, rawResolved) {
+    if (figmaType === 'FLOAT') {
+      const numeric = Number.parseFloat(String(rawResolved));
+      if (!Number.isNaN(numeric)) return numeric;
+    }
+    return rawResolved;
+  }
+
+  function classifyCollection(cssVar) {
+    if (cssVar.startsWith('--mds-primitive-')) return 'Primitives';
+    if (cssVar.startsWith('--mds-component-')) return 'Component';
+    if (cssVar.startsWith('--mds-space-')) return 'Space';
+    if (cssVar.startsWith('--mds-breakpoint-') || cssVar.startsWith('--mds-touch-')) return 'Breakpoints';
+    if (
+      cssVar.startsWith('--mds-color-') ||
+      cssVar.startsWith('--mds-shadow-') ||
+      cssVar.startsWith('--mds-layout-') ||
+      cssVar.startsWith('--mds-typography-')
+    ) {
+      return 'Semantic';
+    }
+    return 'Primitives';
+  }
+
+  const lightLookup = { ...flatTokens, ...lightTokens };
+  const darkLookup = { ...flatTokens, ...darkTokens };
+  const mdsKeys = Object.keys(flatTokens)
+    .filter((k) => k.startsWith('--mds-'))
+    .sort();
+
+  const collectionBuckets = {
+    Primitives: { name: 'Primitives', modes: ['Default'], variables: [] },
+    Semantic: { name: 'Semantic', modes: ['Light', 'Dark'], variables: [] },
+    Space: { name: 'Space', modes: ['Default'], variables: [] },
+    Breakpoints: { name: 'Breakpoints', modes: ['Default'], variables: [] },
+    Component: { name: 'Component', modes: ['Light', 'Dark'], variables: [] },
+  };
+
+  const dtcgTokens = {};
+
+  for (const cssVar of mdsKeys) {
+    const rawLight = lightLookup[cssVar];
+    const rawDark = darkLookup[cssVar] !== undefined ? darkLookup[cssVar] : rawLight;
+    const resolvedLight = resolveCssVarValue(rawLight, lightLookup);
+    const resolvedDark = resolveCssVarValue(rawDark, darkLookup);
+    const { dtcgType, figmaType } = inferTokenTypes(cssVar, resolvedLight);
+    const collection = classifyCollection(cssVar);
+    const figmaName = cssVarToFigmaName(cssVar);
+
+    const entry = {
+      $type: dtcgType,
+      $value: resolvedLight,
+      $extensions: {
+        'com.mindulle.figma': {
+          collection,
+          name: figmaName,
+          resolvedType: figmaType,
+          cssVariable: cssVar,
+          ...(resolvedDark !== resolvedLight
+            ? { modes: { Light: resolvedLight, Dark: resolvedDark } }
+            : {}),
+        },
+      },
+    };
+    dtcgTokens[cssVar] = entry;
+
+    const bucket = collectionBuckets[collection];
+    const valuesByMode =
+      bucket.modes.length === 2
+        ? {
+            Light: toFigmaValue(figmaType, resolvedLight),
+            Dark: toFigmaValue(figmaType, resolvedDark),
+          }
+        : {
+            Default: toFigmaValue(figmaType, resolvedLight),
+          };
+
+    bucket.variables.push({
+      name: figmaName,
+      cssVariable: cssVar,
+      resolvedType: figmaType,
+      dtcgType,
+      rawValue: rawLight,
+      valuesByMode,
+    });
+  }
+
+  // Include Editorial Surface scope as a dedicated Figma collection
+  const surfaceVariables = [];
+  if (fs.existsSync(SURFACES_SRC)) {
+    const surfData = JSON.parse(fs.readFileSync(SURFACES_SRC, 'utf8'));
+    const editorial = surfData.surface?.editorial;
+    if (editorial) {
+      const edLight = extractTokens({ semantic: { light: editorial.light || {} } });
+      const edDark = extractTokens({ semantic: { dark: editorial.dark || {} } });
+      const edKeys = [...new Set([...Object.keys(edLight), ...Object.keys(edDark)])].sort();
+      for (const cssVar of edKeys) {
+        const lVal = resolveCssVarValue(edLight[cssVar], lightLookup);
+        const dVal = resolveCssVarValue(edDark[cssVar] ?? edLight[cssVar], darkLookup);
+        const { dtcgType, figmaType } = inferTokenTypes(cssVar, lVal);
+        surfaceVariables.push({
+          name: `editorial/${cssVarToFigmaName(cssVar)}`,
+          cssVariable: cssVar,
+          resolvedType: figmaType,
+          dtcgType,
+          valuesByMode: {
+            'Editorial Light': toFigmaValue(figmaType, lVal),
+            'Editorial Dark': toFigmaValue(figmaType, dVal),
+          },
+        });
+      }
+    }
+  }
+
+  const figmaCollections = [
+    ...Object.values(collectionBuckets),
+    ...(surfaceVariables.length > 0
+      ? [{ name: 'Surfaces', modes: ['Editorial Light', 'Editorial Dark'], variables: surfaceVariables }]
+      : []),
+  ];
+
+  const figmaVariablesPayload = {
+    $schema: 'https://design-tokens.github.io/community-group/format/',
+    $extensions: {
+      'com.mindulle.figma': {
+        kit: 'Mindulle Design System Core Kit',
+        sourceSystem: 'Sonagi Design System V3 -> Mindulle Design System (MDS)',
+        edition: 'ED. 05',
+        mdsVersion: '0.2.0',
+        packageVersion: version,
+        tokenCount: mdsKeys.length,
+        collectionCount: figmaCollections.length,
+      },
+    },
+    collections: figmaCollections,
+    tokens: dtcgTokens,
+  };
+
+  fs.writeFileSync(
+    path.join(DIST_DIR, 'figma-variables.json'),
+    `${JSON.stringify(figmaVariablesPayload, null, 2)}\n`
+  );
+  console.log(`✅  Generated figma-variables.json (${mdsKeys.length} MDS tokens, ${figmaCollections.length} collections)`);
 }
 
 build();

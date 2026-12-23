@@ -26,7 +26,7 @@ export const metadata = {
     template: '%s | 민들레 디자인 시스템 (MDS)',
     default: '민들레 디자인 시스템 (MDS) — 공식 문서',
   },
-  description: '겨울 끝, 민들레. Mindulle Design System v0.1.0 공식 실무 컴포넌트 및 토큰 문서',
+  description: '겨울 끝, 민들레. Mindulle Design System ED. 05 (v0.2.0) 공식 실무 컴포넌트 및 토큰 문서',
   icons: [{ rel: 'icon', url: '/favicon.svg' }],
 };
 

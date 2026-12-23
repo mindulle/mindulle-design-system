@@ -15,16 +15,16 @@ const SECTION_INDEX = [
 
 const ERRATA_HIGHLIGHTS = [
   {
-    id: 'ADR-0001',
-    date: '2026-08',
-    title: '색상 체계 재정의 — 웜 스톤 & 앰버 골드',
-    note: '단일 액센트 원칙을 위해 보조 브라운과 버밀리온 실험안을 폐기하고 #9e5a03 단일 브랜드 축으로 수렴했다.',
+    id: 'ADR-0019',
+    date: '2026-12',
+    title: '4대 매체 시각·모션 문법 및 4-Surface 역할 분리 확정',
+    note: 'design(프로덕트 UI), blog(에디토리얼 신문), check(Zero-AI 워크벤치), atelier(3막 갤러리 설치 — 무대 유틸리티 크롬 0%)의 문법 경계를 잠그고, Figma Core Kit용 293개 변수 JSON을 정본 산출물로 편입했다.',
   },
   {
-    id: 'ADR-0003',
-    date: '2026-08',
-    title: '블러 그림자 폐기 및 2px 획 도입',
-    note: '다크 표면(#12151d)에서 유실되는 소프트 섀도우를 제거하고 솔리드 보더 위계로 대체했다.',
+    id: 'ADR-0017',
+    date: '2026-12',
+    title: '마스터 심볼 Option 1(THE SINGLE SEED / PARASOL) + Option 2(OPEN DIAL) 통일',
+    note: '기존 Floating Pappus 파비콘과 비대칭 돛 심볼을 폐기하고, 소나기 파라솔과 민들레 홀씨의 이중 은유를 담은 Option 1 단일 기하와 Option 2 오픈 다이얼 인장으로 전 표면을 통일했다.',
   },
   {
     id: 'ADR-0016',
@@ -129,7 +129,7 @@ export default function HomePage() {
 
       {/* Section index: horizontal, no leaders */}
       <nav
-        aria-label="Edition 04 contents"
+        aria-label="Edition 05 contents"
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-y border-fd-border divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-fd-border)]"
       >
         {SECTION_INDEX.map((item) => (
@@ -189,7 +189,7 @@ export default function HomePage() {
               href="/rules"
               className="inline-flex items-center min-h-11 sm:min-h-10 font-mono text-xs-tight tracking-wider uppercase text-brand-primary underline underline-offset-4 hover:text-fd-foreground transition-colors"
             >
-              Read all 5 essays in Rules →
+              Read all 6 essays in Rules →
             </Link>
           </div>
         </div>

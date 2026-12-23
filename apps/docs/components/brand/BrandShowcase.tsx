@@ -178,16 +178,11 @@ export function BrandShowcase() {
               {/* Title Centerpiece */}
               <div className="text-center flex flex-col items-center gap-2 my-1">
                 <div className="flex items-center justify-center gap-3">
-                  <svg width="24" height="24" viewBox="0 0 32 32" fill="none" className="shrink-0">
-                    <line x1="16" y1="14" x2="16" y2="3.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-                    <line x1="16" y1="14" x2="10.5" y2="5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-                    <line x1="16" y1="14" x2="21.5" y2="5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-                    <line x1="16" y1="14" x2="5.5" y2="8.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-                    <line x1="16" y1="14" x2="26.5" y2="8.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-                    <path d="M 5.5 8.5 Q 16 1.8 26.5 8.5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeDasharray="1.5 2" opacity="0.65" />
-                    <circle cx="16" cy="14" r="1.5" fill={!isDark ? '#9E5A03' : '#FFC837'} />
-                    <line x1="16" y1="14" x2="16" y2="23" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                    <path d="M 16 22.5 C 14.2 24.5, 14.2 28, 16 29.5 C 17.8 28, 17.8 24.5, 16 22.5 Z" fill={!isDark ? '#9E5A03' : '#FFC837'} />
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="shrink-0" aria-hidden="true">
+                    <path d="M 5.4 7.6 A 7.2 7.2 0 0 1 18.6 7.6" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+                    <path d="M 8.4 10.6 A 4.2 4.2 0 0 1 15.6 10.6" stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" opacity={!isDark ? 0.52 : 0.48} />
+                    <line x1="12" y1="6" x2="12" y2="17.2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    <circle cx="12" cy="20.1" r="1.45" fill={!isDark ? '#B4690E' : '#FFC852'} />
                   </svg>
                   <h2
                     className="text-xl sm:text-3xl md:text-4xl font-bold tracking-display sm:tracking-display uppercase break-keep"
@@ -264,18 +259,15 @@ export function BrandShowcase() {
                     className="p-3 rounded-sm flex items-center justify-center transition-transform origin-center"
                     style={{ transform: `scale(${zoomLevel})` }}
                   >
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                      <line x1="8" y1="7.5" x2="8" y2="2" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="1.75" strokeLinecap="round" />
-                      <line x1="8" y1="7.5" x2="3" y2="3.5" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="1.75" strokeLinecap="round" />
-                      <line x1="8" y1="7.5" x2="13" y2="3.5" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="1.75" strokeLinecap="round" />
-                      <path d="M 3 3.5 Q 8 1.5 13 3.5" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="1" strokeLinecap="round" strokeDasharray="1.5 1.5" opacity="0.75" />
-                      <line x1="8" y1="7.5" x2="8" y2="12" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="2" strokeLinecap="round" />
-                      <path d="M 8 11.5 C 6.8 12.8, 6.8 14.5, 8 15.2 C 9.2 14.5, 9.2 12.8, 8 11.5 Z" fill={!isDark ? '#9E5A03' : '#FFC837'} />
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M 2.5 5.5 A 6 6 0 0 1 13.5 5.5" stroke={!isDark ? '#161616' : '#F5F0E6'} strokeWidth="1.75" strokeLinecap="round" />
+                      <line x1="8" y1="4.5" x2="8" y2="10.2" stroke={!isDark ? '#161616' : '#F5F0E6'} strokeWidth="1.75" strokeLinecap="round" />
+                      <circle cx="8" cy="13.6" r="1.65" fill={!isDark ? '#B4690E' : '#FFC852'} />
                     </svg>
                   </div>
                 </div>
                 <p className="text-xs-tight text-fd-muted-foreground text-center break-keep">
-                  2px 기둥 + 3가닥 깃털 (16px 힌팅)
+                  Option 1 · 3요소 광학 힌팅 (아크 + 줄기 + 씨앗)
                 </p>
               </div>
 
@@ -292,21 +284,15 @@ export function BrandShowcase() {
                     className="p-3 rounded-sm flex items-center justify-center transition-transform origin-center"
                     style={{ transform: `scale(${zoomLevel})` }}
                   >
-                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                      <line x1="16" y1="14" x2="16" y2="3.5" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="1.75" strokeLinecap="round" />
-                      <line x1="16" y1="14" x2="10.5" y2="5" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="1.75" strokeLinecap="round" />
-                      <line x1="16" y1="14" x2="21.5" y2="5" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="1.75" strokeLinecap="round" />
-                      <line x1="16" y1="14" x2="5.5" y2="8.5" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="1.75" strokeLinecap="round" />
-                      <line x1="16" y1="14" x2="26.5" y2="8.5" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="1.75" strokeLinecap="round" />
-                      <path d="M 5.5 8.5 Q 16 1.8 26.5 8.5" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="1.25" strokeLinecap="round" strokeDasharray="1.5 2" opacity="0.65" />
-                      <circle cx="16" cy="14" r="1.5" fill={!isDark ? '#9E5A03' : '#FFC837'} />
-                      <line x1="16" y1="14" x2="16" y2="23" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="2" strokeLinecap="round" />
-                      <path d="M 16 22.5 C 14.2 24.5, 14.2 28, 16 29.5 C 17.8 28, 17.8 24.5, 16 22.5 Z" fill={!isDark ? '#9E5A03' : '#FFC837'} />
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                      <path d="M 5.5 11.2 A 11.5 11.5 0 0 1 26.5 11.2" stroke={!isDark ? '#161616' : '#F5F0E6'} strokeWidth="2.8" strokeLinecap="round" />
+                      <line x1="16" y1="8.8" x2="16" y2="21.2" stroke={!isDark ? '#161616' : '#F5F0E6'} strokeWidth="2.8" strokeLinecap="round" />
+                      <circle cx="16" cy="26.5" r="2.8" fill={!isDark ? '#B4690E' : '#FFC852'} />
                     </svg>
                   </div>
                 </div>
                 <p className="text-xs-tight text-fd-muted-foreground text-center break-keep">
-                  5방향 깃털 낙하산 + 2px 대 + 골드 씨앗
+                  Option 1 · 2.8px 광학 보정 3요소 코어
                 </p>
               </div>
 
@@ -323,25 +309,16 @@ export function BrandShowcase() {
                     className="p-2 rounded-sm flex items-center justify-center transition-transform origin-center"
                     style={{ transform: `scale(${zoomLevel})` }}
                   >
-                    <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
-                      <circle cx="32" cy="18" r="15" fill={!isDark ? '#9E5A03' : '#FFC837'} opacity="0.14" />
-                      <line x1="32" y1="28" x2="32" y2="6" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="2" strokeLinecap="round" />
-                      <line x1="32" y1="28" x2="21" y2="9" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="2" strokeLinecap="round" />
-                      <line x1="32" y1="28" x2="43" y2="9" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="2" strokeLinecap="round" />
-                      <line x1="32" y1="28" x2="12" y2="16" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="2" strokeLinecap="round" />
-                      <line x1="32" y1="28" x2="52" y2="16" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="2" strokeLinecap="round" />
-                      <line x1="32" y1="28" x2="7" y2="25" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="1.75" strokeLinecap="round" />
-                      <line x1="32" y1="28" x2="57" y2="25" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="1.75" strokeLinecap="round" />
-                      <path d="M 7 25 Q 32 3 57 25" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="1.25" strokeLinecap="round" strokeDasharray="2 3" opacity="0.6" />
-                      <circle cx="32" cy="28" r="2.5" fill={!isDark ? '#9E5A03' : '#FFC837'} />
-                      <line x1="32" y1="28" x2="32" y2="47" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="2.5" strokeLinecap="round" />
-                      <path d="M 32 46 C 28.5 50, 28.5 56.5, 32 59.5 C 35.5 56.5, 35.5 50, 32 46 Z" fill={!isDark ? '#9E5A03' : '#FFC837'} />
-                      <circle cx="32" cy="52" r="1.5" fill="#FFFFFF" opacity="0.4" />
+                    <svg width="36" height="36" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                      <path d="M 14.4 20.2 A 19.2 19.2 0 0 1 49.6 20.2" stroke={!isDark ? '#161616' : '#F5F0E6'} strokeWidth="2.4" strokeLinecap="round" />
+                      <path d="M 22.4 28.2 A 11.2 11.2 0 0 1 41.6 28.2" stroke={!isDark ? '#161616' : '#F5F0E6'} strokeWidth="1.5" strokeLinecap="round" opacity={!isDark ? 0.52 : 0.48} />
+                      <line x1="32" y1="15.4" x2="32" y2="47.4" stroke={!isDark ? '#161616' : '#F5F0E6'} strokeWidth="2.4" strokeLinecap="round" />
+                      <circle cx="32" cy="53" r="3.8" fill={!isDark ? '#B4690E' : '#FFC852'} />
                     </svg>
                   </div>
                 </div>
                 <p className="text-xs-tight text-fd-muted-foreground text-center break-keep">
-                  7방향 깃털 + 미세 골드 오라
+                  내부 에코 아크 (36px 이하 자동 생략)
                 </p>
               </div>
 
@@ -358,25 +335,16 @@ export function BrandShowcase() {
                     className="p-2 rounded-sm flex items-center justify-center transition-transform origin-center"
                     style={{ transform: `scale(${zoomLevel})` }}
                   >
-                    <svg width="36" height="36" viewBox="0 0 120 120" fill="none">
-                      <circle cx="60" cy="34" r="28" fill={!isDark ? '#9E5A03' : '#FFC837'} opacity="0.12" />
-                      <line x1="60" y1="52" x2="60" y2="12" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="2.2" strokeLinecap="round" />
-                      <line x1="60" y1="52" x2="39" y2="18" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="2" strokeLinecap="round" />
-                      <line x1="60" y1="52" x2="81" y2="18" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="2" strokeLinecap="round" />
-                      <line x1="60" y1="52" x2="22" y2="31" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="2" strokeLinecap="round" />
-                      <line x1="60" y1="52" x2="98" y2="31" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="2" strokeLinecap="round" />
-                      <line x1="60" y1="52" x2="13" y2="48" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="1.8" strokeLinecap="round" />
-                      <line x1="60" y1="52" x2="107" y2="48" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="1.8" strokeLinecap="round" />
-                      <path d="M 13 48 Q 60 8 107 48" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="1.5" strokeLinecap="round" strokeDasharray="2.5 3.5" opacity="0.55" />
-                      <circle cx="60" cy="52" r="3.5" fill={!isDark ? '#9E5A03' : '#FFC837'} />
-                      <line x1="60" y1="52" x2="60" y2="87" stroke={!isDark ? '#161616' : '#F7EEEC'} strokeWidth="2.5" strokeLinecap="round" />
-                      <path d="M 60 86 C 53.5 93, 53.5 106, 60 112 C 66.5 106, 66.5 93, 60 86 Z" fill={!isDark ? '#9E5A03' : '#FFC837'} />
-                      <circle cx="60" cy="98" r="3" fill="#FFFFFF" opacity="0.35" />
+                    <svg width="36" height="36" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                      <path d="M 27 38 A 36 36 0 0 1 93 38" stroke={!isDark ? '#161616' : '#F5F0E6'} strokeWidth="3.6" strokeLinecap="round" />
+                      <path d="M 42 53 A 21 21 0 0 1 78 53" stroke={!isDark ? '#161616' : '#F5F0E6'} strokeWidth="2.4" strokeLinecap="round" opacity={!isDark ? 0.52 : 0.48} />
+                      <line x1="60" y1="29" x2="60" y2="89" stroke={!isDark ? '#161616' : '#F5F0E6'} strokeWidth="3.6" strokeLinecap="round" />
+                      <circle cx="60" cy="99.5" r="6.75" fill={!isDark ? '#B4690E' : '#FFC852'} />
                     </svg>
                   </div>
                 </div>
                 <p className="text-xs-tight text-fd-muted-foreground text-center break-keep">
-                  스튜디오 공식 마스터 홀씨 엠블럼
+                  THE SINGLE SEED / PARASOL 정본 마스터
                 </p>
               </div>
             </div>

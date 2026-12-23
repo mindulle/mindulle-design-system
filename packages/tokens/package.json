@@ -13,6 +13,7 @@
       "types": "./dist/index.d.ts"
     },
     "./css": "./dist/variables.css",
+    "./figma": "./dist/figma-variables.json",
     "./tokens/*": "./tokens/*"
   },
   "files": [
