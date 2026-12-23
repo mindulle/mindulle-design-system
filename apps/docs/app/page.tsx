@@ -165,12 +165,12 @@ export default function HomePage() {
             id="law-01-heading"
             className="font-cinematic font-normal text-3xl sm:text-[44px] leading-[1.14] tracking-tight m-0 mb-6 break-keep text-fd-foreground"
           >
-            획은 <em className="italic">2px</em>이다, 뼈가 얇아서
+            선은 <em className="italic">2px</em>, 그보다 얇으면 사라진다
           </h2>
           <p className="text-[16px] leading-[1.75] text-fd-foreground max-w-[44ch] m-0 mb-4 break-keep text-left [hyphens:none]">
             <strong className="font-semibold">1px는 사라진다.</strong> 밝기 60%의 노트북에서
-            사라지고, 검토용 덱에 들어가며 한 번 더 사라진다. 3px는 우리가 고르지 않은 목소리로
-            말한다.
+            사라지고, 검토용 덱에 들어가며 한 번 더 사라진다. 3px부터는 선이 정보보다 먼저
+            튀어나온다.
           </p>
           <div className="text-sm-tight leading-[1.8] text-text-secondary max-w-[46ch] break-keep text-left [hyphens:none] space-y-3">
             <p className="m-0">
