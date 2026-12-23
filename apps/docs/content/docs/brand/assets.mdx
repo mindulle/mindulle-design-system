@@ -5,20 +5,21 @@ icon: Image
 archetype: foundation
 ---
 
-공식 자산은 저장소의 `packages/brand-assets/`에 버전 관리됩니다. 가능한 경우 SVG 원본을 사용하고, 화면·인쇄에 맞는 테마와 최소 크기를 선택합니다. 임의로 다시 그리거나 추적한 파일은 공식 자산이 아닙니다.
+공식 자산의 정본은 `mindulle/mindulle-brand`(`assets/svg/`)이며, MDS 배포판은 `apps/docs/public/brand-assets/` 및 `packages/brand-assets/`로 동기화됩니다. <strong>ED. 05 (<code>v0.2.0</code>)</strong>부터 모든 마크와 파비콘은 <strong>Option 1 (<code>THE SINGLE SEED / PARASOL</code>)</strong>과 <strong>Option 2 (<code>OPEN DIAL</code>)</strong> 정본 기하로 통일되었습니다. 임의로 다시 그리거나 추적한 파일은 공식 자산이 아닙니다.
 
 <BrandAssetsGallery />
 
 ## 자산 선택표
 
-| 필요한 것        | 공식 경로                                       | 권장 사용                            |
-| ---------------- | ----------------------------------------------- | ------------------------------------ |
-| 마스터 인장      | `01_master_seal/dark/`, `01_master_seal/light/` | 공식 문서, 계약서, 인증, 포털 헤더   |
-| 가로 락업        | `02_lockups/horizontal/`                        | 웹 헤더, README, 프레젠테이션        |
-| 세로 락업        | `02_lockups/vertical/`                          | 모바일 스플래시, 패키지, 표지        |
-| Sonagi 제품 BI   | `03_product_bi/`                                | 제품 소개, 도구 선택 화면, 제품 문서 |
-| 파비콘·소셜 카드 | `04_touchpoints/`                               | 웹 브라우저, OG 카드, 소셜 채널      |
-| 인쇄 템플릿      | `05_physical/`                                  | 명함, 스티커, 실물 굿즈              |
+| 필요한 것                  | 공식 정본 경로 (`mindulle-brand` / `@mindulle/tokens`) | 권장 사용                                                    |
+| -------------------------- | ------------------------------------------------------ | ------------------------------------------------------------ |
+| 마스터 인장 (Open Dial)    | `assets/svg/brand/seals/master-seal-light.svg`         | 공식 문서, 계약서, 인증, 포털 헤더 (Option 1 + Option 2)     |
+| 마스터 심볼 (Single Seed)  | `assets/svg/brand/mindulle-symbol-master.svg`          | 앱 런처, 헤더 마크(18–20px), 스탬프 (Option 1)               |
+| 가로 / 세로 락업           | `assets/svg/brand/mindulle-lockup-*.svg`               | 웹 헤더, README, 프레젠테이션, 모바일 스플래시               |
+| 반응형·고정 파비콘         | `assets/svg/favicons/favicon-{responsive,32,16}.svg`   | 브라우저 탭, 다크/라이트 자동 대응, 북마크 바                |
+| Sonagi 제품 BI             | `03_product_bi/`                                       | Tier 3 제품 소개, 도구 선택 화면, 개발 도구 문서             |
+| Figma Variables JSON (293) | `packages/tokens/dist/figma-variables.json`            | `Sonagi Design System V3` → `Mindulle Design System Core Kit` |
+| 인쇄 템플릿                | `05_physical/`                                         | 명함, 스티커, 실물 굿즈                                      |
 
 ## 최소 크기와 안전 여백
 
@@ -35,8 +36,17 @@ archetype: foundation
 3. 인쇄는 3mm 도련 안쪽에 배치하고, 로고 안전 여백은 재단선 밖으로 확장하지 않습니다.
 4. RGB 화면용 파일을 인쇄용으로 임의 변환하지 말고, 제공된 PDF/SVG 또는 인쇄 템플릿을 사용합니다.
 
+## Figma Core Kit 변수 동기화 (Option B — Lightweight Master Kit)
+
+`@mindulle/tokens` 빌드 파이프라인은 293개 전체 `--mds-*` 토큰을 결정론적 W3C DTCG + Figma Variables 포맷으로 내보냅니다.
+
+- **빌드 산출물 경로**: `packages/tokens/dist/figma-variables.json` (`import '@mindulle/tokens/figma'`)
+- **웹 다운로드**: [`figma-variables.json`](/brand-assets/figma-variables.json)
+- **포함 컬렉션 (6종)**: `Primitives`, `Semantic (Light / Dark)`, `Space`, `Breakpoints`, `Component (Light / Dark)`, `Surfaces (Editorial Light / Editorial Dark)`
+- **동기화 대상**: 기존 `Sonagi Design System V3` 파일의 변수를 경량 마스터 킷인 <strong><code>Mindulle Design System Core Kit</code></strong>로 일관되게 동기화할 때 이 파일을 단일 기준으로 사용합니다.
+
 ## 다운로드와 버전 고정
 
-공개 배포물에는 `@mindulle/brand-assets`의 버전과 사용한 파일 경로를 기록합니다. 최신 패키지는 [`mindulle-brand-kit-v0.1.0.zip`](/brand-assets/mindulle-brand-kit-v0.1.0.zip)에서 확인할 수 있으며, 파일이 업데이트되면 기존 배포물과 섞지 않고 버전을 고정합니다.
+공개 배포물에는 `ED. 05 (v0.2.0)` 기준 정본 파일 경로를 기록합니다. 최신 정본 벡터는 갤러리에서 개별 SVG로 복사·다운로드할 수 있으며, 아카이브 묶음은 [`mindulle-brand-kit-v0.1.0.zip`](/brand-assets/mindulle-brand-kit-v0.1.0.zip)에서 확인할 수 있습니다. 파일이 업데이트되면 기존 배포물과 섞지 않고 버전을 고정합니다.
 
 > 자산을 내려받았다고 상표 사용권이 자동으로 부여되는 것은 아닙니다. 상업·공동 브랜딩은 [Commercial Usage Rules](./commercial-usage)의 승인 절차를 따릅니다.

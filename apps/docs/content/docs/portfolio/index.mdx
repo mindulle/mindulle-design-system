@@ -19,7 +19,8 @@ Mindulle Design System(MDS)은 시네마틱한 브랜드 서사와 개발자가 
 | 토큰         | 원시값과 컴포넌트 의미가 섞임           | W3C **Primitives → Semantics 2-Tier**          | 테마 변경과 추적이 가능한 토큰 계층     |
 | 타이포그래피 | 영문과 한글 디스플레이의 광학 균형 부족 | Cormorant Garamond + Noto Serif KR / Maru Buri | 한국어 시네마틱 디스플레이 스택         |
 | 아이콘       | 제품·문서·Figma 이름이 분리됨           | 24×24 Icon Wrapper와 manifest                  | 일관된 광학 부피와 참조 규칙            |
-| 브랜드       | 그래픽 요소가 장식에 머묾               | Sail Arc · Seed Orbit · Axis Frame             | 흐름·도착·구조를 전달하는 모티프 시스템 |
+| 브랜드       | 심볼·파비콘·인장 기하가 표면마다 분산됨 | **Option 1 (`THE SINGLE SEED / PARASOL`) + Option 2 (`OPEN DIAL`)** | 전 표면 단일 기하와 4-Surface 역할 분리 |
+| 설치·모션    | 쇼룸 무대에 제품 UI 크롬과 게임 발광 혼입 | **파빌리온 80/20 원칙**과 3막 갤러리 설치 (`0%` 무대 크롬)          | `atelier.sonagi.space` 라이브 설치 완성 |
 
 </div>
 
@@ -59,38 +60,48 @@ Primitive values ──alias──> Semantic roles ──consume──> UI compo
 
 ## 3. 구현 사례
 
-### 3.1 Figma → Code → Docs SSOT
+### 3.1 Figma Core Kit → Code → Docs SSOT (`ED. 05 · v0.2.0`)
 
-Figma는 시각 규격과 컴포넌트 상태의 기준이고, `@mindulle/tokens`는 코드가 소비하는 토큰 계층이며, 공식 문서 포털(`design.sonagi.space`)은 외부 사용자가 확인하는 공개 계약입니다.
+Figma(`Mindulle Design System Core Kit`)는 시각 규격과 컴포넌트 상태의 기준이고, `@mindulle/tokens`는 CSS 변수(`--mds-*`)와 결정론적 Figma Variables JSON(`packages/tokens/dist/figma-variables.json`, 293 tokens · 6 collections)을 생성하는 토큰 계층이며, 공식 문서 포털(`design.sonagi.space`)은 외부 사용자가 확인하는 공개 계약입니다.
 
 ```text
-System SSOT
-  ├─ 293 design tokens (--mds-*) / 22 UI components / 9 core icons
-  ├─ local text styles / 24×24 icon wrapper
-  └─ brand motif system
+System SSOT (MDS ED. 05 · v0.2.0)
+  ├─ 293 design tokens (--mds-*) + figma-variables.json (6 collections)
+  ├─ 22 UI components (Plates 01–22) / 9 core icons
+  └─ Option 1 (THE SINGLE SEED / PARASOL) + Option 2 (OPEN DIAL)
           │
-          ├── @mindulle/tokens → @mindulle/ui / @mindulle/icons
+          ├── @mindulle/tokens → @mindulle/ui / @mindulle/icons / Figma Core Kit
           │
-          └── design.sonagi.space → public contract + interactive specimens
+          └── 4-Surface Ecosystem
+                ├─ design.sonagi.space  (Product UI / Specimen & Token System)
+                ├─ blog.sonagi.space    (Editorial Web Broadsheet)
+                ├─ check.sonagi.space   (Zero-AI Utilitarian Workbench)
+                └─ atelier.sonagi.space (3-Act Pure Digital Gallery Installation)
 ```
 
 ### 3.2 Icon Wrapper
 
 24×24 마스터 래퍼는 아이콘 자체를 다시 그리는 도구가 아니라, 패딩·광학 부피·상태 표현을 고정하는 경계입니다. `Mds*Icon` 표준 네이밍과 매니페스트를 통해 Figma와 코드(@mindulle/icons) 간 명명 일관성을 유지합니다.
 
-### 3.3 Graphic Motif System
+### 3.3 Live Showcase: `atelier.sonagi.space` 3-Act Digital Gallery Installation
 
-- **Sail Arc**는 시선을 다음 장면으로 운반합니다.
-- **Seed Orbit**는 작은 시작과 완료 지점을 표시합니다.
-- **Axis Frame**은 구조와 신뢰를 고정합니다.
+브랜드 정체성(Option 1 `THE SINGLE SEED / PARASOL`)이 제품 UI 밖의 공간에서 어떻게 살아 움직이는지 검증하는 실전 무대가 <a href="https://atelier.sonagi.space"><strong><code>atelier.sonagi.space</code></strong></a>입니다.
 
-세 모티프는 [Brand Identity Board](https://www.figma.com/design/AEoW19jmlUh3rFgzhhV1vH/Mindulle-Design-System-v0.1.0?node-id=429-3223)와 [그래픽 모티프 가이드](../foundations/motifs)에 연결됩니다.
+- **Act I — Sonagi Parasol**: Option 1의 열린 돔 아크가 소나기를 받아내는 파라솔 조형으로 전개됩니다.
+- **Act II — Wind Flip**: 사용자의 스크롤·포인터 입력축(`lerp`)에 반응해 파라솔이 바람을 타고 뒤집히며 85% 텐션(`cubic-bezier(0.16, 1, 0.3, 1)`)과 `60ms` 스태거로 전환됩니다.
+- **Act III — 14° Crescent / Montgolfier Balloon**: 뒤집힌 캐노피가 `14°` 초승달 호와 몽골피에 열기구 실루엣으로 비상하며 민들레 홀씨의 확산 서사를 완성합니다.
+- **0% Stage Utility Clutter**: 무대 위에는 상태 배지·KPI 박스·대시보드 툴팁 같은 제품 UI 크롬을 단 하나도 올리지 않고, 파빌리온 80/20 원칙(모션·GLSL 80% + 입력 제어·최소 인덱스 20%)을 지킵니다.
+
+### 3.4 Graphic Motif System
+
+- <strong>Option 1 (<code>THE SINGLE SEED / PARASOL</code>)</strong>과 <strong>Option 2 (<code>OPEN DIAL</code>)</strong>가 전 표면의 마스터 기하를 고정합니다.
+- **Sail Arc · Seed Orbit · Axis Frame** 및 보태니컬 목판 삼연작(Sprout · Clock · Pappus)은 [그래픽 모티프 가이드](../foundations/motifs)와 [Brand Assets](../brand/assets)에 연결됩니다.
 
 ## 4. 결과와 공개 계약
 
-- **22종 UI 컴포넌트**, **9종 코어 아이콘**, **293개 디자인 토큰**을 정적 문서 포털로 배포합니다.
-- 브랜드 자산·상업 사용 규칙을 별도 공개 가이드로 분리합니다.
-- Figma 보드, 토큰 변수, React 컴포넌트, 인터랙티브 스페시멘이 서로를 참조합니다.
+- **22종 UI 컴포넌트**, **9종 코어 아이콘**, **293개 디자인 토큰**과 결정론적 **Figma Variables JSON**을 정적 문서 포털로 배포합니다.
+- 4-Surface 역할 분리(`design`, `blog`, `check`, `atelier`)와 4대 매체 시각·모션 문법 경계를 [Rules](/rules)와 [Errata](/errata)에 명문화했습니다.
+- Figma Core Kit, 토큰 변수, React 컴포넌트, 인터랙티브 스페시멘이 서로를 참조합니다.
 - 공개 사용자는 설치·토큰·브랜드·상업 사용 페이지를 한 경로에서 확인할 수 있습니다.
 
 다음 페이지의 [Public Visual QA](./visual-qa)에서 브레이크포인트·테마·접근성 기준과 검증 결과를 확인하세요.
@@ -102,6 +113,7 @@ System SSOT
 - [그래픽 모티프](../foundations/motifs)
 - [아이코노그래피](../foundations/iconography)
 - [에디토리얼 정오표 (/errata)](/errata)
-- [아틀리에 쇼룸 (atelier.sonagi.space)](https://atelier.sonagi.space)
+- [아틀리에 3막 설치 (atelier.sonagi.space)](https://atelier.sonagi.space)
 - [민들레 정원 블로그 (blog.sonagi.space)](https://blog.sonagi.space)
+- [팩트체크 워크벤치 (check.sonagi.space)](https://check.sonagi.space)
 - [코드 플레이그라운드 (code.sonagi.space)](https://code.sonagi.space)

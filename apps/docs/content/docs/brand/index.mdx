@@ -8,7 +8,7 @@ archetype: guide
 > **겨울 끝, 민들레. 도구는 단단하게, 일상은 자유롭게.**  
 > (At Winter's End, Dandelion.)
 
-본 문서는 민들레 스튜디오(Mindulle Atelier)와 민들레 정원(Mindulle Garden)의 **시각 정체성 헌법, 보이스 앤 톤앤매너, 신문 지면 조판, 광학 심볼 규격, 실물 인쇄 공학**을 단일 정본으로 통합한 최고 브랜드 가이드북(Master Brand Book v0.1.0)입니다.
+본 문서는 민들레 스튜디오(Mindulle Atelier)와 민들레 정원(Mindulle Garden)의 **시각 정체성 헌법, Option 1(THE SINGLE SEED / PARASOL) + Option 2(OPEN DIAL) 심볼·인장 규격, 4-Surface 역할 분리, 4대 매체 문법, 신문 지면 조판 및 실물 인쇄 공학**을 단일 정본으로 통합한 최고 브랜드 가이드북(Master Brand Book ED. 05 · v0.2.0)입니다.
 
 <BrandShowcase />
 
@@ -57,20 +57,36 @@ archetype: guide
 
 ---
 
-## Chapter 04. 마스터 심볼 & 광학 크기 규격 (Optical Sizing Matrix)
+## Chapter 04. 마스터 심볼 & 인장 규격 (Option 1 + Option 2)
+
+### 4.1. Option 1 — `THE SINGLE SEED / PARASOL` 마스터 심볼
+
+ED. 05(`v0.2.0`)에서 민들레와 소나기의 이중 은유를 단 4개의 기하 요소로 통합했습니다. 위에서 바라보면 <strong>소나기 파라솔(Sonagi Parasol)</strong>의 열린 돔이고, 바람에 띄우면 <strong>민들레 홀씨(Mindulle Pappus)</strong>의 낙하산과 씨앗입니다.
+
+1. **Outer Open Dome Arc**: 열린 파라솔·갓의 외곽 아크 (`stroke-linecap: round`).
+2. **Inner Hairline Echo Arc**: 캐노피 안쪽을 반향하는 얇은 동심 에코 아크 (`opacity 0.52 / 0.48`, `36px` 이하 파비콘에서는 자동 생략).
+3. **Architectural Vertical Stem**: 구조의 뼈대를 고정하는 정직한 `2px` 수직 줄기(`True 2px Stem`).
+4. **Burnished Amber Seed Dot**: 하단 종착점에 맺힌 단 하나의 웜 앰버 씨앗 도트(`#B4690E` / dark `#FFC852`).
+
+### 4.2. Option 2 — `OPEN DIAL` 마스터 인장
+
+공식 문서·인증·포털 헤더에 사용하는 원형 인장은 **Option 2 (`OPEN DIAL`)** 구조 안에 Option 1 마크를 안착시킵니다. 우상단 `-45°`가 열린 이중 헤어라인 링, 7개의 절제된 방사형 눈금(N, E, SE, S, SW, W, NW), 그리고 열린 틈새로 비상하는 <strong>8번째 앰버 탈출 축(Escaping Amber Axis)</strong>으로 구성됩니다.
+
+### 4.3. 광학 크기 매트릭스 (Optical Sizing Matrix)
 
 축소 시 뭉개짐(Anti-aliasing blur)을 방지하기 위해 뷰포트 크기별로 독립 작도된 전용 SVG 에셋을 사용합니다.
 
-| 크기 구분           | 픽셀 규격        | 용도 및 특징                                          |
-| :------------------ | :--------------- | :---------------------------------------------------- |
-| **극소형 파비콘**   | **16 × 16 px**   | 브라우저 탭, 모바일 북마크 (2px 중심축 + 코어 단순화) |
-| **표준 파비콘**     | **32 × 32 px**   | 고해상도 탭, 시스템 작업표시줄                        |
-| **반응형 파비콘**   | **64 × 64 px**   | 다크/라이트 미디어쿼리 내장 마스터 파비콘             |
-| **마스터 심볼**     | **120 × 120 px** | 아틀리에 공식 마스터 심볼 (헤더/인쇄용)               |
-| **가로형 락업**     | **360 × 64 px**  | 심볼(1.0D) + 디바이더(0.25D) + 워드마크(2.2D)         |
-| **신문 마스트헤드** | **800 × 180 px** | 민들레 정원 브로드시트 신문 제호 락업                 |
+| 크기 구분           | 픽셀 규격        | 용도 및 특징                                                                |
+| :------------------ | :--------------- | :-------------------------------------------------------------------------- |
+| **극소형 파비콘**   | **16 × 16 px**   | 브라우저 탭, 모바일 북마크 (Option 1 · 3요소 광학 힌팅)                     |
+| **표준 파비콘**     | **32 × 32 px**   | 고해상도 탭, 시스템 작업표시줄 (Option 1 · 2.8px 3요소 코어)                |
+| **반응형 파비콘**   | **64 × 64 px**   | 다크/라이트 미디어쿼리 내장 마스터 파비콘 (`36px` 이하 내부 에코 자동 생략) |
+| **마스터 심볼**     | **120 × 120 px** | 아틀리에 공식 마스터 심볼 (`THE SINGLE SEED`, 헤더/인쇄용)                  |
+| **마스터 인장**     | **400 × 400 px** | Option 1 + Option 2 (`OPEN DIAL`) 공식 인장                                 |
+| **가로형 락업**     | **360 × 64 px**  | 심볼(1.0D) + 수직 헤어라인 디바이더 + `MINDULLE` 세리프 워드마크            |
+| **신문 마스트헤드** | **800 × 180 px** | 민들레 정원 브로드시트 신문 제호 락업                                       |
 
-> **ASSETS · 벡터 에셋 다운로드**: 전체 SVG 원본 파일은 [Brand Assets 페이지](./assets)에서 내려받을 수 있습니다.
+> **ASSETS · 벡터 에셋 다운로드**: 전체 SVG 원본과 Figma Variables JSON(293개 토큰)은 [Brand Assets 페이지](./assets)에서 내려받을 수 있습니다.
 
 ---
 
@@ -92,19 +108,30 @@ archetype: guide
 
 ---
 
-## Chapter 07. 3-Tier 프로젝트 거버넌스 (ADR 0016)
+## Chapter 07. 4-Surface 역할 분리 & 3-Tier 거버넌스 (ADR-0016 · ADR-0018)
 
-소나기·민들레 생태계는 명확한 3단계 거버넌스를 따릅니다:
+소나기·민들레 생태계는 <strong>4개의 공개 표면(4-Surface)</strong>을 목적과 매체 문법별로 엄격히 분리해 운영합니다. 같은 2px 줄기와 웜 앰버 혈통을 공유하되, 한 표면의 문법을 다른 표면에 섞지 않습니다.
 
-1. **Tier 1 [BRAND]**: `mindulle-brand` (Discord `#mindulle-brand`) — 최상위 시각 헌법 및 벡터 에셋 SSOT
-2. **Tier 2 [MDS]**: `mindulle-design-system` — `@mindulle/tokens`, `@mindulle/ui`, 컴포넌트 엔지니어링 기지
-3. **Tier 3 [APPS]**: [blog-sonagi-space (`blog.sonagi.space`)](https://blog.sonagi.space), [sonagi-atelier (`atelier.sonagi.space`)](https://atelier.sonagi.space), [sonagi-playgrounds (`code.sonagi.space`)](https://code.sonagi.space) — 민들레 아틀리에 실지면 운영
+| 공개 표면                                                          | 역할 및 성격                             | 주연 매체 문법 & 핵심 규율                                                                          |
+| :----------------------------------------------------------------- | :--------------------------------------- | :-------------------------------------------------------------------------------------------------- |
+| **[`design.sonagi.space`](https://design.sonagi.space)**           | **Product UI / Specimen & Token System** | 293개 W3C 디자인 토큰 · 22종 인터랙티브 도판(Plates) · `150ms` 단발 피드백 · `Quiet depth`          |
+| **[`blog.sonagi.space`](https://blog.sonagi.space)**               | **Editorial Web Broadsheet**             | 민들레 정원(Mindulle Garden) · 인쇄 신문판 65:35 그리드 · 목판화 도판 · 세리프 읽기 호흡            |
+| **[`check.sonagi.space`](https://check.sonagi.space)**             | **Zero-AI Utilitarian Workbench**        | 팩트체크 워크벤치(Fact-Check Workbench) · AI 장식 0% · 고밀도 실용 도구 UI · 무오버슈트·무발광      |
+| **[`atelier.sonagi.space`](https://atelier.sonagi.space)**         | **Pure Digital Gallery Installation**    | 3막 설치 작품(**Sonagi Parasol · Wind Flip · 14° Crescent / Montgolfier Balloon**) · 무대 유틸리티 크롬 0% · 파빌리온 80/20 입력축 제어 |
+
+> 보조 코드 실습 환경인 [`code.sonagi.space`](https://code.sonagi.space)는 `design.sonagi.space`의 Product UI 토큰 계약을 소비하는 인터랙티브 플레이그라운드입니다.
+
+3-Tier 저장소 거버넌스는 아래와 같습니다:
+
+1. **Tier 1 [BRAND]**: `mindulle-brand` — Option 1 / Option 2 최상위 시각 헌법 및 벡터 에셋 SSOT
+2. **Tier 2 [MDS]**: `mindulle-design-system` (`design.sonagi.space`) — `@mindulle/tokens` (293 tokens + Figma Variables JSON), `@mindulle/ui` (22 plates), `@mindulle/icons`
+3. **Tier 3 [APPS]**: [`atelier.sonagi.space`](https://atelier.sonagi.space), [`blog.sonagi.space`](https://blog.sonagi.space), [`check.sonagi.space`](https://check.sonagi.space), [`code.sonagi.space`](https://code.sonagi.space) — 4-Surface 실지면 운영
 
 ---
 
 ## 다음 단계 및 라이선스
 
-- **생태계 표면**: [아틀리에 쇼룸 (`atelier.sonagi.space`)](https://atelier.sonagi.space) • [민들레 정원 블로그 (`blog.sonagi.space`)](https://blog.sonagi.space) • [코드 실습 (`code.sonagi.space`)](https://code.sonagi.space)
+- **생태계 표면**: [아틀리에 설치 (`atelier.sonagi.space`)](https://atelier.sonagi.space) • [민들레 정원 (`blog.sonagi.space`)](https://blog.sonagi.space) • [팩트체크 워크벤치 (`check.sonagi.space`)](https://check.sonagi.space) • [코드 실습 (`code.sonagi.space`)](https://code.sonagi.space)
 - **자산 다운로드**: [Brand Assets](./assets)
 - **상업적 사용 규칙**: [Commercial Usage Rules](./commercial-usage)
 - **디자인 파운데이션**: [Colors](/docs/foundations/colors) • [Typography](/docs/foundations/typography) • [Motifs](/docs/foundations/motifs)

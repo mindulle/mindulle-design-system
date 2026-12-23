@@ -1,7 +1,7 @@
 # @mindulle/tokens
 
-민들레 디자인 시스템(Mindulle Design System, MDS v0.1.0)의 단일 진실 소스(SSOT) 디자인 토큰 패키지입니다. (엔진: Sonagi)
-W3C Design Tokens Community Group 규격과 CSS Custom Properties (`--mds-*`)를 제공합니다.
+민들레 디자인 시스템(Mindulle Design System, MDS ED. 05 · v0.2.0)의 단일 진실 소스(SSOT) 디자인 토큰 패키지입니다. (엔진: Sonagi)
+W3C Design Tokens Community Group 규격, CSS Custom Properties (`--mds-*`), 그리고 Figma Variables 동기화용 JSON(`@mindulle/tokens/figma`)을 제공합니다.
 
 ## 설치
 
@@ -38,6 +38,17 @@ import '@mindulle/tokens/css';
 // evidence.config.yaml 또는 app.css에서 import
 @import '@mindulle/tokens/css';
 ```
+
+### Figma Core Kit 동기화 (`figma-variables.json`)
+
+빌드 시 293개 전체 `--mds-*` 토큰과 6개 Figma Variable Collection(`Primitives`, `Semantic [Light/Dark]`, `Space`, `Breakpoints`, `Component [Light/Dark]`, `Surfaces [Editorial Light/Dark]`)이 결정론적 W3C DTCG + Figma Variables 포맷으로 `dist/figma-variables.json`에 생성됩니다.
+
+```bash
+pnpm --filter @mindulle/tokens build
+# Output: packages/tokens/dist/figma-variables.json (import via '@mindulle/tokens/figma')
+```
+
+`Sonagi Design System V3` 변수를 `Mindulle Design System Core Kit`로 이관·동기화할 때 이 단일 정본 JSON을 기준으로 사용합니다.
 
 ## 다크모드
 

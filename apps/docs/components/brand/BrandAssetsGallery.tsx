@@ -17,43 +17,53 @@ interface BrandAssetItem {
 const BRAND_ASSETS: BrandAssetItem[] = [
   {
     id: 'master-seal',
-    title: '마스터 인장 (Master Seal)',
-    subtitle: '공식 문서 · 인증 · 포털 헤더',
+    title: '마스터 인장 (Master Seal · Open Dial)',
+    subtitle: 'Option 1 + Option 2 (OPEN DIAL) · 공식 문서 · 인증 · 포털 헤더',
     minSize: '화면 64×64px / 인쇄 20×20mm 이상',
     lightSrc: '/brand-assets/master-seal-light.svg',
     darkSrc: '/brand-assets/master-seal.svg',
-    lightPath: '01_master_seal/light/master-seal-light.svg',
+    lightPath: 'assets/svg/brand/seals/master-seal-light.svg',
     darkPath: '01_master_seal/dark/master-seal.svg',
   },
   {
     id: 'master-symbol',
-    title: '마스터 심볼 (Master Symbol)',
-    subtitle: '아이콘 단독 · 앱 런처 · 스탬프',
+    title: '마스터 심볼 (THE SINGLE SEED / PARASOL)',
+    subtitle: 'Option 1 정본 · 아이콘 단독 · 앱 런처 · 스탬프',
     minSize: '화면 32×32px / 인쇄 10×10mm 이상',
     lightSrc: '/brand-assets/master-symbol-light.svg',
     darkSrc: '/brand-assets/master-symbol-dark.svg',
-    lightPath: '01_master_seal/light/master-symbol-light.svg',
+    lightPath: 'assets/svg/brand/mindulle-symbol-master.svg',
     darkPath: '01_master_seal/dark/master-symbol-dark.svg',
+  },
+  {
+    id: 'favicon-responsive',
+    title: '반응형 파비콘 (Favicon Responsive 64px)',
+    subtitle: 'Option 1 · 라이트/다크 자동 대응 · 36px 이하 에코 생략',
+    minSize: '64×64px 마스터 파비콘',
+    lightSrc: '/brand-assets/favicon-responsive.svg',
+    darkSrc: '/brand-assets/favicon-responsive.svg',
+    lightPath: 'assets/svg/favicons/favicon-responsive.svg',
+    darkPath: 'assets/svg/favicons/favicon-responsive.svg',
   },
   {
     id: 'favicon-32',
     title: '표준 파비콘 (Favicon 32px)',
-    subtitle: '브라우저 탭 · 북마크 바',
+    subtitle: 'Option 1 · 3요소 광학 보정 (2.8px)',
     minSize: '32×32px 기준',
     lightSrc: '/brand-assets/favicon-32.svg',
     darkSrc: '/brand-assets/favicon-32.svg',
-    lightPath: '04_touchpoints/favicons/favicon-32.svg',
-    darkPath: '04_touchpoints/favicons/favicon-32.svg',
+    lightPath: 'assets/svg/favicons/favicon-32.svg',
+    darkPath: 'assets/svg/favicons/favicon-32.svg',
   },
   {
     id: 'favicon-16',
     title: '극소형 파비콘 (Favicon 16px)',
-    subtitle: '고밀도 16px 힌팅 심볼',
+    subtitle: 'Option 1 · 고밀도 16px 힌팅 심볼',
     minSize: '16×16px 전용',
     lightSrc: '/brand-assets/favicon-16.svg',
     darkSrc: '/brand-assets/favicon-16.svg',
-    lightPath: '04_touchpoints/favicons/favicon-16.svg',
-    darkPath: '04_touchpoints/favicons/favicon-16.svg',
+    lightPath: 'assets/svg/favicons/favicon-16.svg',
+    darkPath: 'assets/svg/favicons/favicon-16.svg',
   },
   {
     id: 'social-card',
@@ -154,15 +164,26 @@ export function BrandAssetsGallery() {
           </button>
         </div>
 
-        <a
-          href="/brand-assets/mindulle-brand-kit-v0.1.0.zip"
-          download="mindulle-brand-kit-v0.1.0.zip"
-          className="inline-flex items-center min-h-10 gap-1.5 px-3 py-1.5 rounded-sm text-xs font-semibold border border-fd-border bg-fd-background text-fd-foreground hover:border-brand-primary transition-colors break-keep"
-        >
-          <Package size={14} className="shrink-0 text-brand-primary dark:text-brand-primary" />
-          <span>전체 브랜드 킷 (.zip)</span>
-          <Download size={12} className="shrink-0 opacity-75" />
-        </a>
+        <div className="flex flex-wrap items-center gap-2">
+          <a
+            href="/brand-assets/figma-variables.json"
+            download="mindulle-figma-variables.json"
+            className="inline-flex items-center min-h-10 gap-1.5 px-3 py-1.5 rounded-sm text-xs font-semibold border border-fd-border bg-fd-background text-fd-foreground hover:border-brand-primary transition-colors break-keep"
+          >
+            <Download size={12} className="shrink-0 text-brand-primary" />
+            <span>Figma Variables JSON (293)</span>
+          </a>
+
+          <a
+            href="/brand-assets/mindulle-brand-kit-v0.1.0.zip"
+            download="mindulle-brand-kit-v0.1.0.zip"
+            className="inline-flex items-center min-h-10 gap-1.5 px-3 py-1.5 rounded-sm text-xs font-semibold border border-fd-border bg-fd-background text-fd-foreground hover:border-brand-primary transition-colors break-keep"
+          >
+            <Package size={14} className="shrink-0 text-brand-primary dark:text-brand-primary" />
+            <span>전체 브랜드 킷 (.zip)</span>
+            <Download size={12} className="shrink-0 opacity-75" />
+          </a>
+        </div>
       </div>
 
       {/* Asset Grid */}
@@ -194,7 +215,7 @@ export function BrandAssetsGallery() {
                   className={`flex items-center justify-center ${
                     isWide || isWoodcut
                       ? 'w-full h-full'
-                      : isDark && asset.id !== 'master-seal'
+                      : isDark && asset.id !== 'master-seal' && asset.id !== 'master-symbol'
                         ? 'bg-paper p-3 rounded-sm border border-paper-line'
                         : 'w-full h-full'
                   }`}

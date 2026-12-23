@@ -56,4 +56,34 @@ describe('Token Build Output Verification', () => {
     const dtsContent = fs.readFileSync(dtsPath, 'utf-8');
     expect(dtsContent).toContain('export declare const tokens: Record<string, string>;');
   });
+
+  it('should generate a deterministic Figma Variables JSON export (figma-variables.json)', () => {
+    const figmaPath = path.join(distPath, 'figma-variables.json');
+    expect(fs.existsSync(figmaPath)).toBe(true);
+
+    const payload = JSON.parse(fs.readFileSync(figmaPath, 'utf-8'));
+    const meta = payload.$extensions['com.mindulle.figma'];
+    expect(meta.kit).toBe('Mindulle Design System Core Kit');
+    expect(meta.edition).toBe('ED. 05');
+    expect(meta.tokenCount).toBe(293);
+    expect(Object.keys(payload.tokens).length).toBe(293);
+
+    const collectionNames = payload.collections.map((c) => c.name);
+    expect(collectionNames).toEqual([
+      'Primitives',
+      'Semantic',
+      'Space',
+      'Breakpoints',
+      'Component',
+      'Surfaces',
+    ]);
+
+    const brandPrimary = payload.tokens['--mds-color-brand-primary'];
+    expect(brandPrimary.$type).toBe('color');
+    expect(brandPrimary.$value).toBe('#9e5a03');
+    expect(brandPrimary.$extensions['com.mindulle.figma'].modes).toEqual({
+      Light: '#9e5a03',
+      Dark: '#ffc837',
+    });
+  });
 });

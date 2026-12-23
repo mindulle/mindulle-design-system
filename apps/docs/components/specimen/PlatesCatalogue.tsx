@@ -554,7 +554,7 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
               </a>
             </>
           }
-          actions={<span className="font-mono text-xs-tight text-text-muted">ED. 04</span>}
+          actions={<span className="font-mono text-xs-tight text-text-muted">ED. 05</span>}
         />
       </div>
     ),
@@ -758,8 +758,8 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
     slug: 'mindulle-logo',
     name: 'MindulleLogo',
     category: 'Brand',
-    title: '2px 단일 획 브랜드 심볼',
-    meta: 'MindulleLogo · size · withBackground',
+    title: 'Option 1 · THE SINGLE SEED / PARASOL 심볼',
+    meta: 'MindulleLogo · 2px stem · size · withBackground',
     axes: [
       {
         key: 'size',

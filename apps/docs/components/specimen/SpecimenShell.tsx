@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { MindulleLogo } from '@mindulle/ui';
 import { NightEditionToggle } from './NightEditionToggle';
 
 export type SpecimenSection = 'specimen' | 'rules' | 'plates' | 'errata' | 'docs';
@@ -23,12 +24,13 @@ export function SpecimenShell({ active = 'specimen', children }: SpecimenShellPr
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-[56px] pt-6 sm:pt-[34px]">
         {/* Top strip: magazine issue line, left aligned */}
         <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[var(--color-fd-border)] pb-[11px]">
-          <Link href="/" className="inline-flex items-baseline gap-3 min-h-11 sm:min-h-10 pt-2 no-underline group">
+          <Link href="/" className="inline-flex items-center gap-2.5 min-h-11 sm:min-h-10 pt-1 no-underline group">
+            <MindulleLogo size={20} aria-hidden="true" className="shrink-0 text-fd-foreground" />
             <span className="font-mono text-xs-tight tracking-wider text-[var(--mds-color-brand-primary)] font-semibold">
-              ED. 04
+              ED. 05
             </span>
             <span className="text-xs-tight tracking-wide text-[var(--mds-color-text-secondary)] group-hover:text-[var(--color-fd-foreground)] transition-colors">
-              Mindulle Specimen · v0.1.0 · Nov 2026
+              Mindulle Specimen · v0.2.0 · Dec 2026
             </span>
           </Link>
 
@@ -101,7 +103,7 @@ export function SpecimenShell({ active = 'specimen', children }: SpecimenShellPr
                 Next edition
               </h4>
               <p className="text-xs-tight leading-[1.65] text-[var(--mds-color-text-secondary)] m-0 break-keep">
-                Edition 05 — 폼, 검증, 그리고 빨간 별표의 비용.
+                Edition 06 — 폼, 검증, 그리고 빨간 별표의 비용.
               </p>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-xs-tight">
                 <Link
@@ -115,7 +117,7 @@ export function SpecimenShell({ active = 'specimen', children }: SpecimenShellPr
           </div>
 
           <div className="flex flex-wrap justify-between items-center gap-x-4 gap-y-2 font-mono text-xs-tight tracking-wider text-[var(--color-fd-muted-foreground)] pb-4">
-            <span>MINDULLE SPECIMEN — ED. 04</span>
+            <span>MINDULLE SPECIMEN — ED. 05</span>
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href="https://atelier.sonagi.space"
@@ -133,6 +135,15 @@ export function SpecimenShell({ active = 'specimen', children }: SpecimenShellPr
                 className="inline-flex items-center min-h-11 sm:min-h-10 text-fd-muted-foreground hover:text-brand-primary underline underline-offset-4 transition-colors"
               >
                 blog.sonagi.space
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href="https://check.sonagi.space"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center min-h-11 sm:min-h-10 text-fd-muted-foreground hover:text-brand-primary underline underline-offset-4 transition-colors"
+              >
+                check.sonagi.space
               </a>
               <span aria-hidden="true">·</span>
               <a

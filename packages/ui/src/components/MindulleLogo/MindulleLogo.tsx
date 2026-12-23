@@ -12,8 +12,9 @@ export interface MindulleLogoProps extends React.SVGAttributes<SVGSVGElement> {
 /**
  * MindulleLogo
  *
- * 민들레 디자인 시스템(MDS v0.1.0) 공식 심볼 로고 컴포넌트.
- * 비바람을 가르는 비대칭 돛(Dynamic Wing-Sail)과 황금 씨앗(Golden Seed) 벡터 모티프.
+ * 민들레 디자인 시스템(MDS ED. 05 · v0.2.0) 공식 마스터 심볼 컴포넌트.
+ * Option 1: THE SINGLE SEED / PARASOL — 외부 오픈 돔 아크(파라솔·갓) +
+ * 내부 헤어라인 에코 아크 + 2px 수직 줄기(True 2px Stem) + 웜 앰버 씨앗 도트.
  */
 export function MindulleLogo({
   size = 32,
@@ -24,11 +25,16 @@ export function MindulleLogo({
   ...props
 }: MindulleLogoProps) {
   const isLight = theme === 'light';
-  const strokeColor = isLight ? '#1c1514' : 'currentColor';
-  const goldColor = '#ffd166';
-  const goldSub = '#f59e0b';
-  const bgColor = isLight ? '#faf8f5' : '#060911';
-  const fillOpacity = isLight ? 0.05 : 0.1;
+  const isDark = theme === 'dark';
+
+  const strokeColor = isLight ? '#161616' : isDark ? '#F5F0E6' : 'currentColor';
+  const seedColor = isLight
+    ? '#B4690E'
+    : isDark
+      ? '#FFC852'
+      : 'var(--mds-color-brand-primary, #B4690E)';
+  const echoOpacity = isDark ? 0.48 : 0.52;
+  const bgColor = isLight ? '#FBF9F5' : isDark ? '#12151D' : 'var(--mds-color-background-surface, #12151D)';
 
   return (
     <svg
@@ -37,7 +43,7 @@ export function MindulleLogo({
       width={size}
       height={size}
       fill="none"
-      className={`mds-logo ${className}`}
+      className={`mds-logo ${className}`.trim()}
       style={style}
       {...props}
     >
@@ -45,65 +51,45 @@ export function MindulleLogo({
         <rect width="24" height="24" rx="4" fill={bgColor} />
       )}
 
-      {/* 01. Seed Origin Pod (Gold Core at Base) */}
+      {/* 1. Outer Open Dome Arc (Sonagi Parasol / Mindulle Pappus Canopy) */}
       <path
-        d="M 11.5,17.2 C 9.6,17.5 8.6,19 9.8,21.5 C 10.6,22.2 11.6,22.4 12.4,21.8 C 13.8,19.4 13,17.6 11.5,17.2 Z"
-        fill={goldColor}
-        stroke={goldSub}
-        strokeWidth="1.0"
+        d="M 5.4 7.6 A 7.2 7.2 0 0 1 18.6 7.6"
+        stroke={strokeColor}
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        data-part="canopy-outer"
       />
-      <circle cx="11.5" cy="19.4" r="0.65" fill="#ffffff" />
 
-      {/* 02. The Main Mast (True 2px Stem - Crisp curving mast) */}
+      {/* 2. Nested Inner Hairline Echo Arc */}
       <path
-        d="M 11.5,17.2 C 12.6,12.8 13.8,8.2 13.5,3.6"
+        d="M 8.4 10.6 A 4.2 4.2 0 0 1 15.6 10.6"
+        stroke={strokeColor}
+        strokeWidth="1.15"
+        strokeLinecap="round"
+        opacity={echoOpacity}
+        data-part="canopy-echo"
+      />
+
+      {/* 3. Architectural Vertical Stem (True 2px Stem) */}
+      <line
+        x1="12"
+        y1="6"
+        x2="12"
+        y2="17.2"
         stroke={strokeColor}
         strokeWidth="2"
         strokeLinecap="round"
+        data-part="stem"
       />
 
-      {/* 03. Primary Main Sail (Sweeping aerodynamic wing) */}
-      <path
-        d="M 12.2,14.6 C 8.2,13.2 4.6,11.2 3.6,7.6 C 6.2,7.4 9.2,8 13.2,8.4 Z"
-        stroke={strokeColor}
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-        strokeLinecap="round"
-        fill={strokeColor}
-        fillOpacity={fillOpacity}
+      {/* 4. Burnished Amber Seed Dot */}
+      <circle
+        cx="12"
+        cy="20.1"
+        r="1.45"
+        fill={seedColor}
+        data-part="seed"
       />
-      {/* Sail Internal Gold Tension Spine */}
-      <path
-        d="M 11.4,13.6 C 8.6,12.3 6.6,11 5.2,8.6"
-        stroke={goldColor}
-        strokeWidth="1.4"
-        strokeLinecap="round"
-      />
-
-      {/* 04. Top Jib Sail (Secondary upper aerodynamic feather) */}
-      <path
-        d="M 13,8 C 9.8,6.6 7.8,5.2 7.2,3.2 C 9.2,3.1 11.2,3.6 13.4,4.2 Z"
-        stroke={strokeColor}
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-        strokeLinecap="round"
-        fill={strokeColor}
-        fillOpacity={fillOpacity}
-      />
-
-      {/* 05. Leading Whispering Breeze Line (Dash) */}
-      <path
-        d="M 13.5,3.6 C 16.8,5.2 19.2,8.4 20.4,13"
-        stroke={goldColor}
-        strokeWidth="1.25"
-        strokeLinecap="round"
-        strokeDasharray="2 1.5"
-        opacity="0.85"
-      />
-
-      {/* Apex Lift Core */}
-      <circle cx="13.5" cy="3.6" r="1.4" fill={goldColor} />
-      <circle cx="13.1" cy="3.2" r="0.5" fill="#ffffff" />
     </svg>
   );
 }

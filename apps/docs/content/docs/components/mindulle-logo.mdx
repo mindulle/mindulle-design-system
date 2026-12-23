@@ -1,12 +1,12 @@
 ---
 title: MindulleLogo
-description: 민들레 디자인 시스템(MDS v0.1.0) 공식 마스터 벡터 심볼
+description: 민들레 디자인 시스템(MDS ED. 05 · v0.2.0) 공식 Option 1 마스터 벡터 심볼
 icon: Flame
 archetype: component
 ---
 
-비바람을 가르는 비대칭 돛(Dynamic Wing-Sail)과 황금 씨앗(Golden Seed) 모티프를 담은 공식 SVG 컴포넌트입니다.
-24×24 마스터 그리드 기반의 **True 2px Stem(최소 2px 기둥 두께)** 및 **4px Weathered Radius(마모된 모듈러 곡률)** 헌법을 수호하여, 16px 파비콘부터 22~24px 헤더 내비게이션, 대형 전시 쇼룸까지 선명한 벡터 가독성을 보장합니다.
+소나기 파라솔(Sonagi Parasol)과 민들레 홀씨(Mindulle Pappus)의 이중 은유를 단 4개의 기하 요소로 응축한 **Option 1 (`THE SINGLE SEED / PARASOL`)** 공식 SVG 컴포넌트입니다.
+24×24 마스터 그리드 기반의 <strong>True 2px Stem(정직한 2px 수직 줄기)</strong>과 **4px Weathered Radius** 헌법을 수호하여, 16px 파비콘부터 18–20px 마스트헤드 마크, 대형 전시 쇼룸까지 선명한 벡터 가독성을 보장합니다.
 
 <ComponentPreview name="MindulleLogo" />
 
@@ -31,27 +31,24 @@ archetype: component
 
 ## 토큰
 
-- 주 획: `currentColor` (테마 텍스트 색 상속)
-- 골드 씨앗·스팟: `#ffd166` / `#f59e0b` (아트워크 내부 고정, 감사 예외)
+- 주 획(아크·줄기): `currentColor` (`auto`), `#161616` (`light`), `#F5F0E6` (`dark`)
+- 웜 앰버 씨앗 도트: `var(--mds-color-brand-primary, #B4690E)` (`auto`), `#B4690E` (`light`), `#FFC852` (`dark`)
 - 배경 박스 곡률: `4px` (`withBackground`)
 
 ## 사용 규칙
 
-- 최소 `16px`(파비콘)에서 획이 유지되도록 `size`를 임의로 줄이지 않습니다.
+- 최소 `16px`(파비콘)에서 획이 유지되도록 `size`를 임의로 줄이지 않습니다. 헤더 마스트헤드 표준은 `18–20px`입니다.
 - `withBackground`는 어두운 배경·소셜 카드 등 심볼 대비가 부족한 지면에서만 켭니다.
 - **쓰지 않는 경우**: 제품·도구 문맥(Tier 3)에는 `SonagiLogo`를 씁니다.
 
-## 조형 요소 구조 (Visual Anatomy)
+## 조형 요소 구조 (Option 1 · THE SINGLE SEED Anatomy)
 
-| 구성 요소                 | 기하학적 의미 및 스펙                                  | 적용 토큰/색상                                                            |
-| :------------------------ | :----------------------------------------------------- | :------------------------------------------------------------------------ |
-| **01. Golden Seed Pod**   | 대지에 뿌리내린 자아와 생명력의 기원 (하단 씨앗 본체)  | `#FFC837` (Gold Core), `#9E5A03` (Light Stroke) / `#FFC837` (Dark Stroke) |
-| **02. The Main Mast**     | 비바람에도 꺾이지 않는 당당한 줄기 (**True 2px Stem**) | `currentColor` / `#1c1514` (2px Solid Line)                               |
-| **03. Dynamic Wing-Sail** | 봄바람을 안고 비상하는 비대칭 공기역학적 주 돛         | `fill-opacity="0.1"`, 1.8px Modular Curve                                 |
-| **04. Tension Spine**     | 돛 날개 내부의 탄성을 지탱하는 황금 장력선             | `#ffd166` (1.4px Spine Arc)                                               |
-| **05. Top Jib Sail**      | 상공의 제트기류를 포착하는 보조 상단 깃털 돛           | 1.5px Aerodynamic Feather                                                 |
-| **06. Whispering Breeze** | 미래와 타자를 향해 뻗어나가는 은은한 바람결            | `#ffd166` (1.25px Dashed Breeze)                                          |
-| **07. Apex Lift Core**    | 도약과 자유를 상징하는 돛대 최정점의 황금빛 섬광       | `#ffd166` Core & `#ffffff` Glint                                          |
+| 구성 요소                    | 기하학적 의미 및 스펙                                            | 적용 토큰/색상                                                |
+| :--------------------------- | :--------------------------------------------------------------- | :------------------------------------------------------------ |
+| **01. Outer Open Dome Arc**  | 소나기를 막고 바람을 품는 파라솔·갓 외곽 아크 (`1.75px` round)   | `currentColor` / `#161616` (light) / `#F5F0E6` (dark)         |
+| **02. Inner Hairline Echo**  | 캐노피 내부를 반향하는 얇은 동심 에코 아크 (`1.15px`, `0.52`)    | `currentColor` (`opacity: 0.52 / 0.48`)                       |
+| **03. Vertical Stem (2px)**  | 비바람에도 흔들리지 않는 수직 기둥 (**True 2px Stem**)           | `currentColor` (`strokeWidth="2"`, `strokeLinecap="round"`)   |
+| **04. Amber Seed Dot**       | 대지와 비상을 잇는 하단 단 하나의 웜 앰버 씨앗 도트 (`r="1.45"`) | `var(--mds-color-brand-primary)` / `#B4690E` / `#FFC852`      |
 
 ## 하위 호환성 (Backward Compatibility)
 
@@ -60,8 +57,8 @@ archetype: component
 ```tsx
 import { MindulleLogo, SonagiLogo } from '@mindulle/ui';
 
-// 권장 (MDS v0.1.0)
-<MindulleLogo size={40} />
+// 권장 (MDS ED. 05 · v0.2.0)
+<MindulleLogo size={20} />
 
 // 레거시 호환 — Tier 3 문맥에서만
 <SonagiLogo height={28} />
@@ -73,4 +70,5 @@ import { MindulleLogo, SonagiLogo } from '@mindulle/ui';
 
 ## 변경 이력
 
+- **ED. 05 (`v0.2.0`)**: `mindulle-brand` 정본 Option 1 (`THE SINGLE SEED / PARASOL`) 4요소 기하로 전면 업그레이드, `theme="auto"` 시 `--mds-color-brand-primary` 토큰 연동
 - **ED. 04 (`v0.1.0`)**: 아키타입 B 순서 정규화(Preview → Props → 상태·사이즈 → 토큰 → 사용 규칙 → 조형 구조 → 접근성), `/plates` `PL. 21` 연동
