@@ -24,6 +24,7 @@
   "scripts": {
     "build": "tsup src/index.ts --format cjs,esm --dts",
     "lint": "tsc --noEmit",
+    "test": "node scripts/verify-icon-naming.mjs && node --test tests/*.test.mjs",
     "verify:naming": "node scripts/verify-icon-naming.mjs"
   }
 }

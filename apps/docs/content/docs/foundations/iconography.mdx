@@ -18,7 +18,7 @@ archetype: foundation
 | `strokeWidth` | `2` | 획 두께 (`The True 2px Law` 고정) |
 | `className` | `''` | Tailwind 유틸리티 클래스 주입 |
 
-### Core 9 네이밍 manifest
+### Core 25 네이밍 manifest
 
 | 토큰 (Figma 인스턴스) | 값 (정식 Code export) | 용도 (레거시 별칭) |
 | :--- | :--- | :--- |
@@ -31,6 +31,22 @@ archetype: foundation
 | `Icon / MdsMenuIcon / 2px` | `MdsMenuIcon` | 내비게이션 메뉴 (`SngMenuIcon`) |
 | `Icon / MdsSearchIcon / 2px` | `MdsSearchIcon` | 검색 (`SngSearchIcon`) |
 | `Icon / MdsUserIcon / 2px` | `MdsUserIcon` | 사용자·프로필 (`SngUserIcon`) |
+| `Icon / MdsCheckCircleIcon / 2px` | `MdsCheckCircleIcon` | 성공 상태·확인 완료 |
+| `Icon / MdsAlertTriangleIcon / 2px` | `MdsAlertTriangleIcon` | 주의·경고 |
+| `Icon / MdsXCircleIcon / 2px` | `MdsXCircleIcon` | 오류·실패·취소 상태 |
+| `Icon / MdsInfoIcon / 2px` | `MdsInfoIcon` | 안내·도움말·세부 정보 |
+| `Icon / MdsLayersIcon / 2px` | `MdsLayersIcon` | 레이어·계층 구조·캔버스 스택 |
+| `Icon / MdsImageIcon / 2px` | `MdsImageIcon` | 이미지·그래픽 자산·미디어 |
+| `Icon / MdsShapesIcon / 2px` | `MdsShapesIcon` | 도형·벡터 프리미티브 |
+| `Icon / MdsPaletteIcon / 2px` | `MdsPaletteIcon` | 색상 팔레트·테마·컬러 토큰 |
+| `Icon / MdsBookmarkIcon / 2px` | `MdsBookmarkIcon` | 북마크·즐겨찾기·항목 저장 |
+| `Icon / MdsLinkIcon / 2px` | `MdsLinkIcon` | 링크 연결·URL 참조 |
+| `Icon / MdsFilterIcon / 2px` | `MdsFilterIcon` | 필터링·조건 정렬 |
+| `Icon / MdsCopyIcon / 2px` | `MdsCopyIcon` | 복사·클립보드 복제 |
+| `Icon / MdsTrashIcon / 2px` | `MdsTrashIcon` | 삭제·휴지통 |
+| `Icon / MdsDownloadIcon / 2px` | `MdsDownloadIcon` | 다운로드·내보내기 |
+| `Icon / MdsUploadIcon / 2px` | `MdsUploadIcon` | 업로드·가져오기 |
+| `Icon / MdsExternalLinkIcon / 2px` | `MdsExternalLinkIcon` | 외부 링크·새 탭에서 열기 |
 
 정본 매니페스트는 `packages/icons/icon-manifest.json`이며, `pnpm --filter @mindulle/icons verify:naming`으로 3개 표면 정합성을 검증합니다.
 
