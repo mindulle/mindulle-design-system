@@ -3,6 +3,14 @@ import { SpecimenShell } from '@/components/specimen/SpecimenShell';
 
 const DECISIONS = [
   {
+    id: '0020',
+    date: '2026-12',
+    title: 'MDS v0.3 Experiential — 2-Pill IA · DAY/NIGHT 키라인 도면 · 85% 텐션 모션 문법',
+    status: 'ACCEPTED',
+    summary:
+      'design.sonagi.space를 ED. 06 체험형 표본집으로 개편하고 상단 IA를 Specimen ↔ Docs 2-필 토글과 DAY(#FBF9F5)·NIGHT(#111318 / #F4F2EC / #EAB308 키라인 그리드) 1클릭 전환으로 압축했다. 4×2 인터랙티브 벤토 8계, /docs 라이브 컴포넌트·파운데이션 시각 색인, 404 홀씨 정원을 추가하고 2px 주 선·1px 헤어라인·4px 곡률·6px 베이스라인·#9e5a03/#EAB308 앰버 규격을 토큰과 문서에 통일했다.',
+  },
+  {
     id: '0019',
     date: '2026-12',
     title: 'Atelier 3막 디지털 갤러리 설치 확정 및 Figma Core Kit 변수 JSON 정본화',
@@ -39,8 +47,7 @@ const DECISIONS = [
     date: '2026-10',
     title: '민들레 디자인 시스템(MDS) 리브랜딩',
     status: 'ACCEPTED',
-    summary:
-      '브랜드 접두어를 --sng-에서 --mds-로 이관하되 하위 호환 alias를 유지한다.',
+    summary: '브랜드 접두어를 --sng-에서 --mds-로 이관하되 하위 호환 alias를 유지한다.',
   },
   {
     id: '0010',
@@ -89,7 +96,7 @@ export default function ErrataPage() {
     <SpecimenShell active="errata">
       <section className="py-10 border-b border-[var(--color-fd-border)] text-left">
         <div className="font-mono text-xs-tight tracking-display uppercase text-[var(--mds-color-brand-primary)] mb-4">
-          Edition 05 — Errata &amp; Decisions
+          Edition 06 — Errata &amp; Decisions
         </div>
         <h1 className="font-cinematic font-normal text-4xl sm:text-[56px] leading-[1.02] tracking-tight m-0 mb-4">
           Errata <em className="italic text-[var(--mds-color-brand-primary)]">Ledger</em>

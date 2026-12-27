@@ -40,13 +40,13 @@ const ESSAYS = [
     title: '주간판과 야간판은 색을 반전하지 않고 역할을 매핑한다',
     lead: '단순한 CSS invert는 종이의 따뜻함과 야간판의 대비를 동시에 망가뜨린다. W3C DTCG 2-Tier 토큰이 유일한 해법이다.',
     paragraphs: [
-      '주간판(Day edition)은 웜 스톤 종이(#fbfbfa) 위에서 잉크(#18181b)와 앰버 골드(#9e5a03)로 인쇄된다. 야간판(Night edition)은 회색돌(#12151d) 위에서 민들레 골드(#ffc837)로 발광한다.',
+      '주간판(Day edition)은 웜 페이퍼(#FBF9F5) 위에서 잉크(#161616)와 앰버(#9e5a03)로 인쇄된다. 야간판(Night edition)은 키라인 캔버스(#111318) 위에서 크리스프 잉크(#F4F2EC)와 앰버(#EAB308)로 발광한다.',
       '모든 컴포넌트는 hex 값을 직접 알지 못한다. 오직 --mds-color-background-base와 --mds-color-brand-primary 같은 의미 역할만 참조한다.',
     ],
     specs: [
-      { k: 'Day base', v: '#fbfbfa / #18181b' },
-      { k: 'Night base', v: '#12151d / #f1f5f9' },
-      { k: 'Brand (Day/Night)', v: '#9e5a03 / #ffc837' },
+      { k: 'Day base', v: '#FBF9F5 / #161616' },
+      { k: 'Night base', v: '#111318 / #F4F2EC' },
+      { k: 'Amber (Day/Night)', v: '#9e5a03 / #EAB308' },
       { k: 'Contrast floor', v: 'WCAG AA (>= 4.5:1)' },
     ],
   },
@@ -136,7 +136,7 @@ export default function RulesPage() {
     <SpecimenShell active="rules">
       <section className="py-10 border-b border-[var(--color-fd-border)] text-left">
         <div className="font-mono text-xs-tight tracking-display uppercase text-[var(--mds-color-brand-primary)] mb-4">
-          Edition 05 — Rules &amp; Essays
+          Edition 06 — Rules &amp; Essays
         </div>
         <h1 className="font-cinematic font-normal text-4xl sm:text-[56px] leading-[1.02] tracking-tight m-0 mb-4">
           The Rules, <em className="italic text-[var(--mds-color-brand-primary)]">Argued</em>
@@ -210,7 +210,7 @@ export default function RulesPage() {
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6">
           <div>
             <div className="font-mono text-xs-tight tracking-label uppercase text-brand-primary mb-2">
-              4-Medium Visual &amp; Motion Grammar · ED. 05
+              4-Medium Visual &amp; Motion Grammar · ED. 06
             </div>
             <h2
               id="four-medium-heading"

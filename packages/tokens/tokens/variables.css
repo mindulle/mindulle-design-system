@@ -15,14 +15,14 @@
   --mds-primitive-neutral-500: #71717a;
   --mds-primitive-neutral-600: #52525b;
   --mds-primitive-neutral-900: #18181b;
-  --mds-primitive-slate-100: #f1f5f9;
-  --mds-primitive-slate-400: #94a3b8;
-  --mds-primitive-slate-500: #64748b;
-  --mds-primitive-night-700: #2c3547;
-  --mds-primitive-night-800: #242b3b;
-  --mds-primitive-night-850: #1f2635;
-  --mds-primitive-night-900: #1b202c;
-  --mds-primitive-night-950: #12151d;
+  --mds-primitive-slate-100: #f4f2ec;
+  --mds-primitive-slate-400: #c9c5bb;
+  --mds-primitive-slate-500: #a6a198;
+  --mds-primitive-night-700: #2e3340;
+  --mds-primitive-night-800: #1e222b;
+  --mds-primitive-night-850: #1f2430;
+  --mds-primitive-night-900: #171a21;
+  --mds-primitive-night-950: #111318;
   --mds-primitive-gold-200: #ffd166;
   --mds-primitive-gold-300: #ffc837;
   --mds-primitive-gold-400: #e6b432;
@@ -261,7 +261,7 @@
   --mds-color-brand-accent-hover: var(--mds-primitive-yellow-600);
   --mds-color-brand-cyan: var(--mds-primitive-brand-cyan);
   --mds-color-brand-ink: var(--mds-primitive-gold-600);
-  --mds-color-background-base: var(--mds-primitive-neutral-50);
+  --mds-color-background-base: var(--mds-primitive-paper-50);
   --mds-color-bg-base: var(--mds-color-background-base);
   --mds-color-background-surface: var(--mds-primitive-base-white);
   --mds-color-bg-surface: var(--mds-color-background-surface);
@@ -271,12 +271,12 @@
   --mds-color-bg-hover: var(--mds-color-background-hover);
   --mds-color-background-pressed: var(--mds-primitive-neutral-200);
   --mds-color-bg-pressed: var(--mds-color-background-pressed);
-  --mds-color-text-primary: var(--mds-primitive-neutral-900);
+  --mds-color-text-primary: var(--mds-primitive-ink-900);
   --mds-color-text-secondary: var(--mds-primitive-neutral-600);
   --mds-color-text-muted: var(--mds-primitive-neutral-500);
   --mds-color-text-disabled: var(--mds-primitive-neutral-400);
   --mds-color-text-inverse: var(--mds-primitive-base-white);
-  --mds-color-border-default: var(--mds-primitive-neutral-200);
+  --mds-color-border-default: var(--mds-primitive-ink-200);
   --mds-color-border-subtle: var(--mds-primitive-neutral-100);
   --mds-color-border-strong: var(--mds-primitive-gold-700);
   --mds-color-state-info: var(--mds-primitive-azure-600);
@@ -296,12 +296,12 @@
 }
 
 [data-theme="dark"] {
-  --mds-color-brand-primary: var(--mds-primitive-gold-300);
-  --mds-color-brand-primary-hover: var(--mds-primitive-gold-400);
-  --mds-color-brand-accent: var(--mds-primitive-gold-200);
-  --mds-color-brand-accent-hover: var(--mds-primitive-gold-300);
+  --mds-color-brand-primary: var(--mds-primitive-yellow-500);
+  --mds-color-brand-primary-hover: var(--mds-primitive-yellow-600);
+  --mds-color-brand-accent: var(--mds-primitive-yellow-500);
+  --mds-color-brand-accent-hover: var(--mds-primitive-yellow-600);
   --mds-color-brand-cyan: var(--mds-primitive-brand-cyan);
-  --mds-color-brand-ink: var(--mds-primitive-gold-300);
+  --mds-color-brand-ink: var(--mds-primitive-yellow-500);
   --mds-color-background-base: var(--mds-primitive-night-950);
   --mds-color-bg-base: var(--mds-color-background-base);
   --mds-color-background-surface: var(--mds-primitive-night-900);
@@ -314,12 +314,12 @@
   --mds-color-bg-pressed: var(--mds-color-background-pressed);
   --mds-color-text-primary: var(--mds-primitive-slate-100);
   --mds-color-text-secondary: var(--mds-primitive-slate-400);
-  --mds-color-text-muted: var(--mds-primitive-slate-400);
+  --mds-color-text-muted: var(--mds-primitive-slate-500);
   --mds-color-text-disabled: var(--mds-primitive-stone-500);
   --mds-color-text-inverse: var(--mds-primitive-night-950);
   --mds-color-border-default: var(--mds-primitive-night-700);
   --mds-color-border-subtle: var(--mds-primitive-night-850);
-  --mds-color-border-strong: var(--mds-primitive-gold-300);
+  --mds-color-border-strong: var(--mds-primitive-yellow-500);
   --mds-color-state-info: var(--mds-primitive-azure-300);
   --mds-color-state-info-bg: var(--mds-primitive-azure-900);
   --mds-color-state-success: var(--mds-primitive-leaf-50);
@@ -338,12 +338,12 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --mds-color-brand-primary: var(--mds-primitive-gold-300);
-    --mds-color-brand-primary-hover: var(--mds-primitive-gold-400);
-    --mds-color-brand-accent: var(--mds-primitive-gold-200);
-    --mds-color-brand-accent-hover: var(--mds-primitive-gold-300);
+    --mds-color-brand-primary: var(--mds-primitive-yellow-500);
+    --mds-color-brand-primary-hover: var(--mds-primitive-yellow-600);
+    --mds-color-brand-accent: var(--mds-primitive-yellow-500);
+    --mds-color-brand-accent-hover: var(--mds-primitive-yellow-600);
     --mds-color-brand-cyan: var(--mds-primitive-brand-cyan);
-    --mds-color-brand-ink: var(--mds-primitive-gold-300);
+    --mds-color-brand-ink: var(--mds-primitive-yellow-500);
     --mds-color-background-base: var(--mds-primitive-night-950);
     --mds-color-bg-base: var(--mds-color-background-base);
     --mds-color-background-surface: var(--mds-primitive-night-900);
@@ -356,12 +356,12 @@
     --mds-color-bg-pressed: var(--mds-color-background-pressed);
     --mds-color-text-primary: var(--mds-primitive-slate-100);
     --mds-color-text-secondary: var(--mds-primitive-slate-400);
-    --mds-color-text-muted: var(--mds-primitive-slate-400);
+    --mds-color-text-muted: var(--mds-primitive-slate-500);
     --mds-color-text-disabled: var(--mds-primitive-stone-500);
     --mds-color-text-inverse: var(--mds-primitive-night-950);
     --mds-color-border-default: var(--mds-primitive-night-700);
     --mds-color-border-subtle: var(--mds-primitive-night-850);
-    --mds-color-border-strong: var(--mds-primitive-gold-300);
+    --mds-color-border-strong: var(--mds-primitive-yellow-500);
     --mds-color-state-info: var(--mds-primitive-azure-300);
     --mds-color-state-info-bg: var(--mds-primitive-azure-900);
     --mds-color-state-success: var(--mds-primitive-leaf-50);

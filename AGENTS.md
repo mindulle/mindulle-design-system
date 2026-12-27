@@ -15,7 +15,8 @@
 | --- | --- | --- |
 | 쇼룸 / atelier | atelier.sonagi.space | sonagi-portfolio |
 | 실험 / demo | demo.sonagi.space | sonagi-demo |
-| 코드 / code | code.sonagi.space | sonagi-playgrounds |
+| 드로우 / draw | draw.sonagi.space | sonagi-draw |
+| 워크벤치 / check | check.sonagi.space | sonagi-check |
 | 정원 / blog | blog.sonagi.space | blog-sonagi-space |
 | MDS / design | design.sonagi.space | mindulle-design-system |
 
