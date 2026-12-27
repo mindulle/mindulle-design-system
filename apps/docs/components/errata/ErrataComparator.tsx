@@ -104,7 +104,7 @@ export function ErrataComparator() {
                   <>
                     <span className="mds-errata-shadow-card">2px</span>
                     <span className="mds-errata-stage-caption">
-                      {isDo ? '2px 호선 · 그림자 0' : 'Blur · 18px · 28px'}
+                      {isDo ? '2px 주선 · 그림자 0' : 'Blur · 18px · 28px'}
                     </span>
                   </>
                 ) : null}

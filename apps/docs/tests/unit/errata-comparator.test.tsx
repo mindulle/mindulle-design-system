@@ -35,6 +35,7 @@ describe("/errata interactive Don't ↔ Do comparator", () => {
     expect(shadow.getAttribute('aria-checked')).toBe('true');
     expect(shadow.getAttribute('data-compare-state')).toBe('do');
     expect(shadow.textContent).toContain('DO · 2px Flat Depth');
+    expect(shadow.textContent).toContain('2px 주선 · 그림자 0');
 
     const emoji = container.querySelector('[data-errata-compare="emoji"]') as HTMLButtonElement;
     fireEvent.click(emoji);
