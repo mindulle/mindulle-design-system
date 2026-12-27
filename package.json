@@ -12,6 +12,7 @@
     "build:fix": "python3 scripts/fix-build.py",
     "test": "turbo run test",
     "lint": "turbo run lint",
+    "typecheck": "turbo run lint",
     "prepare": "husky",
     "tokens:sync": "python3 scripts/fix-tokens.py",
     "blog:refactor": "python3 scripts/refactor_blog_ui.py",

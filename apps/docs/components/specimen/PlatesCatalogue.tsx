@@ -554,7 +554,7 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
               </a>
             </>
           }
-          actions={<span className="font-mono text-xs-tight text-text-muted">ED. 05</span>}
+          actions={<span className="font-mono text-xs-tight text-text-muted">ED. 06</span>}
         />
       </div>
     ),

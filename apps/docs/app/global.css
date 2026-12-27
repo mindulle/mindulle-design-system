@@ -38,16 +38,32 @@
   --color-badge-border-hairline: var(--mds-component-badge-border-hairline);
   --color-badge-text-hairline: var(--mds-component-badge-text-hairline);
   --color-badge-bg-info: var(--mds-component-badge-bg-info);
-  --color-badge-border-info: color-mix(in srgb, var(--mds-component-badge-border-info) 24%, transparent);
+  --color-badge-border-info: color-mix(
+    in srgb,
+    var(--mds-component-badge-border-info) 24%,
+    transparent
+  );
   --color-badge-text-info: var(--mds-component-badge-text-info);
   --color-badge-bg-success: var(--mds-component-badge-bg-success);
-  --color-badge-border-success: color-mix(in srgb, var(--mds-component-badge-border-success) 24%, transparent);
+  --color-badge-border-success: color-mix(
+    in srgb,
+    var(--mds-component-badge-border-success) 24%,
+    transparent
+  );
   --color-badge-text-success: var(--mds-component-badge-text-success);
   --color-badge-bg-warning: var(--mds-component-badge-bg-warning);
-  --color-badge-border-warning: color-mix(in srgb, var(--mds-component-badge-border-warning) 24%, transparent);
+  --color-badge-border-warning: color-mix(
+    in srgb,
+    var(--mds-component-badge-border-warning) 24%,
+    transparent
+  );
   --color-badge-text-warning: var(--mds-component-badge-text-warning);
   --color-badge-bg-danger: var(--mds-component-badge-bg-danger);
-  --color-badge-border-danger: color-mix(in srgb, var(--mds-component-badge-border-danger) 24%, transparent);
+  --color-badge-border-danger: color-mix(
+    in srgb,
+    var(--mds-component-badge-border-danger) 24%,
+    transparent
+  );
   --color-badge-text-danger: var(--mds-component-badge-text-danger);
   --text-badge-sm: 12px;
   --text-badge-sm--line-height: 16px;
@@ -77,6 +93,15 @@
   --color-ink-muted: #57534e;
   --color-ink-on-dark: #f1f5f9;
   --color-paper-line-dark: #d6cec4;
+  /* MDS v0.3 Experiential — DAY/NIGHT canonical palette */
+  --color-day-paper: #fbf9f5;
+  --color-day-amber: #9e5a03;
+  --color-night-canvas: #111318;
+  --color-night-ink: #f4f2ec;
+  --color-night-amber: #eab308;
+  --color-night-surface: #171a21;
+  --color-night-line: #2e3340;
+  --container-page: 1320px;
   --tracking-tight: var(--mds-letter-spacing-tight);
   --tracking-wide: var(--mds-letter-spacing-wide);
   --tracking-wider: var(--mds-letter-spacing-wider);
@@ -126,26 +151,38 @@
 }
 
 .dark {
-  --color-fd-background: #12151d;
-  --color-fd-foreground: #f1f5f9;
-  --color-fd-primary: #ffc837;
-  --color-fd-primary-foreground: #12151d;
-  --color-fd-muted: #1b202c;
-  --color-fd-muted-foreground: #94a3b8;
-  --color-fd-border: #2c3547;
-  --color-fd-card: #1b202c;
-  --color-fd-card-foreground: #f1f5f9;
-  --color-fd-secondary: #1b202c;
-  --color-fd-secondary-foreground: #f1f5f9;
-  --color-fd-accent: #242b3b;
-  --color-fd-accent-foreground: #f1f5f9;
+  --color-fd-background: #111318;
+  --color-fd-foreground: #f4f2ec;
+  --color-fd-primary: #eab308;
+  --color-fd-primary-foreground: #111318;
+  --color-fd-muted: #171a21;
+  --color-fd-muted-foreground: #c9c5bb;
+  --color-fd-border: #2e3340;
+  --color-fd-card: #171a21;
+  --color-fd-card-foreground: #f4f2ec;
+  --color-fd-secondary: #1a1d24;
+  --color-fd-secondary-foreground: #f4f2ec;
+  --color-fd-accent: #1e222b;
+  --color-fd-accent-foreground: #f4f2ec;
 
-  /* Synchronize MDS tokens with Fumadocs dark mode class */
-  --mds-color-text-primary: #f1f5f9;
-  --mds-color-background-base: #12151d;
-  --mds-color-background-surface: #1b202c;
-  --mds-color-background-elevated: #242b3b;
-  --mds-color-border-default: #2c3547;
+  /* NIGHT mode keyline blueprint: #111318 canvas, #F4F2EC ink, #EAB308 amber */
+  --mds-color-text-primary: #f4f2ec;
+  --mds-color-text-secondary: #c9c5bb;
+  --mds-color-text-muted: #a6a198;
+  --mds-color-text-inverse: #111318;
+  --mds-color-background-base: #111318;
+  --mds-color-background-surface: #171a21;
+  --mds-color-background-elevated: #1e222b;
+  --mds-color-background-hover: #1e222b;
+  --mds-color-background-pressed: #252a35;
+  --mds-color-border-default: #2e3340;
+  --mds-color-border-subtle: #1f2430;
+  --mds-color-border-strong: #eab308;
+  --mds-color-brand-primary: #eab308;
+  --mds-color-brand-primary-hover: #ca8a04;
+  --mds-color-brand-accent: #eab308;
+  --mds-color-brand-accent-hover: #ca8a04;
+  --mds-color-brand-ink: #eab308;
 }
 
 /* MDS 2px Stem & Editorial Shell styling on FumaDocs elements */
@@ -812,13 +849,374 @@ h1[data-card-title] {
   --mds-color-text-secondary: #52525b;
   --mds-color-brand-primary: #9e5a03;
   --mds-color-brand-accent: #eab308;
+  --mds-focus-ring-color: #9e5a03;
 }
 
 .dark {
-  --mds-color-text-secondary: #cbd5e1;
-  --mds-color-text-muted: #94a3b8;
-  --mds-color-brand-primary: #ffc837;
-  --mds-color-brand-accent: #ffd166;
+  --mds-color-text-secondary: #c9c5bb;
+  --mds-color-text-muted: #a6a198;
+  --mds-color-brand-primary: #eab308;
+  --mds-color-brand-accent: #eab308;
+  --mds-focus-ring-color: #eab308;
+}
+
+/* ==========================================================================
+   MDS v0.3 Experiential — Topbar 2-Pill IA, DAY/NIGHT Toggle, Blueprint, Motion
+   ========================================================================== */
+.mds-focus-ring:focus-visible {
+  outline: 3px solid var(--mds-focus-ring-color);
+  outline-offset: 2px;
+}
+
+/* Day/Night segmented toggle */
+.mds-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 2px solid var(--color-fd-border);
+  border-radius: var(--mds-radius-sm, 4px);
+  background-color: var(--color-fd-background);
+}
+.mds-theme-toggle__option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--mds-radius-sm, 4px);
+  background-color: transparent;
+  color: var(--color-fd-muted-foreground);
+  font-family: var(--mds-font-mono, monospace);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition:
+    background-color 180ms var(--mds-ease-tension),
+    color 180ms var(--mds-ease-tension);
+}
+.mds-theme-toggle__option:hover {
+  color: var(--color-fd-foreground);
+}
+.mds-theme-toggle__option.is-active {
+  background-color: var(--mds-color-brand-primary);
+  color: var(--mds-color-text-inverse);
+}
+.dark .mds-theme-toggle__option.is-active {
+  color: #111318;
+}
+@media (max-width: 767px) {
+  .mds-theme-toggle__option {
+    min-height: 44px;
+    padding: 0 8px;
+  }
+}
+
+/* Specimen ↔ Docs sliding pill toggle */
+.mds-pill-toggle {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  padding: 3px;
+  border: 2px solid var(--color-fd-border);
+  border-radius: var(--mds-radius-sm, 4px);
+  background-color: var(--color-fd-muted);
+}
+.mds-pill-toggle__indicator {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: var(--mds-radius-sm, 4px);
+  background-color: var(--mds-color-brand-primary);
+  transform: translateX(0%);
+  transition: transform 280ms cubic-bezier(0.15, 0.85, 0.25, 1);
+  pointer-events: none;
+}
+.mds-pill-toggle__indicator--docs {
+  transform: translateX(100%);
+}
+.mds-pill-toggle__link {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  min-width: 86px;
+  padding: 0 14px;
+  border-radius: var(--mds-radius-sm, 4px);
+  font-family: var(--mds-font-mono, monospace);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-fd-muted-foreground);
+  transition: color 180ms var(--mds-ease-tension);
+}
+.mds-pill-toggle__link.is-active {
+  color: var(--mds-color-text-inverse);
+}
+.dark .mds-pill-toggle__link.is-active {
+  color: #111318;
+}
+.mds-pill-toggle__link:hover {
+  color: var(--color-fd-foreground);
+}
+.mds-pill-toggle__link.is-active:hover {
+  color: var(--mds-color-text-inverse);
+}
+.dark .mds-pill-toggle__link.is-active:hover {
+  color: #111318;
+}
+@media (max-width: 767px) {
+  .mds-pill-toggle__link {
+    min-height: 44px;
+    min-width: 78px;
+    padding: 0 10px;
+  }
+}
+
+/* Docs layout (#nd-subnav): center the 2-pill toggle on desktop */
+#nd-subnav > div {
+  position: relative;
+}
+#nd-subnav [data-topbar-pill-toggle] {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+/* The notebook layout passes nav.children into both the topbar and the
+   sidebar header; keep a single canonical pill in the topbar only. */
+#nd-sidebar [data-topbar-pill-toggle],
+aside.fd-sidebar [data-topbar-pill-toggle],
+#nd-sidebar div:has(> [data-topbar-pill-toggle]) {
+  display: none;
+}
+@media (max-width: 767px) {
+  #nd-subnav [data-topbar-pill-toggle] {
+    position: static;
+    transform: none;
+  }
+  #nd-subnav > div {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+}
+
+/* NIGHT keyline blueprint grid (24px) */
+.dark .mds-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(234, 179, 8, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(234, 179, 8, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.mds-night-surface {
+  background-color: #111318;
+  color: #f4f2ec;
+  border-color: #eab308;
+  background-image:
+    linear-gradient(to right, rgba(234, 179, 8, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(234, 179, 8, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* stagger step for Trim Path / label reveals */
+.mds-delay-0 {
+  --mds-delay: 0ms;
+}
+.mds-delay-60 {
+  --mds-delay: 60ms;
+}
+.mds-delay-120 {
+  --mds-delay: 120ms;
+}
+
+/* 01 Laws — SVG Trim Path dimension lines + staggered labels */
+.mds-trim-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 280ms cubic-bezier(0.15, 0.85, 0.25, 1);
+  transition-delay: var(--mds-delay, 0ms);
+}
+.group:hover .mds-trim-path,
+.group:focus-within .mds-trim-path,
+.mds-trim-path.is-drawn {
+  stroke-dashoffset: 0;
+}
+.mds-law-label {
+  opacity: 0.38;
+  transition: opacity 180ms cubic-bezier(0.15, 0.85, 0.25, 1);
+  transition-delay: var(--mds-delay, 0ms);
+}
+.group:hover .mds-law-label,
+.group:focus-within .mds-law-label,
+.mds-law-label.is-lit {
+  opacity: 1;
+}
+
+/* 03 Type — 6px baseline grid reveal */
+.mds-baseline-grid {
+  opacity: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(158, 90, 3, 0.14) 0px,
+    rgba(158, 90, 3, 0.14) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+  transition: opacity 180ms cubic-bezier(0.15, 0.85, 0.25, 1);
+}
+.dark .mds-baseline-grid {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(234, 179, 8, 0.18) 0px,
+    rgba(234, 179, 8, 0.18) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+}
+.group:hover .mds-baseline-grid,
+.group:focus-within .mds-baseline-grid,
+.mds-baseline-grid.is-revealed {
+  opacity: 1;
+}
+
+/* 04 Icons — SVG Trim Path draw-in (250ms) */
+@keyframes mds-icon-draw {
+  from {
+    stroke-dashoffset: 60;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.mds-icon-cell:hover svg :is(path, line, circle, rect, polyline, polygon),
+.mds-icon-cell:focus-visible svg :is(path, line, circle, rect, polyline, polygon),
+.mds-icon-cell.is-drawn svg :is(path, line, circle, rect, polyline, polygon) {
+  stroke-dasharray: 60;
+  animation: mds-icon-draw 250ms cubic-bezier(0.15, 0.85, 0.25, 1) both;
+}
+
+/* 05 Motion — 85% tension dot along real cubic-bezier curve (280ms) */
+@keyframes mds-dot-run {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+.mds-motion-dot {
+  offset-path: path('M 18 86 C 72 86 118 14 246 14');
+  offset-rotate: 0deg;
+  offset-distance: 0%;
+}
+.mds-motion-dot--run {
+  animation: mds-dot-run 280ms cubic-bezier(0.15, 0.85, 0.25, 1) forwards;
+}
+.mds-motion-dot--linear {
+  animation-timing-function: linear;
+}
+.mds-motion-ghost {
+  offset-path: path('M 18 86 C 72 86 118 14 246 14');
+  offset-rotate: 0deg;
+  offset-distance: 0%;
+}
+.mds-motion-ghost--run {
+  animation: mds-dot-run 280ms linear forwards;
+}
+
+/* 07 Errata — anti-pattern shadow + red X snap to flat 2px card */
+.mds-errata-card {
+  transition:
+    box-shadow 280ms cubic-bezier(0.15, 0.85, 0.25, 1),
+    transform 280ms cubic-bezier(0.15, 0.85, 0.25, 1),
+    border-color 180ms cubic-bezier(0.15, 0.85, 0.25, 1);
+}
+.mds-errata-card[data-corrected='false'] {
+  box-shadow: 0 18px 28px rgba(17, 19, 24, 0.38);
+  border-color: var(--mds-color-state-danger);
+}
+.mds-errata-card[data-corrected='true'] {
+  box-shadow: none;
+  border-color: var(--mds-color-border-default);
+}
+.mds-errata-cross {
+  transition:
+    opacity 180ms cubic-bezier(0.15, 0.85, 0.25, 1),
+    transform 280ms cubic-bezier(0.15, 0.85, 0.25, 1);
+}
+.mds-errata-card[data-corrected='true'] .mds-errata-cross {
+  opacity: 0;
+  transform: scale(0.7) rotate(-8deg);
+}
+
+/* 404 — THE SINGLE SEED drifting along a dotted wind curve */
+@keyframes mds-seed-drift {
+  0% {
+    offset-distance: 4%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 96%;
+    opacity: 0;
+  }
+}
+.mds-seed-drift {
+  offset-path: path('M 20 190 C 150 40 310 250 470 110 C 560 30 660 70 760 128');
+  offset-rotate: auto;
+  animation: mds-seed-drift 9s linear infinite;
+  animation-delay: var(--seed-delay, 0s);
+}
+.mds-seed-drift--gust {
+  animation-duration: 3.4s;
+}
+.mds-seed-drift--static {
+  animation: none;
+  offset-distance: var(--seed-distance, 45%);
+  opacity: 0.9;
+}
+
+/* Reduced motion: settled state or opacity-only feedback */
+@media (prefers-reduced-motion: reduce) {
+  .mds-trim-path {
+    stroke-dashoffset: 0;
+  }
+  .mds-law-label,
+  .mds-baseline-grid {
+    transition: opacity 120ms linear;
+  }
+  .mds-icon-cell:hover svg :is(path, line, circle, rect, polyline, polygon),
+  .mds-icon-cell:focus-visible svg :is(path, line, circle, rect, polyline, polygon),
+  .mds-icon-cell.is-drawn svg :is(path, line, circle, rect, polyline, polygon) {
+    animation: none;
+    stroke-dasharray: none;
+  }
+  .mds-motion-dot--run,
+  .mds-motion-ghost--run {
+    animation: none;
+    offset-distance: 100%;
+  }
+  .mds-errata-card {
+    transition: opacity 120ms linear;
+  }
+  .mds-seed-drift {
+    animation: none;
+    offset-distance: var(--seed-distance, 45%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

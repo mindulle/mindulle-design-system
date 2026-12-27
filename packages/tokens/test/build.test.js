@@ -83,7 +83,7 @@ describe('Token Build Output Verification', () => {
     expect(brandPrimary.$value).toBe('#9e5a03');
     expect(brandPrimary.$extensions['com.mindulle.figma'].modes).toEqual({
       Light: '#9e5a03',
-      Dark: '#ffc837',
+      Dark: '#eab308',
     });
   });
 });

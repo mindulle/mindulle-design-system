@@ -873,9 +873,9 @@
           "cssVariable": "--mds-primitive-night-700",
           "resolvedType": "COLOR",
           "dtcgType": "color",
-          "rawValue": "#2c3547",
+          "rawValue": "#2e3340",
           "valuesByMode": {
-            "Default": "#2c3547"
+            "Default": "#2e3340"
           }
         },
         {
@@ -883,9 +883,9 @@
           "cssVariable": "--mds-primitive-night-800",
           "resolvedType": "COLOR",
           "dtcgType": "color",
-          "rawValue": "#242b3b",
+          "rawValue": "#1e222b",
           "valuesByMode": {
-            "Default": "#242b3b"
+            "Default": "#1e222b"
           }
         },
         {
@@ -893,9 +893,9 @@
           "cssVariable": "--mds-primitive-night-850",
           "resolvedType": "COLOR",
           "dtcgType": "color",
-          "rawValue": "#1f2635",
+          "rawValue": "#1f2430",
           "valuesByMode": {
-            "Default": "#1f2635"
+            "Default": "#1f2430"
           }
         },
         {
@@ -903,9 +903,9 @@
           "cssVariable": "--mds-primitive-night-900",
           "resolvedType": "COLOR",
           "dtcgType": "color",
-          "rawValue": "#1b202c",
+          "rawValue": "#171a21",
           "valuesByMode": {
-            "Default": "#1b202c"
+            "Default": "#171a21"
           }
         },
         {
@@ -913,9 +913,9 @@
           "cssVariable": "--mds-primitive-night-950",
           "resolvedType": "COLOR",
           "dtcgType": "color",
-          "rawValue": "#12151d",
+          "rawValue": "#111318",
           "valuesByMode": {
-            "Default": "#12151d"
+            "Default": "#111318"
           }
         },
         {
@@ -943,9 +943,9 @@
           "cssVariable": "--mds-primitive-slate-100",
           "resolvedType": "COLOR",
           "dtcgType": "color",
-          "rawValue": "#f1f5f9",
+          "rawValue": "#f4f2ec",
           "valuesByMode": {
-            "Default": "#f1f5f9"
+            "Default": "#f4f2ec"
           }
         },
         {
@@ -953,9 +953,9 @@
           "cssVariable": "--mds-primitive-slate-400",
           "resolvedType": "COLOR",
           "dtcgType": "color",
-          "rawValue": "#94a3b8",
+          "rawValue": "#c9c5bb",
           "valuesByMode": {
-            "Default": "#94a3b8"
+            "Default": "#c9c5bb"
           }
         },
         {
@@ -963,9 +963,9 @@
           "cssVariable": "--mds-primitive-slate-500",
           "resolvedType": "COLOR",
           "dtcgType": "color",
-          "rawValue": "#64748b",
+          "rawValue": "#a6a198",
           "valuesByMode": {
-            "Default": "#64748b"
+            "Default": "#a6a198"
           }
         },
         {
@@ -1322,10 +1322,10 @@
           "cssVariable": "--mds-color-background-base",
           "resolvedType": "COLOR",
           "dtcgType": "color",
-          "rawValue": "var(--mds-primitive-neutral-50)",
+          "rawValue": "var(--mds-primitive-paper-50)",
           "valuesByMode": {
-            "Light": "#fbfbfa",
-            "Dark": "#12151d"
+            "Light": "#FBF9F5",
+            "Dark": "#111318"
           }
         },
         {
@@ -1336,7 +1336,7 @@
           "rawValue": "var(--mds-primitive-base-white)",
           "valuesByMode": {
             "Light": "#ffffff",
-            "Dark": "#242b3b"
+            "Dark": "#1e222b"
           }
         },
         {
@@ -1347,7 +1347,7 @@
           "rawValue": "var(--mds-primitive-neutral-100)",
           "valuesByMode": {
             "Light": "#f4f4f5",
-            "Dark": "#242b3b"
+            "Dark": "#1e222b"
           }
         },
         {
@@ -1358,7 +1358,7 @@
           "rawValue": "var(--mds-primitive-neutral-200)",
           "valuesByMode": {
             "Light": "#e4e4e7",
-            "Dark": "#2c3547"
+            "Dark": "#2e3340"
           }
         },
         {
@@ -1369,7 +1369,7 @@
           "rawValue": "var(--mds-primitive-base-white)",
           "valuesByMode": {
             "Light": "#ffffff",
-            "Dark": "#1b202c"
+            "Dark": "#171a21"
           }
         },
         {
@@ -1377,10 +1377,10 @@
           "cssVariable": "--mds-color-border-default",
           "resolvedType": "COLOR",
           "dtcgType": "color",
-          "rawValue": "var(--mds-primitive-neutral-200)",
+          "rawValue": "var(--mds-primitive-ink-200)",
           "valuesByMode": {
-            "Light": "#e4e4e7",
-            "Dark": "#2c3547"
+            "Light": "#D6D3CD",
+            "Dark": "#2e3340"
           }
         },
         {
@@ -1391,7 +1391,7 @@
           "rawValue": "var(--mds-primitive-gold-700)",
           "valuesByMode": {
             "Light": "#9e5a03",
-            "Dark": "#ffc837"
+            "Dark": "#eab308"
           }
         },
         {
@@ -1402,7 +1402,7 @@
           "rawValue": "var(--mds-primitive-neutral-100)",
           "valuesByMode": {
             "Light": "#f4f4f5",
-            "Dark": "#1f2635"
+            "Dark": "#1f2430"
           }
         },
         {
@@ -1413,7 +1413,7 @@
           "rawValue": "var(--mds-primitive-yellow-500)",
           "valuesByMode": {
             "Light": "#eab308",
-            "Dark": "#ffd166"
+            "Dark": "#eab308"
           }
         },
         {
@@ -1424,7 +1424,7 @@
           "rawValue": "var(--mds-primitive-yellow-600)",
           "valuesByMode": {
             "Light": "#ca8a04",
-            "Dark": "#ffc837"
+            "Dark": "#ca8a04"
           }
         },
         {
@@ -1446,7 +1446,7 @@
           "rawValue": "var(--mds-primitive-gold-600)",
           "valuesByMode": {
             "Light": "#b86a04",
-            "Dark": "#ffc837"
+            "Dark": "#eab308"
           }
         },
         {
@@ -1457,7 +1457,7 @@
           "rawValue": "var(--mds-primitive-gold-700)",
           "valuesByMode": {
             "Light": "#9e5a03",
-            "Dark": "#ffc837"
+            "Dark": "#eab308"
           }
         },
         {
@@ -1468,7 +1468,7 @@
           "rawValue": "var(--mds-primitive-gold-800)",
           "valuesByMode": {
             "Light": "#824902",
-            "Dark": "#e6b432"
+            "Dark": "#ca8a04"
           }
         },
         {
@@ -1600,7 +1600,7 @@
           "rawValue": "var(--mds-primitive-base-white)",
           "valuesByMode": {
             "Light": "#ffffff",
-            "Dark": "#12151d"
+            "Dark": "#111318"
           }
         },
         {
@@ -1611,7 +1611,7 @@
           "rawValue": "var(--mds-primitive-neutral-500)",
           "valuesByMode": {
             "Light": "#71717a",
-            "Dark": "#94a3b8"
+            "Dark": "#c9c5bb"
           }
         },
         {
@@ -1619,10 +1619,10 @@
           "cssVariable": "--mds-color-text-primary",
           "resolvedType": "COLOR",
           "dtcgType": "color",
-          "rawValue": "var(--mds-primitive-neutral-900)",
+          "rawValue": "var(--mds-primitive-ink-900)",
           "valuesByMode": {
-            "Light": "#18181b",
-            "Dark": "#f1f5f9"
+            "Light": "#161616",
+            "Dark": "#f4f2ec"
           }
         },
         {
@@ -1633,7 +1633,7 @@
           "rawValue": "var(--mds-primitive-neutral-600)",
           "valuesByMode": {
             "Light": "#52525b",
-            "Dark": "#94a3b8"
+            "Dark": "#c9c5bb"
           }
         },
         {
@@ -2836,7 +2836,7 @@
           "rawValue": "var(--mds-color-background-surface)",
           "valuesByMode": {
             "Light": "#ffffff",
-            "Dark": "#1b202c"
+            "Dark": "#171a21"
           }
         },
         {
@@ -2879,8 +2879,8 @@
           "dtcgType": "color",
           "rawValue": "var(--mds-color-border-default)",
           "valuesByMode": {
-            "Light": "#e4e4e7",
-            "Dark": "#2c3547"
+            "Light": "#D6D3CD",
+            "Dark": "#2e3340"
           }
         },
         {
@@ -2901,8 +2901,8 @@
           "dtcgType": "color",
           "rawValue": "var(--mds-color-border-default)",
           "valuesByMode": {
-            "Light": "#e4e4e7",
-            "Dark": "#2c3547"
+            "Light": "#D6D3CD",
+            "Dark": "#2e3340"
           }
         },
         {
@@ -2945,8 +2945,8 @@
           "dtcgType": "color",
           "rawValue": "var(--mds-color-text-primary)",
           "valuesByMode": {
-            "Light": "#18181b",
-            "Dark": "#f1f5f9"
+            "Light": "#161616",
+            "Dark": "#f4f2ec"
           }
         },
         {
@@ -2968,7 +2968,7 @@
           "rawValue": "var(--mds-color-text-secondary)",
           "valuesByMode": {
             "Light": "#52525b",
-            "Dark": "#94a3b8"
+            "Dark": "#c9c5bb"
           }
         },
         {
@@ -3001,7 +3001,7 @@
           "rawValue": "var(--mds-color-brand-primary)",
           "valuesByMode": {
             "Light": "#9e5a03",
-            "Dark": "#ffc837"
+            "Dark": "#eab308"
           }
         },
         {
@@ -3012,7 +3012,7 @@
           "rawValue": "var(--mds-color-brand-primary-hover)",
           "valuesByMode": {
             "Light": "#824902",
-            "Dark": "#e6b432"
+            "Dark": "#ca8a04"
           }
         },
         {
@@ -3023,7 +3023,7 @@
           "rawValue": "var(--mds-color-background-surface)",
           "valuesByMode": {
             "Light": "#ffffff",
-            "Dark": "#1b202c"
+            "Dark": "#171a21"
           }
         },
         {
@@ -3033,8 +3033,8 @@
           "dtcgType": "color",
           "rawValue": "var(--mds-color-border-default)",
           "valuesByMode": {
-            "Light": "#e4e4e7",
-            "Dark": "#2c3547"
+            "Light": "#D6D3CD",
+            "Dark": "#2e3340"
           }
         },
         {
@@ -3045,7 +3045,7 @@
           "rawValue": "var(--mds-color-text-inverse)",
           "valuesByMode": {
             "Light": "#ffffff",
-            "Dark": "#12151d"
+            "Dark": "#111318"
           }
         },
         {
@@ -3055,8 +3055,8 @@
           "dtcgType": "color",
           "rawValue": "var(--mds-color-text-primary)",
           "valuesByMode": {
-            "Light": "#18181b",
-            "Dark": "#f1f5f9"
+            "Light": "#161616",
+            "Dark": "#f4f2ec"
           }
         },
         {
@@ -3067,7 +3067,7 @@
           "rawValue": "var(--mds-color-background-surface)",
           "valuesByMode": {
             "Light": "#ffffff",
-            "Dark": "#1b202c"
+            "Dark": "#171a21"
           }
         },
         {
@@ -3077,8 +3077,8 @@
           "dtcgType": "color",
           "rawValue": "var(--mds-color-border-default)",
           "valuesByMode": {
-            "Light": "#e4e4e7",
-            "Dark": "#2c3547"
+            "Light": "#D6D3CD",
+            "Dark": "#2e3340"
           }
         },
         {
@@ -3089,7 +3089,7 @@
           "rawValue": "var(--mds-color-brand-primary)",
           "valuesByMode": {
             "Light": "#9e5a03",
-            "Dark": "#ffc837"
+            "Dark": "#eab308"
           }
         },
         {
@@ -3100,7 +3100,7 @@
           "rawValue": "var(--mds-color-background-surface)",
           "valuesByMode": {
             "Light": "#ffffff",
-            "Dark": "#1b202c"
+            "Dark": "#171a21"
           }
         },
         {
@@ -3110,8 +3110,8 @@
           "dtcgType": "color",
           "rawValue": "var(--mds-color-border-default)",
           "valuesByMode": {
-            "Light": "#e4e4e7",
-            "Dark": "#2c3547"
+            "Light": "#D6D3CD",
+            "Dark": "#2e3340"
           }
         },
         {
@@ -3122,7 +3122,7 @@
           "rawValue": "var(--mds-color-brand-primary)",
           "valuesByMode": {
             "Light": "#9e5a03",
-            "Dark": "#ffc837"
+            "Dark": "#eab308"
           }
         }
       ]
@@ -3434,7 +3434,7 @@
     },
     "--mds-color-background-base": {
       "$type": "color",
-      "$value": "#fbfbfa",
+      "$value": "#FBF9F5",
       "$extensions": {
         "com.mindulle.figma": {
           "collection": "Semantic",
@@ -3442,8 +3442,8 @@
           "resolvedType": "COLOR",
           "cssVariable": "--mds-color-background-base",
           "modes": {
-            "Light": "#fbfbfa",
-            "Dark": "#12151d"
+            "Light": "#FBF9F5",
+            "Dark": "#111318"
           }
         }
       }
@@ -3459,7 +3459,7 @@
           "cssVariable": "--mds-color-background-elevated",
           "modes": {
             "Light": "#ffffff",
-            "Dark": "#242b3b"
+            "Dark": "#1e222b"
           }
         }
       }
@@ -3475,7 +3475,7 @@
           "cssVariable": "--mds-color-background-hover",
           "modes": {
             "Light": "#f4f4f5",
-            "Dark": "#242b3b"
+            "Dark": "#1e222b"
           }
         }
       }
@@ -3491,7 +3491,7 @@
           "cssVariable": "--mds-color-background-pressed",
           "modes": {
             "Light": "#e4e4e7",
-            "Dark": "#2c3547"
+            "Dark": "#2e3340"
           }
         }
       }
@@ -3507,14 +3507,14 @@
           "cssVariable": "--mds-color-background-surface",
           "modes": {
             "Light": "#ffffff",
-            "Dark": "#1b202c"
+            "Dark": "#171a21"
           }
         }
       }
     },
     "--mds-color-border-default": {
       "$type": "color",
-      "$value": "#e4e4e7",
+      "$value": "#D6D3CD",
       "$extensions": {
         "com.mindulle.figma": {
           "collection": "Semantic",
@@ -3522,8 +3522,8 @@
           "resolvedType": "COLOR",
           "cssVariable": "--mds-color-border-default",
           "modes": {
-            "Light": "#e4e4e7",
-            "Dark": "#2c3547"
+            "Light": "#D6D3CD",
+            "Dark": "#2e3340"
           }
         }
       }
@@ -3539,7 +3539,7 @@
           "cssVariable": "--mds-color-border-strong",
           "modes": {
             "Light": "#9e5a03",
-            "Dark": "#ffc837"
+            "Dark": "#eab308"
           }
         }
       }
@@ -3555,7 +3555,7 @@
           "cssVariable": "--mds-color-border-subtle",
           "modes": {
             "Light": "#f4f4f5",
-            "Dark": "#1f2635"
+            "Dark": "#1f2430"
           }
         }
       }
@@ -3568,11 +3568,7 @@
           "collection": "Semantic",
           "name": "color/brand/accent",
           "resolvedType": "COLOR",
-          "cssVariable": "--mds-color-brand-accent",
-          "modes": {
-            "Light": "#eab308",
-            "Dark": "#ffd166"
-          }
+          "cssVariable": "--mds-color-brand-accent"
         }
       }
     },
@@ -3584,11 +3580,7 @@
           "collection": "Semantic",
           "name": "color/brand/accent/hover",
           "resolvedType": "COLOR",
-          "cssVariable": "--mds-color-brand-accent-hover",
-          "modes": {
-            "Light": "#ca8a04",
-            "Dark": "#ffc837"
-          }
+          "cssVariable": "--mds-color-brand-accent-hover"
         }
       }
     },
@@ -3615,7 +3607,7 @@
           "cssVariable": "--mds-color-brand-ink",
           "modes": {
             "Light": "#b86a04",
-            "Dark": "#ffc837"
+            "Dark": "#eab308"
           }
         }
       }
@@ -3631,7 +3623,7 @@
           "cssVariable": "--mds-color-brand-primary",
           "modes": {
             "Light": "#9e5a03",
-            "Dark": "#ffc837"
+            "Dark": "#eab308"
           }
         }
       }
@@ -3647,7 +3639,7 @@
           "cssVariable": "--mds-color-brand-primary-hover",
           "modes": {
             "Light": "#824902",
-            "Dark": "#e6b432"
+            "Dark": "#ca8a04"
           }
         }
       }
@@ -3839,7 +3831,7 @@
           "cssVariable": "--mds-color-text-inverse",
           "modes": {
             "Light": "#ffffff",
-            "Dark": "#12151d"
+            "Dark": "#111318"
           }
         }
       }
@@ -3855,14 +3847,14 @@
           "cssVariable": "--mds-color-text-muted",
           "modes": {
             "Light": "#71717a",
-            "Dark": "#94a3b8"
+            "Dark": "#c9c5bb"
           }
         }
       }
     },
     "--mds-color-text-primary": {
       "$type": "color",
-      "$value": "#18181b",
+      "$value": "#161616",
       "$extensions": {
         "com.mindulle.figma": {
           "collection": "Semantic",
@@ -3870,8 +3862,8 @@
           "resolvedType": "COLOR",
           "cssVariable": "--mds-color-text-primary",
           "modes": {
-            "Light": "#18181b",
-            "Dark": "#f1f5f9"
+            "Light": "#161616",
+            "Dark": "#f4f2ec"
           }
         }
       }
@@ -3887,7 +3879,7 @@
           "cssVariable": "--mds-color-text-secondary",
           "modes": {
             "Light": "#52525b",
-            "Dark": "#94a3b8"
+            "Dark": "#c9c5bb"
           }
         }
       }
@@ -3935,7 +3927,7 @@
           "cssVariable": "--mds-component-badge-bg-neutral",
           "modes": {
             "Light": "#ffffff",
-            "Dark": "#1b202c"
+            "Dark": "#171a21"
           }
         }
       }
@@ -3990,7 +3982,7 @@
     },
     "--mds-component-badge-border-hairline": {
       "$type": "color",
-      "$value": "#e4e4e7",
+      "$value": "#D6D3CD",
       "$extensions": {
         "com.mindulle.figma": {
           "collection": "Component",
@@ -3998,8 +3990,8 @@
           "resolvedType": "COLOR",
           "cssVariable": "--mds-component-badge-border-hairline",
           "modes": {
-            "Light": "#e4e4e7",
-            "Dark": "#2c3547"
+            "Light": "#D6D3CD",
+            "Dark": "#2e3340"
           }
         }
       }
@@ -4022,7 +4014,7 @@
     },
     "--mds-component-badge-border-neutral": {
       "$type": "color",
-      "$value": "#e4e4e7",
+      "$value": "#D6D3CD",
       "$extensions": {
         "com.mindulle.figma": {
           "collection": "Component",
@@ -4030,8 +4022,8 @@
           "resolvedType": "COLOR",
           "cssVariable": "--mds-component-badge-border-neutral",
           "modes": {
-            "Light": "#e4e4e7",
-            "Dark": "#2c3547"
+            "Light": "#D6D3CD",
+            "Dark": "#2e3340"
           }
         }
       }
@@ -4086,7 +4078,7 @@
     },
     "--mds-component-badge-text-hairline": {
       "$type": "color",
-      "$value": "#18181b",
+      "$value": "#161616",
       "$extensions": {
         "com.mindulle.figma": {
           "collection": "Component",
@@ -4094,8 +4086,8 @@
           "resolvedType": "COLOR",
           "cssVariable": "--mds-component-badge-text-hairline",
           "modes": {
-            "Light": "#18181b",
-            "Dark": "#f1f5f9"
+            "Light": "#161616",
+            "Dark": "#f4f2ec"
           }
         }
       }
@@ -4127,7 +4119,7 @@
           "cssVariable": "--mds-component-badge-text-neutral",
           "modes": {
             "Light": "#52525b",
-            "Dark": "#94a3b8"
+            "Dark": "#c9c5bb"
           }
         }
       }
@@ -4175,7 +4167,7 @@
           "cssVariable": "--mds-component-button-bg-primary",
           "modes": {
             "Light": "#9e5a03",
-            "Dark": "#ffc837"
+            "Dark": "#eab308"
           }
         }
       }
@@ -4191,7 +4183,7 @@
           "cssVariable": "--mds-component-button-bg-primary-hover",
           "modes": {
             "Light": "#824902",
-            "Dark": "#e6b432"
+            "Dark": "#ca8a04"
           }
         }
       }
@@ -4207,14 +4199,14 @@
           "cssVariable": "--mds-component-button-bg-secondary",
           "modes": {
             "Light": "#ffffff",
-            "Dark": "#1b202c"
+            "Dark": "#171a21"
           }
         }
       }
     },
     "--mds-component-button-border-secondary": {
       "$type": "color",
-      "$value": "#e4e4e7",
+      "$value": "#D6D3CD",
       "$extensions": {
         "com.mindulle.figma": {
           "collection": "Component",
@@ -4222,8 +4214,8 @@
           "resolvedType": "COLOR",
           "cssVariable": "--mds-component-button-border-secondary",
           "modes": {
-            "Light": "#e4e4e7",
-            "Dark": "#2c3547"
+            "Light": "#D6D3CD",
+            "Dark": "#2e3340"
           }
         }
       }
@@ -4239,14 +4231,14 @@
           "cssVariable": "--mds-component-button-text-on-primary",
           "modes": {
             "Light": "#ffffff",
-            "Dark": "#12151d"
+            "Dark": "#111318"
           }
         }
       }
     },
     "--mds-component-button-text-secondary": {
       "$type": "color",
-      "$value": "#18181b",
+      "$value": "#161616",
       "$extensions": {
         "com.mindulle.figma": {
           "collection": "Component",
@@ -4254,8 +4246,8 @@
           "resolvedType": "COLOR",
           "cssVariable": "--mds-component-button-text-secondary",
           "modes": {
-            "Light": "#18181b",
-            "Dark": "#f1f5f9"
+            "Light": "#161616",
+            "Dark": "#f4f2ec"
           }
         }
       }
@@ -4271,14 +4263,14 @@
           "cssVariable": "--mds-component-card-bg",
           "modes": {
             "Light": "#ffffff",
-            "Dark": "#1b202c"
+            "Dark": "#171a21"
           }
         }
       }
     },
     "--mds-component-card-border": {
       "$type": "color",
-      "$value": "#e4e4e7",
+      "$value": "#D6D3CD",
       "$extensions": {
         "com.mindulle.figma": {
           "collection": "Component",
@@ -4286,8 +4278,8 @@
           "resolvedType": "COLOR",
           "cssVariable": "--mds-component-card-border",
           "modes": {
-            "Light": "#e4e4e7",
-            "Dark": "#2c3547"
+            "Light": "#D6D3CD",
+            "Dark": "#2e3340"
           }
         }
       }
@@ -4303,7 +4295,7 @@
           "cssVariable": "--mds-component-focus-ring",
           "modes": {
             "Light": "#9e5a03",
-            "Dark": "#ffc837"
+            "Dark": "#eab308"
           }
         }
       }
@@ -4319,14 +4311,14 @@
           "cssVariable": "--mds-component-input-bg",
           "modes": {
             "Light": "#ffffff",
-            "Dark": "#1b202c"
+            "Dark": "#171a21"
           }
         }
       }
     },
     "--mds-component-input-border": {
       "$type": "color",
-      "$value": "#e4e4e7",
+      "$value": "#D6D3CD",
       "$extensions": {
         "com.mindulle.figma": {
           "collection": "Component",
@@ -4334,8 +4326,8 @@
           "resolvedType": "COLOR",
           "cssVariable": "--mds-component-input-border",
           "modes": {
-            "Light": "#e4e4e7",
-            "Dark": "#2c3547"
+            "Light": "#D6D3CD",
+            "Dark": "#2e3340"
           }
         }
       }
@@ -4351,7 +4343,7 @@
           "cssVariable": "--mds-component-input-border-focus",
           "modes": {
             "Light": "#9e5a03",
-            "Dark": "#ffc837"
+            "Dark": "#eab308"
           }
         }
       }
@@ -5378,7 +5370,7 @@
     },
     "--mds-primitive-night-700": {
       "$type": "color",
-      "$value": "#2c3547",
+      "$value": "#2e3340",
       "$extensions": {
         "com.mindulle.figma": {
           "collection": "Primitives",
@@ -5390,7 +5382,7 @@
     },
     "--mds-primitive-night-800": {
       "$type": "color",
-      "$value": "#242b3b",
+      "$value": "#1e222b",
       "$extensions": {
         "com.mindulle.figma": {
           "collection": "Primitives",
@@ -5402,7 +5394,7 @@
     },
     "--mds-primitive-night-850": {
       "$type": "color",
-      "$value": "#1f2635",
+      "$value": "#1f2430",
       "$extensions": {
         "com.mindulle.figma": {
           "collection": "Primitives",
@@ -5414,7 +5406,7 @@
     },
     "--mds-primitive-night-900": {
       "$type": "color",
-      "$value": "#1b202c",
+      "$value": "#171a21",
       "$extensions": {
         "com.mindulle.figma": {
           "collection": "Primitives",
@@ -5426,7 +5418,7 @@
     },
     "--mds-primitive-night-950": {
       "$type": "color",
-      "$value": "#12151d",
+      "$value": "#111318",
       "$extensions": {
         "com.mindulle.figma": {
           "collection": "Primitives",
@@ -5462,7 +5454,7 @@
     },
     "--mds-primitive-slate-100": {
       "$type": "color",
-      "$value": "#f1f5f9",
+      "$value": "#f4f2ec",
       "$extensions": {
         "com.mindulle.figma": {
           "collection": "Primitives",
@@ -5474,7 +5466,7 @@
     },
     "--mds-primitive-slate-400": {
       "$type": "color",
-      "$value": "#94a3b8",
+      "$value": "#c9c5bb",
       "$extensions": {
         "com.mindulle.figma": {
           "collection": "Primitives",
@@ -5486,7 +5478,7 @@
     },
     "--mds-primitive-slate-500": {
       "$type": "color",
-      "$value": "#64748b",
+      "$value": "#a6a198",
       "$extensions": {
         "com.mindulle.figma": {
           "collection": "Primitives",

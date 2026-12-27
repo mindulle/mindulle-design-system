@@ -64,15 +64,16 @@
 
 `app/docs/[[...slug]]/page.tsx`에 등록된 MDX 컴포넌트입니다. **새 시각 요소가 필요하면 MDX에 HTML을 넣지 말고 여기에 컴포넌트를 추가**한 뒤 이 표를 갱신합니다.
 
-| 블록                 | 파일                                       | 사용 아키타입 |
-| -------------------- | ------------------------------------------ | ------------- |
-| `ComponentPreview`   | `components/sandbox/ComponentPreview.tsx`  | B             |
-| `ColorMatrix`        | `components/tokens/ColorMatrix.tsx`        | C             |
-| `TypographySpecimen` | `components/tokens/TypographySpecimen.tsx` | C             |
-| `IconGalleryViewer`  | `components/tokens/IconGalleryViewer.tsx`  | C             |
-| `BrandShowcase`      | `components/brand/BrandShowcase.tsx`       | C, D          |
-| `BrandAssetsGallery` | `components/brand/BrandAssetsGallery.tsx`  | C             |
-| Callout              | `fumadocs-ui/mdx` (기본)                   | A, B, C, D    |
+| 블록                   | 파일                                       | 사용 아키타입 |
+| ---------------------- | ------------------------------------------ | ------------- |
+| `ComponentPreview`     | `components/sandbox/ComponentPreview.tsx`  | B             |
+| `ColorMatrix`          | `components/tokens/ColorMatrix.tsx`        | C             |
+| `TypographySpecimen`   | `components/tokens/TypographySpecimen.tsx` | C             |
+| `IconGalleryViewer`    | `components/tokens/IconGalleryViewer.tsx`  | C             |
+| `BrandShowcase`        | `components/brand/BrandShowcase.tsx`       | C, D          |
+| `BrandAssetsGallery`   | `components/brand/BrandAssetsGallery.tsx`  | C             |
+| `VisualComponentIndex` | `components/docs/VisualComponentIndex.tsx` | A, B (index)  |
+| Callout                | `fumadocs-ui/mdx` (기본)                   | A, B, C, D    |
 
 Props는 전용 컴포넌트 없이 **마크다운 표**로 씁니다. 표 열 순서는 `Prop | Type | Default | Description` 고정입니다.
 
@@ -85,22 +86,22 @@ Props는 전용 컴포넌트 없이 **마크다운 표**로 씁니다. 표 열 �
 | A        | `index`                                                                                                                 | 1   |
 | B        | `components/*` 전체                                                                                                     | 22  |
 | C        | `foundations/colors`, `elevation`, `iconography`, `motion`, `motifs`, `radius`, `spacing`, `typography`, `brand/assets` | 9   |
-| D        | `brand/index`, `brand/commercial-usage`, `brand/publication-archetypes`, `portfolio/index`, `portfolio/visual-qa`           | 5   |
+| D        | `brand/index`, `brand/commercial-usage`, `brand/publication-archetypes`, `portfolio/index`, `portfolio/visual-qa`       | 5   |
 
 ### 정규화가 필요한 페이지
 
-| 페이지                                                         | 현재                                 | 조치                                             |
+| 페이지 | 현재 | 조치 |
 | -------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------ | ---------- | ---------------------------- | ------------------------- |
-| `components/card.mdx`                                          | H2 섹션 없음                         | B 전체 뼈대 작성 (Preview → Props → 상태·사이즈) |
-| `components/accordion.mdx`                                     | `사용 예제`만 존재                   | Props·상태 섹션 추가                             |
-| `components/tabs.mdx`                                          | `사용 예제`만 존재                   | Props·상태 섹션 추가                             |
-| `components/mobile-header.mdx`                                 | `Props                               | 토큰                                             | 사용 규칙` | ③ 상태·사이즈 누락           |
-| `components/top-bar.mdx`                                       | `Props                               | 구조                                             | 토큰       | 사용 규칙`                   | `구조`를 ⑤로 이동, ③ 추가 |
+| `components/card.mdx` | H2 섹션 없음 | B 전체 뼈대 작성 (Preview → Props → 상태·사이즈) |
+| `components/accordion.mdx` | `사용 예제`만 존재 | Props·상태 섹션 추가 |
+| `components/tabs.mdx` | `사용 예제`만 존재 | Props·상태 섹션 추가 |
+| `components/mobile-header.mdx` | `Props                               | 토큰                                             | 사용 규칙` | ③ 상태·사이즈 누락 |
+| `components/top-bar.mdx` | `Props                               | 구조                                             | 토큰       | 사용 규칙` | `구조`를 ⑤로 이동, ③ 추가 |
 | `components/table-of-contents.mdx`, `toast.mdx`, `tooltip.mdx` | `Props                               | 토큰                                             | 사용 규칙` | ③ 상태·사이즈, ⑥ 접근성 확인 |
-| `components/mindulle-logo.mdx`, `sonagi-logo.mdx`              | 조형 구조/마이그레이션 섹션 포함     | B 유지, 로고 고유 섹션은 ⑤ 뒤에 배치             |
-| `components/*` (B 22장 전체)                                   | 접근성 섹션 사실상 없음              | 최소 1줄씩 추가                                  |
-| `foundations/typography.mdx`                                   | 5개 섹션(헌법/표본/스택/코드/동기화) | C 순서로 재배열 (정의 → 표 → 표본 → 코드 → 규칙) |
-| `foundations/iconography.mdx`                                  | 조형 헌법이 ①에 위치                 | ① 정의로 축약, 헌법은 ⑤로                        |
+| `components/mindulle-logo.mdx`, `sonagi-logo.mdx` | 조형 구조/마이그레이션 섹션 포함 | B 유지, 로고 고유 섹션은 ⑤ 뒤에 배치 |
+| `components/*` (B 22장 전체) | 접근성 섹션 사실상 없음 | 최소 1줄씩 추가 |
+| `foundations/typography.mdx` | 5개 섹션(헌법/표본/스택/코드/동기화) | C 순서로 재배열 (정의 → 표 → 표본 → 코드 → 규칙) |
+| `foundations/iconography.mdx` | 조형 헌법이 ①에 위치 | ① 정의로 축약, 헌법은 ⑤로 |
 
 ---
 
@@ -118,14 +119,14 @@ Props는 전용 컴포넌트 없이 **마크다운 표**로 씁니다. 표 열 �
 
 Figma `📖 Docs Shell Templates`(Section `497:162`)의 2개 대표 시안과 실제 FumaDocs 코드 구현 간 1:1 대응표입니다.
 
-| 셸 영역 | Figma 시안 규격 | `apps/docs` 코드 위치 | 구현·토큰 비고 |
-| --- | --- | --- | --- |
-| **GNB / Global Header** | `1440×64` (랜딩) / `1440×56` (뷰어), `2px` 하단 보더 | `apps/docs/app/layout.config.tsx`, `apps/docs/app/global.css` | `baseOptions.nav` (`MindulleLogo`, `v0.1.0` 배지, `githubUrl`), `nav.fd-nav { border-width: 2px }` |
-| **Left Navigation Sidebar** | `260px` (시안) / `240px` (FumaDocs 기본 사이드바), `2px` 우측 보더 | `apps/docs/app/docs/layout.tsx`, `apps/docs/app/global.css` | `DocsLayout` + `enrichTreeWithIcons`, `aside.fd-sidebar { border-width: 2px }` |
-| **Center Article Pane** | `880px` (시안, 좌우 패딩 `48px`) / FumaDocs 본문 `max-width` | `apps/docs/app/docs/[[...slug]]/page.tsx`, `apps/docs/app/global.css` | `DocsPage` + `DocsBody`, `.prose` 타이포·수직 리듬·`.font-cinematic` |
-| **Right Table of Contents (TOC)** | `300px` (시안 `ON THIS PAGE`) | `apps/docs/app/docs/[[...slug]]/page.tsx`, `apps/docs/app/global.css` | `DocsPage` `toc` prop, `#nd-toc a[data-active='true']` |
-| **Landing Home (Hero + Trinity Cards)** | `1440×1320` (`497:163`) | `apps/docs/app/page.tsx`, `apps/docs/components/landing/*` | Hero CTA + `mds-motif-grid` / 3대 조형 헌법 카드 |
-| **테마·색상 변수** | `Colors` 컬렉션 `Dark` 모드 (`31:1`) | `apps/docs/app/global.css` | `.dark` `--color-fd-*` ↔ `--mds-color-*` 동기화 |
+| 셸 영역                                 | Figma 시안 규격                                                    | `apps/docs` 코드 위치                                                 | 구현·토큰 비고                                                                                     |
+| --------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| **GNB / Global Header**                 | `1440×64` (랜딩) / `1440×56` (뷰어), `2px` 하단 보더               | `apps/docs/app/layout.config.tsx`, `apps/docs/app/global.css`         | `baseOptions.nav` (`MindulleLogo`, `v0.1.0` 배지, `githubUrl`), `nav.fd-nav { border-width: 2px }` |
+| **Left Navigation Sidebar**             | `260px` (시안) / `240px` (FumaDocs 기본 사이드바), `2px` 우측 보더 | `apps/docs/app/docs/layout.tsx`, `apps/docs/app/global.css`           | `DocsLayout` + `enrichTreeWithIcons`, `aside.fd-sidebar { border-width: 2px }`                     |
+| **Center Article Pane**                 | `880px` (시안, 좌우 패딩 `48px`) / FumaDocs 본문 `max-width`       | `apps/docs/app/docs/[[...slug]]/page.tsx`, `apps/docs/app/global.css` | `DocsPage` + `DocsBody`, `.prose` 타이포·수직 리듬·`.font-cinematic`                               |
+| **Right Table of Contents (TOC)**       | `300px` (시안 `ON THIS PAGE`)                                      | `apps/docs/app/docs/[[...slug]]/page.tsx`, `apps/docs/app/global.css` | `DocsPage` `toc` prop, `#nd-toc a[data-active='true']`                                             |
+| **Landing Home (Hero + Trinity Cards)** | `1440×1320` (`497:163`)                                            | `apps/docs/app/page.tsx`, `apps/docs/components/landing/*`            | Hero CTA + `mds-motif-grid` / 3대 조형 헌법 카드                                                   |
+| **테마·색상 변수**                      | `Colors` 컬렉션 `Dark` 모드 (`31:1`)                               | `apps/docs/app/global.css`                                            | `.dark` `--color-fd-*` ↔ `--mds-color-*` 동기화                                                    |
 
 ---
 
@@ -133,12 +134,12 @@ Figma `📖 Docs Shell Templates`(Section `497:162`)의 2개 대표 시안과 �
 
 아키타입별 대표 4페이지를 **라이트/다크 2모드(총 8컷, 1440×900)**로 캡처해 픽셀 회귀를 검증합니다.
 
-| 아키타입 | 대표 페이지 | 라우트 |
-| --- | --- | --- |
-| A (`landing`) | `index.mdx` | `/docs` |
-| B (`component`) | `components/button.mdx` | `/docs/components/button` |
+| 아키타입         | 대표 페이지              | 라우트                     |
+| ---------------- | ------------------------ | -------------------------- |
+| A (`landing`)    | `index.mdx`              | `/docs`                    |
+| B (`component`)  | `components/button.mdx`  | `/docs/components/button`  |
 | C (`foundation`) | `foundations/colors.mdx` | `/docs/foundations/colors` |
-| D (`guide`) | `brand/index.mdx` | `/docs/brand` |
+| D (`guide`)      | `brand/index.mdx`        | `/docs/brand`              |
 
 ### 실행 및 베이스라인 갱신 절차
 
