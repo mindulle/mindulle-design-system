@@ -1047,12 +1047,83 @@ h1[data-card-title] {
   }
 }
 
-/* Cross-document SPECIMEN ↔ DOCS pill morph (motion-safe only) */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
+/* Cross-document SPECIMEN ↔ DOCS view transition (LAW 01 — 2px amber hairline wipe) */
+@view-transition {
+  navigation: auto;
+}
+
+.mds-vt-hairline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 100dvh;
+  pointer-events: none;
+  opacity: 0;
+  z-index: -1;
+}
+
+@keyframes mds-vt-root-dim {
+  from {
+    opacity: 1;
   }
-  header .mds-pill-toggle__indicator,
+  to {
+    opacity: 0.86;
+  }
+}
+
+@keyframes mds-vt-wipe-to-docs {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes mds-vt-wipe-to-specimen {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes mds-vt-hairline-to-docs {
+  0% {
+    transform: translateX(0vw);
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100vw);
+    opacity: 0;
+  }
+}
+
+@keyframes mds-vt-hairline-to-specimen {
+  0% {
+    transform: translateX(100vw);
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0vw);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  header[data-specimen-topbar],
+  #nd-subnav {
+    view-transition-name: mds-topbar;
+  }
+  header[data-specimen-topbar] .mds-pill-toggle__indicator,
   #nd-subnav .mds-pill-toggle__indicator {
     view-transition-name: mds-nav-pill-active;
   }
@@ -1061,7 +1132,29 @@ h1[data-card-title] {
   aside.fd-sidebar .mds-pill-toggle__indicator {
     view-transition-name: none !important;
   }
+  html[data-vt-dir] .mds-vt-hairline {
+    view-transition-name: mds-vt-hairline;
+  }
+  ::view-transition-group(root) {
+    z-index: 1;
+  }
+  ::view-transition-group(mds-topbar) {
+    z-index: 20;
+    animation: none;
+  }
+  ::view-transition-old(mds-topbar) {
+    display: none;
+  }
+  ::view-transition-new(mds-topbar) {
+    animation: none;
+  }
   ::view-transition-group(mds-nav-pill-active) {
+    z-index: 30;
+    animation-duration: 280ms;
+    animation-timing-function: cubic-bezier(0.15, 0.85, 0.25, 1);
+  }
+  ::view-transition-old(mds-nav-pill-active),
+  ::view-transition-new(mds-nav-pill-active) {
     animation-duration: 280ms;
     animation-timing-function: cubic-bezier(0.15, 0.85, 0.25, 1);
   }
@@ -1070,11 +1163,69 @@ h1[data-card-title] {
     animation-duration: 280ms;
     animation-timing-function: cubic-bezier(0.15, 0.85, 0.25, 1);
   }
+  html[data-vt-dir='to-docs']::view-transition-old(root),
+  html[data-vt-dir='to-specimen']::view-transition-old(root) {
+    animation: mds-vt-root-dim 280ms cubic-bezier(0.15, 0.85, 0.25, 1) both;
+  }
+  html[data-vt-dir='to-docs']::view-transition-new(root) {
+    animation: mds-vt-wipe-to-docs 280ms cubic-bezier(0.15, 0.85, 0.25, 1) both;
+  }
+  html[data-vt-dir='to-specimen']::view-transition-new(root) {
+    animation: mds-vt-wipe-to-specimen 280ms cubic-bezier(0.15, 0.85, 0.25, 1) both;
+  }
+  html[data-vt-dir]::view-transition-group(mds-vt-hairline) {
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 100vh;
+    z-index: 15;
+    background-color: var(--mds-color-brand-primary);
+    pointer-events: none;
+  }
+  html[data-vt-dir]::view-transition-old(mds-vt-hairline),
+  html[data-vt-dir]::view-transition-new(mds-vt-hairline) {
+    display: none;
+  }
+  html[data-vt-dir='to-docs']::view-transition-group(mds-vt-hairline) {
+    animation: mds-vt-hairline-to-docs 280ms cubic-bezier(0.15, 0.85, 0.25, 1) both;
+  }
+  html[data-vt-dir='to-specimen']::view-transition-group(mds-vt-hairline) {
+    animation: mds-vt-hairline-to-specimen 280ms cubic-bezier(0.15, 0.85, 0.25, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header[data-specimen-topbar],
+  #nd-subnav {
+    view-transition-name: mds-topbar;
+  }
+  ::view-transition-group(mds-topbar),
+  ::view-transition-new(mds-topbar) {
+    z-index: 20;
+    animation: none;
+  }
+  ::view-transition-old(mds-topbar) {
+    display: none;
+  }
+  ::view-transition-group(mds-nav-pill-active),
+  ::view-transition-old(mds-nav-pill-active),
+  ::view-transition-new(mds-nav-pill-active) {
+    animation: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 120ms;
+    clip-path: none !important;
+  }
+  html[data-vt-dir] .mds-vt-hairline {
+    view-transition-name: none !important;
+  }
 }
 
 /* Docs layout (#nd-subnav): center the 2-pill toggle on desktop */
 #nd-subnav > div {
   position: relative;
+  border-bottom: 0 !important;
 }
 #nd-subnav [data-topbar-pill-toggle] {
   position: absolute;
