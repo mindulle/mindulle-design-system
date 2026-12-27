@@ -50,6 +50,11 @@ describe('Specimen asymmetric 12-col interactive bento', () => {
     expect(tile.getAttribute('href')).toBe('/rules');
     expect(tile.querySelectorAll('.mds-trim-path.is-drawn')).toHaveLength(0);
     expect(tile.querySelector('rect')?.getAttribute('stroke-opacity')).toBe('0.65');
+    expect(tile.querySelector('rect')?.getAttribute('stroke-width')).toBe('2');
+    const specMark = tile.querySelector('[data-laws-spec-mark]');
+    expect(specMark?.textContent).toBe('2·4·6');
+    expect(specMark?.getAttribute('fill')).toBe('currentColor');
+    expect(specMark?.hasAttribute('opacity')).toBe(false);
 
     fireEvent.focus(tile);
     expect(tile.querySelectorAll('.mds-trim-path.is-drawn')).toHaveLength(3);
@@ -124,6 +129,24 @@ describe('Specimen asymmetric 12-col interactive bento', () => {
     expect(execCommand).toHaveBeenCalledWith('copy');
   });
 
+  it('removes the fallback textarea in finally when execCommand throws', async () => {
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined });
+    execCommand.mockImplementation(() => {
+      throw new Error('copy command unavailable');
+    });
+    const { container, queryByText } = render(<SpecimenBento />);
+    const tile = container.querySelector('[data-bento-tile="color"]') as HTMLElement;
+
+    fireEvent.click(
+      Array.from(tile.querySelectorAll('button')).find((b) =>
+        b.textContent?.includes('Copy token')
+      ) as HTMLButtonElement
+    );
+    await waitFor(() => expect(tile.textContent).toContain('복사 실패'));
+    expect(queryByText('Copied')).toBeNull();
+    expect(document.querySelectorAll('textarea')).toHaveLength(0);
+  });
+
   it('03 Type cycles only on explicit click/keyboard (not mouseenter), exposes state label and grid', () => {
     const { container } = render(<SpecimenBento />);
     const tile = container.querySelector('[data-bento-tile="type"]') as HTMLElement;
@@ -146,6 +169,40 @@ describe('Specimen asymmetric 12-col interactive bento', () => {
     expect(tile.querySelector('[data-type-state]')?.textContent).toContain('Technical Mono');
   });
 
+  it('03 Type mono-state text and hover link keep full light-mode AA contrast (no opacity dimming)', () => {
+    const { container } = render(<SpecimenBento />);
+    const tile = container.querySelector('[data-bento-tile="type"]') as HTMLElement;
+    const toggle = tile.querySelector('button[data-type-family]') as HTMLButtonElement;
+
+    fireEvent.click(toggle);
+    fireEvent.click(toggle);
+    expect(tile.getAttribute('data-type-family')).toBe('mono');
+
+    // #9e5a03 background / #ffffff foreground (5.37:1) must never be dimmed by opacity-80.
+    const dimmed = Array.from(tile.querySelectorAll('*')).filter((el) => {
+      const cls = typeof el.className === 'string' ? el.className : '';
+      return cls.includes('opacity-80') || cls.includes('opacity-75');
+    });
+    expect(dimmed).toHaveLength(0);
+
+    const link = tile.querySelector('a') as HTMLAnchorElement;
+    expect(link.className).toContain('underline');
+    expect(link.className).toContain('hover:opacity-100');
+    expect(link.className).not.toContain('hover:opacity-75');
+
+    const parse = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    const lum = (rgb: number[]) =>
+      rgb
+        .map((v) => {
+          const x = v / 255;
+          return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+        })
+        .reduce((acc, v, i) => acc + v * [0.2126, 0.7152, 0.0722][i], 0);
+    const l1 = lum(parse('#9e5a03'));
+    const l2 = lum(parse('#ffffff'));
+    expect((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)).toBeGreaterThanOrEqual(4.5);
+  });
+
   it('04 Icons renders 25 open-gallery Mds icons (22px, 2px stroke) and copies async', async () => {
     const { container, getByText } = render(<SpecimenBento />);
     const buttons = Array.from(
@@ -157,6 +214,7 @@ describe('Specimen asymmetric 12-col interactive bento', () => {
     expect(svg?.getAttribute('stroke-width')).toBe('2');
     expect(buttons[0].className).not.toContain('border-fd-border');
     expect(buttons[0].className).not.toContain('border-2');
+    expect(buttons[0].className).toContain('h-11');
 
     fireEvent.click(container.querySelector('[data-icon-name="MdsAddIcon"]') as Element);
     await waitFor(() => expect(getByText('Copied · MdsAddIcon')).toBeTruthy());

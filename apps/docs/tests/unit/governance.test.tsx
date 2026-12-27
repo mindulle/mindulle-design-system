@@ -74,4 +74,18 @@ describe('governance hygiene', () => {
     }
     expect(source).not.toContain('lab.sonagi.space');
   });
+
+  it('keeps root AGENTS.md surface table and docs quickstart free of retired domains/raw hex', () => {
+    const repoRoot = path.resolve(process.cwd(), '../..');
+    const agents = fs.readFileSync(path.join(repoRoot, 'AGENTS.md'), 'utf8');
+    expect(agents).not.toContain('code.sonagi.space');
+    expect(agents).toContain('draw.sonagi.space');
+    expect(agents).toContain('check.sonagi.space');
+    expect(agents).toContain('demo.sonagi.space');
+
+    const docsIndex = fs.readFileSync(path.join(process.cwd(), 'content', 'docs', 'index.mdx'), 'utf8');
+    expect(docsIndex).toContain('MDS ED. 06 · v0.3.0');
+    expect(docsIndex).not.toMatch(/#[0-9A-Fa-f]{6}/);
+    expect(docsIndex).not.toContain('<html data-theme="light">\n  <!--');
+  });
 });

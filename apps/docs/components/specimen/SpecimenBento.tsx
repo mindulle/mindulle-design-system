@@ -141,11 +141,10 @@ function useCopyFeedback() {
 const TILE =
   'group relative flex flex-col overflow-hidden rounded-sm border-2 p-5 text-left transition-colors';
 const KICKER = 'font-mono text-xs-tight font-semibold uppercase tracking-label';
-const META = 'font-mono text-xs-tight uppercase tracking-wider text-fd-muted-foreground';
 const FOOTER_LINK =
   'mds-focus-ring inline-flex items-center min-h-10 font-mono text-xs-tight font-semibold uppercase tracking-wider text-brand-primary hover:text-fd-foreground transition-colors';
 const INHERIT_LINK =
-  'mds-focus-ring inline-flex items-center min-h-10 font-mono text-xs-tight font-semibold uppercase tracking-wider underline underline-offset-4 text-current transition-opacity hover:opacity-75';
+  'mds-focus-ring inline-flex items-center min-h-10 font-mono text-xs-tight font-semibold uppercase tracking-wider underline underline-offset-4 text-current transition-opacity hover:opacity-100';
 
 function TileHeader({
   index,
@@ -393,8 +392,21 @@ export function SpecimenBento() {
               fill="none"
               stroke="currentColor"
               strokeOpacity="0.65"
-              strokeWidth="1"
+              strokeWidth={2}
             />
+            <text
+              data-laws-spec-mark=""
+              x="100"
+              y="63"
+              textAnchor="middle"
+              dominantBaseline="central"
+              fontSize="20"
+              fontFamily="var(--mds-font-mono)"
+              fontWeight="600"
+              fill="currentColor"
+            >
+              2·4·6
+            </text>
             <path
               d="M 10 108 L 10 12"
               pathLength={1}
@@ -572,14 +584,14 @@ export function SpecimenBento() {
           <span
             data-type-state=""
             aria-live="polite"
-            className="relative mt-3 block font-mono text-xs-tight uppercase tracking-wider opacity-80"
+            className="relative mt-3 block font-mono text-xs-tight uppercase tracking-wider"
           >
             {type.label} · 현재
           </span>
         </button>
 
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="font-mono text-xs-tight uppercase tracking-wider opacity-80">
+          <span className="font-mono text-xs-tight uppercase tracking-wider">
             Click to swap → {nextType.label}
           </span>
           <Link href="/docs/foundations/typography" className={INHERIT_LINK}>
@@ -607,7 +619,7 @@ export function SpecimenBento() {
               title={name}
               data-icon-name={name}
               onClick={() => iconFeedback.copy(name, name)}
-              className="mds-icon-cell mds-focus-ring inline-flex h-10 w-full items-center justify-center rounded-sm border-0 bg-transparent text-current transition-colors cursor-pointer"
+              className="mds-icon-cell mds-focus-ring inline-flex h-11 w-full items-center justify-center rounded-sm border-0 bg-transparent text-current transition-colors cursor-pointer"
             >
               <Icon size={22} strokeWidth={2} aria-hidden="true" />
             </button>

@@ -67,7 +67,7 @@ export default function HomePage() {
             </h2>
           </div>
           <span className="font-mono text-xs-tight uppercase tracking-wider text-fd-muted-foreground">
-            4 × 2 · hover / focus / click
+            12-COL BENTO · HOVER / FOCUS / CLICK
           </span>
         </div>
 

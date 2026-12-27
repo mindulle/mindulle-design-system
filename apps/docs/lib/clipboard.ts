@@ -20,8 +20,9 @@ export async function copyTextToClipboard(text: string): Promise<boolean> {
     return false;
   }
 
+  let textarea: HTMLTextAreaElement | null = null;
   try {
-    const textarea = document.createElement('textarea');
+    textarea = document.createElement('textarea');
     textarea.value = text;
     textarea.setAttribute('readonly', '');
     textarea.setAttribute('aria-hidden', 'true');
@@ -33,9 +34,12 @@ export async function copyTextToClipboard(text: string): Promise<boolean> {
     textarea.select();
     textarea.setSelectionRange(0, text.length);
     const ok = document.execCommand('copy');
-    document.body.removeChild(textarea);
     return Boolean(ok);
   } catch {
     return false;
+  } finally {
+    if (textarea && textarea.parentNode) {
+      textarea.parentNode.removeChild(textarea);
+    }
   }
 }
