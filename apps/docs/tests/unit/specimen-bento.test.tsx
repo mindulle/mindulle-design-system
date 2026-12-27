@@ -1,115 +1,200 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render } from '@testing-library/react';
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import { SpecimenBento } from '@/components/specimen/SpecimenBento';
 
-const writeText = vi.fn(() => Promise.resolve());
+const writeText = vi.fn((_text: string) => Promise.resolve());
+const execCommand = vi.fn(() => false);
 
 beforeEach(() => {
   Object.defineProperty(navigator, 'clipboard', {
     configurable: true,
     value: { writeText },
   });
+  Object.defineProperty(document, 'execCommand', {
+    configurable: true,
+    value: execCommand,
+  });
+  writeText.mockReset();
+  writeText.mockImplementation(() => Promise.resolve());
+  execCommand.mockReset();
+  execCommand.mockImplementation(() => false);
 });
 
 afterEach(() => {
   cleanup();
-  writeText.mockClear();
+  vi.restoreAllMocks();
 });
 
-describe('Specimen 4×2 interactive bento', () => {
-  it('renders all 8 tiles', () => {
+describe('Specimen asymmetric 12-col interactive bento', () => {
+  it('renders all 8 tiles in the 6/3/3 · 4/5/3 · 6/6 order', () => {
     const { container } = render(<SpecimenBento />);
     const tiles = Array.from(container.querySelectorAll('[data-bento-tile]'));
     expect(tiles).toHaveLength(8);
     expect(tiles.map((tile) => tile.getAttribute('data-bento-tile'))).toEqual([
+      'motion',
       'laws',
       'color',
       'type',
       'icons',
-      'motion',
-      'ui',
       'errata',
+      'ui',
       'surfaces',
     ]);
+    expect(container.querySelector('[data-bento-grid]')?.className).toContain('lg:grid-cols-12');
   });
 
-  it('01 Laws links to /rules and draws trim paths on hover/focus', () => {
+  it('01 Laws links to /rules, draws trim paths and uses AA-safe idle strokes', () => {
     const { container } = render(<SpecimenBento />);
-    const tile = container.querySelector('[data-bento-tile="laws"]');
-    expect(tile?.getAttribute('href')).toBe('/rules');
-    expect(tile?.querySelectorAll('.mds-trim-path.is-drawn')).toHaveLength(0);
+    const tile = container.querySelector('[data-bento-tile="laws"]') as HTMLElement;
+    expect(tile.getAttribute('href')).toBe('/rules');
+    expect(tile.querySelectorAll('.mds-trim-path.is-drawn')).toHaveLength(0);
+    expect(tile.querySelector('rect')?.getAttribute('stroke-opacity')).toBe('0.65');
 
-    fireEvent.focus(tile as Element);
-    expect(tile?.querySelectorAll('.mds-trim-path.is-drawn')).toHaveLength(3);
-    expect(tile?.querySelectorAll('.mds-law-label.is-lit')).toHaveLength(3);
-    expect(tile?.querySelector('.mds-delay-60')).toBeTruthy();
+    fireEvent.focus(tile);
+    expect(tile.querySelectorAll('.mds-trim-path.is-drawn')).toHaveLength(3);
+    expect(tile.querySelectorAll('.mds-law-label.is-lit')).toHaveLength(3);
+    expect(tile.querySelector('.mds-delay-60')).toBeTruthy();
   });
 
-  it('02 Color flips the 85:15 preview and copies the token', () => {
+  it('02 Color flips full tile palette and copies REAL @mindulle/tokens CSS properties', async () => {
     const { container, getByText } = render(<SpecimenBento />);
     const tile = container.querySelector('[data-bento-tile="color"]') as HTMLElement;
-    const preview = tile.querySelector('button[aria-label*="85:15"]') as HTMLButtonElement;
+    const flip = tile.querySelector('button[aria-label*="85:15"]') as HTMLButtonElement;
 
-    expect(preview.getAttribute('data-color-mode')).toBe('day');
-    fireEvent.click(preview);
-    expect(preview.getAttribute('data-color-mode')).toBe('night');
+    expect(tile.getAttribute('data-color-mode')).toBe('day');
+    fireEvent.click(flip);
+    expect(tile.getAttribute('data-color-mode')).toBe('night');
 
     fireEvent.click(getByText('Copy token'));
-    expect(getByText('Copied')).toBeTruthy();
-    expect(writeText).toHaveBeenCalledWith('--mds-night: #111318 #EAB308');
+    await waitFor(() => expect(getByText('Copied')).toBeTruthy());
+
+    const copied = writeText.mock.calls.at(-1)?.[0] as string;
+    expect(copied).toContain('--mds-color-background-base');
+    expect(copied).toContain('--mds-color-brand-primary');
+    expect(copied).toContain('#111318');
+    expect(copied).toContain('#EAB308');
+    expect(copied).not.toContain('--mds-night');
+    expect(getByText('NIGHT token copied')).toBeTruthy();
   });
 
-  it('03 Type cycles serif → sans → mono', () => {
+  it('02 Color reports 복사 실패 when clipboard is unavailable and fallback fails', async () => {
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined });
+    const { container, queryByText } = render(<SpecimenBento />);
+    const tile = container.querySelector('[data-bento-tile="color"]') as HTMLElement;
+
+    fireEvent.click(
+      Array.from(tile.querySelectorAll('button')).find((b) =>
+        b.textContent?.includes('Copy token')
+      ) as HTMLButtonElement
+    );
+    await waitFor(() => expect(tile.textContent).toContain('복사 실패'));
+    expect(queryByText('Copied')).toBeNull();
+    expect(execCommand).toHaveBeenCalledWith('copy');
+    expect(document.querySelectorAll('textarea')).toHaveLength(0);
+  });
+
+  it('02 Color reports 복사 실패 when clipboard rejects and fallback fails', async () => {
+    writeText.mockImplementation(() => Promise.reject(new Error('permission denied')));
+    const { container, queryByText } = render(<SpecimenBento />);
+    const tile = container.querySelector('[data-bento-tile="color"]') as HTMLElement;
+
+    fireEvent.click(
+      Array.from(tile.querySelectorAll('button')).find((b) =>
+        b.textContent?.includes('Copy token')
+      ) as HTMLButtonElement
+    );
+    await waitFor(() => expect(tile.textContent).toContain('복사 실패'));
+    expect(queryByText('Copied')).toBeNull();
+    expect(execCommand).toHaveBeenCalledWith('copy');
+  });
+
+  it('uses execCommand fallback successfully when Clipboard API is unavailable', async () => {
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined });
+    execCommand.mockImplementation(() => true);
+    const { container, getByText } = render(<SpecimenBento />);
+    const tile = container.querySelector('[data-bento-tile="color"]') as HTMLElement;
+
+    fireEvent.click(
+      Array.from(tile.querySelectorAll('button')).find((b) =>
+        b.textContent?.includes('Copy token')
+      ) as HTMLButtonElement
+    );
+    await waitFor(() => expect(getByText('Copied')).toBeTruthy());
+    expect(execCommand).toHaveBeenCalledWith('copy');
+  });
+
+  it('03 Type cycles only on explicit click/keyboard (not mouseenter), exposes state label and grid', () => {
     const { container } = render(<SpecimenBento />);
     const tile = container.querySelector('[data-bento-tile="type"]') as HTMLElement;
-    const toggle = tile.querySelector('button[aria-label="타입 패밀리 전환"]') as HTMLButtonElement;
+    const toggle = tile.querySelector('button[data-type-family]') as HTMLButtonElement;
 
     expect(toggle.getAttribute('data-type-family')).toBe('serif');
+    expect(toggle.hasAttribute('aria-pressed')).toBe(false);
+    expect(toggle.getAttribute('aria-label')).toContain('Editorial Serif');
+
+    fireEvent.mouseEnter(toggle);
+    expect(tile.getAttribute('data-type-family')).toBe('serif');
+
     fireEvent.click(toggle);
-    expect(toggle.getAttribute('data-type-family')).toBe('sans');
+    expect(tile.getAttribute('data-type-family')).toBe('sans');
+    expect(tile.querySelector('.mds-baseline-grid.is-revealed')).toBeTruthy();
+    expect(toggle.getAttribute('aria-label')).toContain('UI Sans');
+
     fireEvent.click(toggle);
-    expect(toggle.getAttribute('data-type-family')).toBe('mono');
-    expect(tile.querySelector('.mds-baseline-grid')).toBeTruthy();
+    expect(tile.getAttribute('data-type-family')).toBe('mono');
+    expect(tile.querySelector('[data-type-state]')?.textContent).toContain('Technical Mono');
   });
 
-  it('04 Icons renders all 25 Mds icons and copies names', () => {
+  it('04 Icons renders 25 open-gallery Mds icons (22px, 2px stroke) and copies async', async () => {
     const { container, getByText } = render(<SpecimenBento />);
     const buttons = Array.from(
       container.querySelectorAll('[data-bento-tile="icons"] [data-icon-name]')
     );
     expect(buttons).toHaveLength(25);
+    const svg = buttons[0].querySelector('svg');
+    expect(svg?.getAttribute('width')).toBe('22');
+    expect(svg?.getAttribute('stroke-width')).toBe('2');
+    expect(buttons[0].className).not.toContain('border-fd-border');
+    expect(buttons[0].className).not.toContain('border-2');
 
     fireEvent.click(container.querySelector('[data-icon-name="MdsAddIcon"]') as Element);
-    expect(getByText('Copied · MdsAddIcon')).toBeTruthy();
+    await waitFor(() => expect(getByText('Copied · MdsAddIcon')).toBeTruthy());
     expect(writeText).toHaveBeenCalledWith('MdsAddIcon');
   });
 
-  it('05 Motion launches the 85% dot and toggles Linear vs 85% comparison', () => {
+  it('05 Motion orb lives in the same SVG as the curve, uses token var and linear/85% toggle + readout', () => {
     const { container } = render(<SpecimenBento />);
     const tile = container.querySelector('[data-bento-tile="motion"]') as HTMLElement;
     const launch = tile.querySelector('[aria-label="85% 텐션 모션 발사"]') as HTMLButtonElement;
+    const svg = tile.querySelector('svg') as SVGSVGElement;
 
     expect(launch.getAttribute('data-motion-mode')).toBe('85');
     expect(launch.getAttribute('data-motion-launch')).toBe('0');
+    const dot = svg.querySelector('circle.mds-motion-dot');
+    expect(dot).toBeTruthy();
+    expect(dot?.getAttribute('fill')).toBe('var(--mds-color-brand-primary)');
+    expect(tile.querySelector('[data-motion-readout]')?.textContent).toContain('85% tension');
 
     fireEvent.click(launch);
     expect(launch.getAttribute('data-motion-launch')).toBe('1');
-    expect(tile.querySelector('.mds-motion-dot--run')).toBeTruthy();
+    expect(svg.querySelector('circle.mds-motion-dot--run')).toBeTruthy();
 
     fireEvent.click(tile.querySelector('[data-motion-compare="linear"]') as Element);
     expect(launch.getAttribute('data-motion-mode')).toBe('linear');
-    expect(tile.querySelector('.mds-motion-dot--linear')).toBeTruthy();
+    expect(svg.querySelector('circle.mds-motion-dot--linear')).toBeTruthy();
+    expect(tile.querySelector('[data-motion-readout]')?.textContent).toContain('Linear');
 
     fireEvent.click(tile.querySelector('[data-motion-compare="85"]') as Element);
     expect(launch.getAttribute('data-motion-mode')).toBe('85');
   });
 
-  it('06 UI hosts real @mindulle/ui primitives', () => {
+  it('06 UI Studio hosts real @mindulle/ui primitives', () => {
     const { container, getByText } = render(<SpecimenBento />);
     const tile = container.querySelector('[data-bento-tile="ui"]') as HTMLElement;
     const input = tile.querySelector('[data-ui-demo="input"]') as HTMLInputElement;
 
+    expect(tile.textContent).toContain('UI Studio');
     expect(tile.querySelector('[data-ui-demo="button"]')).toBeTruthy();
     expect(tile.querySelector('[data-ui-demo="badge"]')).toBeTruthy();
     fireEvent.change(input, { target: { value: '바뀐 값' } });
@@ -119,25 +204,50 @@ describe('Specimen 4×2 interactive bento', () => {
     expect(tile.textContent).toContain('×1');
   });
 
-  it('07 Errata snaps from shadowed anti-pattern to flat 2px card', () => {
+  it('07 Errata snaps full-bleed anti-pattern tile to inverted flat state', () => {
     const { container } = render(<SpecimenBento />);
     const tile = container.querySelector('[data-bento-tile="errata"]') as HTMLElement;
-    const card = tile.querySelector('[data-errata-card]') as HTMLElement;
     const toggle = tile.querySelector('[data-errata-toggle]') as HTMLButtonElement;
 
-    expect(card.getAttribute('data-corrected')).toBe('false');
+    expect(tile.getAttribute('data-corrected')).toBe('false');
+    expect(tile.textContent).toContain("DON'T");
+    expect(tile.textContent).toContain('SHADOW');
+
     fireEvent.click(toggle);
-    expect(card.getAttribute('data-corrected')).toBe('true');
+    expect(tile.getAttribute('data-corrected')).toBe('true');
+    expect(tile.textContent).toContain('DO');
+    expect(tile.textContent).toContain('2PX FLAT');
     expect(tile.querySelector('a[href="/errata"]')).toBeTruthy();
 
     fireEvent.click(toggle);
-    expect(card.getAttribute('data-corrected')).toBe('false');
+    expect(tile.getAttribute('data-corrected')).toBe('false');
   });
 
-  it('08 Surfaces reveals domain and token namespace on hover/focus', () => {
+  it('08 Surfaces exposes only the 6 public surfaces in semantic ul/li/a markup', () => {
     const { container } = render(<SpecimenBento />);
     const tile = container.querySelector('[data-bento-tile="surfaces"]') as HTMLElement;
-    expect(tile.querySelectorAll('[data-surface-block]')).toHaveLength(8);
+    expect(tile.textContent).toContain('6 Public');
+
+    const list = tile.querySelector('ul');
+    expect(list).toBeTruthy();
+    const links = Array.from(tile.querySelectorAll('ul li a[data-surface-block]'));
+    expect(links).toHaveLength(6);
+    expect(links.map((link) => link.getAttribute('data-surface-block'))).toEqual([
+      'design',
+      'atelier',
+      'blog',
+      'check',
+      'draw',
+      'demo',
+    ]);
+    for (const link of links) {
+      expect(link.hasAttribute('role')).toBe(false);
+    }
+
+    const hrefs = links.map((link) => link.getAttribute('href') ?? '');
+    expect(hrefs.some((href) => href.includes('lab.sonagi.space'))).toBe(false);
+    expect(tile.innerHTML).not.toContain('lab.sonagi.space');
+    expect(tile.innerHTML).not.toContain('code.sonagi.space');
 
     const blog = tile.querySelector('[data-surface-block="blog"]') as HTMLElement;
     fireEvent.focus(blog);
@@ -147,11 +257,12 @@ describe('Specimen 4×2 interactive bento', () => {
     expect(tile.textContent).toContain('blog.sonagi.space');
     expect(tile.textContent).toContain('--sng-*');
 
-    const design = tile.querySelector('[data-surface-block="design"]') as HTMLElement;
-    fireEvent.mouseEnter(design);
+    const demo = tile.querySelector('[data-surface-block="demo"]') as HTMLElement;
+    fireEvent.mouseEnter(demo);
     expect(tile.querySelector('[data-active-surface]')?.getAttribute('data-active-surface')).toBe(
-      'design'
+      'demo'
     );
+    expect(tile.textContent).toContain('demo.sonagi.space');
     expect(tile.textContent).toContain('--mds-*');
   });
 });

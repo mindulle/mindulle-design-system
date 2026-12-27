@@ -114,12 +114,12 @@ export function SpecimenShell({ active = 'specimen', children }: SpecimenShellPr
               </a>
               <span aria-hidden="true">·</span>
               <a
-                href="https://code.sonagi.space"
+                href="https://draw.sonagi.space"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mds-focus-ring inline-flex items-center min-h-11 sm:min-h-10 text-fd-muted-foreground hover:text-brand-primary underline underline-offset-4 transition-colors"
               >
-                code.sonagi.space
+                draw.sonagi.space
               </a>
             </div>
             <span>DESIGN.SONAGI.SPACE</span>

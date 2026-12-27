@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { SpecimenShell } from '@/components/specimen/SpecimenShell';
 import { SpecimenBento } from '@/components/specimen/SpecimenBento';
-import { SingleSeedMark } from '@/components/specimen/SingleSeedMark';
+import { LivingSeed } from '@/components/specimen/LivingSeed';
 
 const SPEC_STRIP = [
   { label: 'Stem', value: '2px' },
@@ -48,28 +48,7 @@ export default function HomePage() {
         </div>
 
         <div className="relative z-10 flex items-center justify-center lg:col-span-1">
-          <div className="relative flex aspect-square w-56 items-center justify-center rounded-sm border-2 border-fd-border bg-fd-background sm:w-64">
-            <span
-              aria-hidden="true"
-              className="absolute top-2 left-2 h-4 w-4 border-t-2 border-l-2 border-brand-primary"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute top-2 right-2 h-4 w-4 border-t-2 border-r-2 border-brand-primary"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute bottom-2 left-2 h-4 w-4 border-b-2 border-l-2 border-brand-primary"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute bottom-2 right-2 h-4 w-4 border-b-2 border-r-2 border-brand-primary"
-            />
-            <SingleSeedMark className="h-36 w-36 text-fd-foreground sm:h-44 sm:w-44" />
-            <span className="absolute bottom-3 left-3 right-3 text-center font-mono text-xs-tight uppercase tracking-wider text-fd-muted-foreground">
-              The Single Seed · Option 01
-            </span>
-          </div>
+          <LivingSeed />
         </div>
       </section>
 

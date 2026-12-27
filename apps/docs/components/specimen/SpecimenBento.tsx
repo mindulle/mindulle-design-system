@@ -30,6 +30,7 @@ import {
   MdsUploadIcon,
   MdsExternalLinkIcon,
 } from '@mindulle/icons';
+import { copyTextToClipboard } from '@/lib/clipboard';
 
 const ICON_LIST: { name: string; Icon: React.ElementType }[] = [
   { name: 'MdsAddIcon', Icon: MdsAddIcon },
@@ -65,7 +66,14 @@ const TYPE_FAMILIES = [
   { key: 'mono', label: 'Technical Mono', className: 'font-mono' },
 ] as const;
 
+/** Public ecosystem surfaces only — internal lab subdomains are never exposed. */
 const SURFACES = [
+  {
+    name: 'design',
+    domain: 'design.sonagi.space',
+    namespace: '--mds-*',
+    href: 'https://design.sonagi.space',
+  },
   {
     name: 'atelier',
     domain: 'atelier.sonagi.space',
@@ -79,45 +87,37 @@ const SURFACES = [
     href: 'https://blog.sonagi.space',
   },
   {
-    name: 'draw',
-    domain: 'draw.sonagi.space',
-    namespace: '--mds-*',
-    href: 'https://draw.sonagi.space',
-  },
-  {
     name: 'check',
     domain: 'check.sonagi.space',
     namespace: '--mds-*',
     href: 'https://check.sonagi.space',
   },
   {
-    name: 'lab',
-    domain: 'lab.sonagi.space',
+    name: 'draw',
+    domain: 'draw.sonagi.space',
     namespace: '--mds-*',
-    href: 'https://lab.sonagi.space',
+    href: 'https://draw.sonagi.space',
   },
   {
-    name: 'wiki',
-    domain: 'wiki.lab.sonagi.space',
+    name: 'demo',
+    domain: 'demo.sonagi.space',
     namespace: '--mds-*',
-    href: 'https://wiki.lab.sonagi.space',
-  },
-  {
-    name: 'decisions',
-    domain: 'decisions.lab.sonagi.space',
-    namespace: '--mds-*',
-    href: 'https://decisions.lab.sonagi.space',
-  },
-  {
-    name: 'design',
-    domain: 'design.sonagi.space',
-    namespace: '--mds-*',
-    href: 'https://design.sonagi.space',
+    href: 'https://demo.sonagi.space',
   },
 ] as const;
 
+const COLOR_TOKEN_SNIPPETS = {
+  day: '--mds-color-background-base: #FBF9F5;\n--mds-color-brand-primary: #9e5a03;',
+  night: '--mds-color-background-base: #111318;\n--mds-color-brand-primary: #EAB308;',
+} as const;
+
+type CopyStatus = 'idle' | 'success' | 'error';
+
 function useCopyFeedback() {
-  const [copied, setCopied] = useState<string | null>(null);
+  const [feedback, setFeedback] = useState<{ status: CopyStatus; label: string }>({
+    status: 'idle',
+    label: '',
+  });
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -126,37 +126,46 @@ function useCopyFeedback() {
     };
   }, []);
 
-  const copy = (text: string, label: string) => {
-    try {
-      if (typeof navigator !== 'undefined' && navigator.clipboard) {
-        void navigator.clipboard.writeText(text);
-      }
-    } catch {
-      // clipboard may be unavailable in restricted contexts
-    }
-    setCopied(label);
+  const copy = async (text: string, successLabel: string) => {
+    const ok = await copyTextToClipboard(text);
+    setFeedback(
+      ok ? { status: 'success', label: successLabel } : { status: 'error', label: '복사 실패' }
+    );
     if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopied(null), 1600);
+    timer.current = setTimeout(() => setFeedback({ status: 'idle', label: '' }), ok ? 1800 : 2400);
   };
 
-  return { copied, copy };
+  return { feedback, copy };
 }
 
-const TILE_BASE =
-  'group relative flex min-h-80 flex-col justify-between gap-4 overflow-hidden rounded-sm border-2 p-5 text-left transition-colors';
-const TILE_LIGHT = `${TILE_BASE} border-fd-border bg-fd-card text-fd-foreground`;
-const KICKER = 'font-mono text-xs-tight font-semibold uppercase tracking-label text-brand-primary';
+const TILE =
+  'group relative flex flex-col overflow-hidden rounded-sm border-2 p-5 text-left transition-colors';
+const KICKER = 'font-mono text-xs-tight font-semibold uppercase tracking-label';
 const META = 'font-mono text-xs-tight uppercase tracking-wider text-fd-muted-foreground';
 const FOOTER_LINK =
   'mds-focus-ring inline-flex items-center min-h-10 font-mono text-xs-tight font-semibold uppercase tracking-wider text-brand-primary hover:text-fd-foreground transition-colors';
+const INHERIT_LINK =
+  'mds-focus-ring inline-flex items-center min-h-10 font-mono text-xs-tight font-semibold uppercase tracking-wider underline underline-offset-4 text-current transition-opacity hover:opacity-75';
 
-function TileHeader({ index, name, value }: { index: string; name: string; value: string }) {
+function TileHeader({
+  index,
+  name,
+  value,
+  inherit = false,
+}: {
+  index: string;
+  name: string;
+  value: string;
+  inherit?: boolean;
+}) {
   return (
     <div className="flex items-baseline justify-between gap-2">
-      <span className={KICKER}>
+      <span className={`${KICKER} ${inherit ? 'text-current' : 'text-brand-primary'}`}>
         {index} · {name}
       </span>
-      <span className="font-mono text-sm-tight font-semibold tracking-wide text-brand-primary">
+      <span
+        className={`font-mono text-sm-tight font-semibold tracking-wide ${inherit ? 'text-current' : 'text-brand-primary'}`}
+      >
         {value}
       </span>
     </div>
@@ -164,16 +173,28 @@ function TileHeader({ index, name, value }: { index: string; name: string; value
 }
 
 export function SpecimenBento() {
-  // 01 Laws: also force drawn state once user interacts for keyboard/touch parity.
+  // 01 Laws: interaction parity for keyboard/touch as well as hover/focus.
   const [lawsDrawn, setLawsDrawn] = useState(false);
 
   // 02 Color
   const [colorNight, setColorNight] = useState(false);
   const colorFeedback = useCopyFeedback();
+  const colorCopyLabel =
+    colorFeedback.feedback.status === 'success'
+      ? 'Copied'
+      : colorFeedback.feedback.status === 'error'
+        ? '복사 실패'
+        : 'Copy token';
 
-  // 03 Type
+  // 03 Type — explicit click/keyboard only; no onMouseEnter mutation.
   const [typeIndex, setTypeIndex] = useState(0);
+  const [typeRevealed, setTypeRevealed] = useState(false);
   const type = TYPE_FAMILIES[typeIndex];
+  const nextType = TYPE_FAMILIES[(typeIndex + 1) % TYPE_FAMILIES.length];
+  const cycleType = () => {
+    setTypeIndex((i) => (i + 1) % TYPE_FAMILIES.length);
+    setTypeRevealed(true);
+  };
 
   // 04 Icons
   const iconFeedback = useCopyFeedback();
@@ -183,7 +204,7 @@ export function SpecimenBento() {
   const [launchKey, setLaunchKey] = useState(0);
   const launchMotion = () => setLaunchKey((k) => k + 1);
 
-  // 06 UI
+  // 06 UI Studio
   const [inputValue, setInputValue] = useState('겨울 끝, 민들레');
   const [actionCount, setActionCount] = useState(0);
 
@@ -192,7 +213,7 @@ export function SpecimenBento() {
   const [errataPinned, setErrataPinned] = useState(false);
   const errataCorrected = errataHovered || errataPinned;
 
-  // 08 Surfaces
+  // 08 Surfaces (public six)
   const [activeSurface, setActiveSurface] = useState<string>(SURFACES[0].name);
   const surface = SURFACES.find((item) => item.name === activeSurface) ?? SURFACES[0];
 
@@ -200,217 +221,14 @@ export function SpecimenBento() {
     <section
       aria-label="Mindulle Specimen interactive bento directory"
       data-bento-grid=""
-      className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+      className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12"
     >
-      {/* 01 Laws */}
-      <Link
-        href="/rules"
-        data-bento-tile="laws"
-        onMouseEnter={() => setLawsDrawn(true)}
-        onFocus={() => setLawsDrawn(true)}
-        className={`${TILE_LIGHT} mds-focus-ring no-underline hover:border-brand-primary`}
-      >
-        <TileHeader index="01" name="Laws" value="2·4·6" />
-        <div className="relative flex flex-1 items-center justify-center py-2" aria-hidden="true">
-          <svg viewBox="0 0 200 120" className="h-28 w-full">
-            <rect
-              x="32"
-              y="18"
-              width="136"
-              height="84"
-              fill="none"
-              stroke="currentColor"
-              strokeOpacity="0.18"
-              strokeWidth="1"
-            />
-            <path
-              d="M 32 102 L 32 18"
-              pathLength={1}
-              stroke="var(--mds-color-brand-primary)"
-              strokeWidth="2"
-              className={`mds-trim-path mds-delay-0 ${lawsDrawn ? 'is-drawn' : ''}`}
-            />
-            <path
-              d="M 168 42 Q 168 18 144 18"
-              pathLength={1}
-              fill="none"
-              stroke="var(--mds-color-brand-primary)"
-              strokeWidth="2"
-              className={`mds-trim-path mds-delay-60 ${lawsDrawn ? 'is-drawn' : ''}`}
-            />
-            <path
-              d="M 32 102 L 168 102"
-              pathLength={1}
-              stroke="var(--mds-color-brand-primary)"
-              strokeWidth="2"
-              strokeDasharray="1"
-              className={`mds-trim-path mds-delay-120 ${lawsDrawn ? 'is-drawn' : ''}`}
-            />
-            <line
-              x1="32"
-              y1="96"
-              x2="168"
-              y2="96"
-              stroke="currentColor"
-              strokeOpacity="0.25"
-              strokeWidth="1"
-              strokeDasharray="2 4"
-            />
-            <line
-              x1="32"
-              y1="90"
-              x2="168"
-              y2="90"
-              stroke="currentColor"
-              strokeOpacity="0.25"
-              strokeWidth="1"
-              strokeDasharray="2 4"
-            />
-          </svg>
-        </div>
-        <div>
-          <div className="flex flex-wrap items-center gap-2 mb-2">
-            {['2px', '4px', '6px'].map((label, i) => (
-              <span
-                key={label}
-                className={`mds-law-label mds-delay-${i * 60} ${lawsDrawn ? 'is-lit' : ''} rounded-sm border border-fd-border px-2 py-1 font-mono text-xs-tight font-semibold text-fd-foreground`}
-              >
-                {label}
-              </span>
-            ))}
-          </div>
-          <span className={FOOTER_LINK}>Open Rules →</span>
-        </div>
-      </Link>
-
-      {/* 02 Color */}
-      <div data-bento-tile="color" className={TILE_LIGHT}>
-        <TileHeader index="02" name="Color" value="85 : 15" />
-        <button
-          type="button"
-          aria-label="85:15 색 비율 DAY / NIGHT 전환"
-          aria-pressed={colorNight}
-          data-color-mode={colorNight ? 'night' : 'day'}
-          onClick={() => setColorNight((v) => !v)}
-          className={`mds-focus-ring flex flex-1 flex-col justify-between rounded-sm border-2 p-3 text-left cursor-pointer transition-colors ${
-            colorNight
-              ? 'bg-night-canvas border-night-amber text-night-ink'
-              : 'bg-day-paper border-day-amber text-ink'
-          }`}
-        >
-          <span
-            className={`font-mono text-xs-tight uppercase tracking-wider ${colorNight ? 'text-night-amber' : 'text-day-amber'}`}
-          >
-            {colorNight ? 'NIGHT' : 'DAY'} · Click to flip
-          </span>
-          <div className="flex items-end justify-between gap-3">
-            <span className="font-mono text-xs-tight leading-relaxed">
-              <span className="block">{colorNight ? '#111318' : '#FBF9F5'}</span>
-              <span className={`block ${colorNight ? 'text-night-amber' : 'text-day-amber'}`}>
-                {colorNight ? '#EAB308' : '#9e5a03'}
-              </span>
-            </span>
-            <span
-              aria-hidden="true"
-              className={`block h-14 w-4 rounded-sm ${colorNight ? 'bg-night-amber' : 'bg-day-amber'}`}
-            />
-          </div>
-        </button>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <button
-            type="button"
-            onClick={() =>
-              colorFeedback.copy(
-                colorNight ? '--mds-night: #111318 #EAB308' : '--mds-day: #FBF9F5 #9e5a03',
-                colorNight ? 'NIGHT token copied' : 'DAY token copied'
-              )
-            }
-            className="mds-focus-ring inline-flex items-center min-h-10 rounded-sm border-2 border-fd-border px-3 font-mono text-xs-tight font-semibold uppercase tracking-wider text-fd-foreground hover:border-brand-primary transition-colors cursor-pointer bg-fd-background"
-          >
-            {colorFeedback.copied ? 'Copied' : 'Copy token'}
-          </button>
-          {colorFeedback.copied && (
-            <span role="status" className="font-mono text-xs-tight text-brand-primary">
-              {colorFeedback.copied}
-            </span>
-          )}
-          <Link href="/docs/foundations/colors" className={FOOTER_LINK}>
-            Colors →
-          </Link>
-        </div>
-      </div>
-
-      {/* 03 Type */}
-      <div data-bento-tile="type" className={TILE_LIGHT}>
-        <TileHeader index="03" name="Type" value="Aa 가나다" />
-        <button
-          type="button"
-          aria-label="타입 패밀리 전환"
-          aria-pressed={typeIndex > 0}
-          data-type-family={type.key}
-          onClick={() => setTypeIndex((i) => (i + 1) % TYPE_FAMILIES.length)}
-          onMouseEnter={() => setTypeIndex((i) => (i + 1) % TYPE_FAMILIES.length)}
-          className="mds-focus-ring relative flex flex-1 flex-col justify-center overflow-hidden rounded-sm border border-fd-border bg-fd-muted p-3 text-left cursor-pointer"
-        >
-          <span aria-hidden="true" className="mds-baseline-grid absolute inset-0" />
-          <span className={`relative text-4xl leading-tight text-fd-foreground ${type.className}`}>
-            Aa 가나다
-          </span>
-          <span
-            className={`relative mt-2 font-mono text-xs-tight uppercase tracking-wider ${META}`}
-          >
-            {type.label}
-          </span>
-        </button>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className={META}>Click to swap</span>
-          <Link href="/docs/foundations/typography" className={FOOTER_LINK}>
-            Typography →
-          </Link>
-        </div>
-      </div>
-
-      {/* 04 Icons */}
-      <div data-bento-tile="icons" className={TILE_LIGHT}>
-        <TileHeader index="04" name="Icons" value="25 Monoline" />
-        <div className="grid grid-cols-5 gap-1.5" aria-label="Mds monoline icons">
-          {ICON_LIST.map(({ name, Icon }) => (
-            <button
-              key={name}
-              type="button"
-              aria-label={`${name} 아이콘 이름 복사`}
-              title={name}
-              data-icon-name={name}
-              onClick={() => iconFeedback.copy(name, name)}
-              className="mds-icon-cell mds-focus-ring inline-flex h-9 w-full items-center justify-center rounded-sm border border-fd-border bg-fd-background text-fd-foreground hover:border-brand-primary transition-colors cursor-pointer"
-            >
-              <Icon size={18} strokeWidth={2} aria-hidden="true" />
-            </button>
-          ))}
-        </div>
-        <div className="flex items-center justify-between gap-2">
-          <span role="status" className="font-mono text-xs-tight text-brand-primary">
-            {iconFeedback.copied ? `Copied · ${iconFeedback.copied}` : 'Click an icon to copy'}
-          </span>
-          <Link href="/docs/foundations/iconography" className={FOOTER_LINK}>
-            Icons →
-          </Link>
-        </div>
-      </div>
-
-      {/* 05 Motion — dark Wise homage */}
+      {/* 05 · MOTION — wide dark ink hero tile (row 1: 6 cols) */}
       <div
         data-bento-tile="motion"
-        className="mds-night-surface relative flex min-h-80 flex-col justify-between gap-4 overflow-hidden rounded-sm border-2 p-5 text-left"
+        className="mds-night-surface relative flex min-h-80 flex-col justify-between gap-4 overflow-hidden rounded-sm border-2 p-5 text-left sm:col-span-1 lg:col-span-6"
       >
-        <div className="flex items-baseline justify-between gap-2">
-          <span className="font-mono text-xs-tight font-semibold uppercase tracking-label text-night-amber">
-            05 · Motion
-          </span>
-          <span className="font-mono text-sm-tight font-semibold tracking-wide text-night-amber">
-            85%
-          </span>
-        </div>
+        <TileHeader index="05" name="Motion" value="85%" />
 
         <button
           type="button"
@@ -419,72 +237,98 @@ export function SpecimenBento() {
           data-motion-launch={launchKey}
           onClick={launchMotion}
           onMouseEnter={launchMotion}
-          className="mds-focus-ring relative flex flex-1 flex-col justify-center rounded-sm border-2 border-night-amber bg-night-canvas p-3 text-left cursor-pointer"
+          className="mds-focus-ring relative flex flex-1 flex-col justify-center border-0 bg-transparent p-0 text-left cursor-pointer"
         >
-          <div className="relative h-28 w-60 max-w-full">
-            <svg viewBox="0 0 240 108" className="absolute inset-0 h-full w-full">
+          <div className="relative flex flex-1 items-center justify-center">
+            <svg
+              viewBox="0 0 520 180"
+              className="h-44 w-full"
+              role="img"
+              aria-label="85% tension cubic-bezier curve versus linear easing"
+            >
               <line
-                x1="16"
-                y1="88"
-                x2="224"
-                y2="88"
+                x1="24"
+                y1="150"
+                x2="496"
+                y2="150"
                 stroke="currentColor"
-                strokeOpacity="0.2"
+                strokeOpacity="0.22"
                 strokeWidth="1"
               />
               <line
-                x1="16"
-                y1="48"
-                x2="224"
-                y2="48"
+                x1="24"
+                y1="92"
+                x2="496"
+                y2="92"
                 stroke="currentColor"
-                strokeOpacity="0.12"
+                strokeOpacity="0.14"
                 strokeWidth="1"
                 strokeDasharray="3 4"
               />
               <line
-                x1="16"
-                y1="16"
-                x2="16"
-                y2="88"
+                x1="24"
+                y1="34"
+                x2="496"
+                y2="34"
                 stroke="currentColor"
-                strokeOpacity="0.2"
+                strokeOpacity="0.22"
+                strokeWidth="1"
+              />
+              <line
+                x1="24"
+                y1="34"
+                x2="24"
+                y2="150"
+                stroke="currentColor"
+                strokeOpacity="0.22"
+                strokeWidth="1"
+              />
+              <line
+                x1="496"
+                y1="34"
+                x2="496"
+                y2="150"
+                stroke="currentColor"
+                strokeOpacity="0.22"
                 strokeWidth="1"
               />
               <path
-                d="M 16 88 L 224 16"
+                d="M 24 150 L 496 34"
                 fill="none"
                 stroke="currentColor"
-                strokeOpacity={motionMode === 'linear' ? 0.9 : 0.3}
+                strokeOpacity={motionMode === 'linear' ? 0.9 : 0.28}
                 strokeWidth="1"
-                strokeDasharray="4 4"
+                strokeDasharray="5 5"
               />
               <path
-                d="M 16 88 C 68 88 112 16 224 16"
+                d="M 24 150 C 160 150 300 34 496 34"
                 fill="none"
-                stroke="#EAB308"
-                strokeOpacity={motionMode === '85' ? 1 : 0.35}
+                stroke="var(--mds-color-brand-primary)"
+                strokeOpacity={motionMode === '85' ? 1 : 0.4}
                 strokeWidth="2"
               />
+              <circle
+                key={`${launchKey}-${motionMode}`}
+                cx="0"
+                cy="0"
+                r="6"
+                fill="var(--mds-color-brand-primary)"
+                className={`mds-motion-dot ${
+                  launchKey > 0
+                    ? `mds-motion-dot--run ${motionMode === 'linear' ? 'mds-motion-dot--linear' : ''}`
+                    : ''
+                }`}
+              />
             </svg>
-            <span
-              key={`${launchKey}-${motionMode}`}
-              aria-hidden="true"
-              className={`absolute left-0 top-0 block h-2.5 w-2.5 rounded-full bg-night-amber ${
-                launchKey > 0
-                  ? `mds-motion-dot mds-motion-dot--run ${motionMode === 'linear' ? 'mds-motion-dot--linear' : ''}`
-                  : 'mds-motion-dot'
-              }`}
-            />
           </div>
-          <span className="mt-2 font-mono text-xs-tight tracking-wide text-night-ink">
-            cubic-bezier(0.15, 0.85, 0.25, 1) · 280ms
+          <span className="mt-1 font-mono text-xs-tight tracking-wide text-night-ink">
+            Click or hover to launch · {motionMode === '85' ? '85% tension' : 'linear'} · 280ms
           </span>
         </button>
 
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div
-            className="inline-flex items-center gap-1 rounded-sm border border-night-amber p-1"
+            className="inline-flex items-center gap-1 rounded-sm border-2 border-night-amber p-1"
             role="group"
             aria-label="모션 비교 전환"
           >
@@ -493,7 +337,7 @@ export function SpecimenBento() {
               aria-pressed={motionMode === '85'}
               data-motion-compare="85"
               onClick={() => setMotionMode('85')}
-              className={`mds-focus-ring inline-flex min-h-10 items-center rounded-sm px-2 font-mono text-xs-tight font-semibold ${
+              className={`mds-focus-ring inline-flex min-h-10 items-center rounded-sm px-3 font-mono text-xs-tight font-semibold ${
                 motionMode === '85' ? 'bg-night-amber text-night-canvas' : 'text-night-ink'
               }`}
             >
@@ -504,13 +348,22 @@ export function SpecimenBento() {
               aria-pressed={motionMode === 'linear'}
               data-motion-compare="linear"
               onClick={() => setMotionMode('linear')}
-              className={`mds-focus-ring inline-flex min-h-10 items-center rounded-sm px-2 font-mono text-xs-tight font-semibold ${
+              className={`mds-focus-ring inline-flex min-h-10 items-center rounded-sm px-3 font-mono text-xs-tight font-semibold ${
                 motionMode === 'linear' ? 'bg-night-amber text-night-canvas' : 'text-night-ink'
               }`}
             >
               Linear
             </button>
           </div>
+
+          <span
+            data-motion-readout=""
+            data-motion-status={launchKey > 0 ? 'running' : 'ready'}
+            className="font-mono text-xs-tight font-semibold tracking-wide text-night-amber"
+          >
+            {motionMode === '85' ? '85% tension · 280ms' : 'Linear · 280ms'}
+          </span>
+
           <Link
             href="/docs/foundations/motion"
             className="mds-focus-ring inline-flex items-center min-h-10 font-mono text-xs-tight font-semibold uppercase tracking-wider text-night-amber hover:text-night-ink transition-colors"
@@ -520,11 +373,337 @@ export function SpecimenBento() {
         </div>
       </div>
 
-      {/* 06 UI */}
-      <div data-bento-tile="ui" className={TILE_LIGHT}>
-        <TileHeader index="06" name="UI" value="22" />
-        <div className="flex flex-1 flex-col justify-center gap-3">
-          <div className="flex flex-wrap items-center gap-2">
+      {/* 01 · LAWS — 3 cols, full tile surface inversion on hover/focus */}
+      <Link
+        href="/rules"
+        data-bento-tile="laws"
+        onMouseEnter={() => setLawsDrawn(true)}
+        onFocus={() => setLawsDrawn(true)}
+        className="mds-laws-tile mds-focus-ring group relative flex min-h-80 flex-col justify-between overflow-hidden rounded-sm border-2 p-5 no-underline sm:col-span-1 lg:col-span-3"
+      >
+        <TileHeader index="01" name="Laws" value="2 · 4 · 6" />
+
+        <div className="relative flex flex-1 items-center justify-center py-2" aria-hidden="true">
+          <svg viewBox="0 0 200 120" className="h-28 w-full">
+            <rect
+              x="10"
+              y="12"
+              width="180"
+              height="96"
+              fill="none"
+              stroke="currentColor"
+              strokeOpacity="0.65"
+              strokeWidth="1"
+            />
+            <path
+              d="M 10 108 L 10 12"
+              pathLength={1}
+              stroke="var(--mds-color-brand-primary)"
+              strokeWidth="2"
+              className={`mds-trim-path mds-delay-0 ${lawsDrawn ? 'is-drawn' : ''}`}
+            />
+            <path
+              d="M 190 38 Q 190 12 164 12"
+              pathLength={1}
+              fill="none"
+              stroke="var(--mds-color-brand-primary)"
+              strokeWidth="2"
+              className={`mds-trim-path mds-delay-60 ${lawsDrawn ? 'is-drawn' : ''}`}
+            />
+            <path
+              d="M 10 108 L 190 108"
+              pathLength={1}
+              stroke="var(--mds-color-brand-primary)"
+              strokeWidth="2"
+              className={`mds-trim-path mds-delay-120 ${lawsDrawn ? 'is-drawn' : ''}`}
+            />
+            <line
+              x1="10"
+              y1="98"
+              x2="190"
+              y2="98"
+              stroke="currentColor"
+              strokeOpacity="0.65"
+              strokeWidth="1"
+              strokeDasharray="2 4"
+            />
+            <line
+              x1="10"
+              y1="92"
+              x2="190"
+              y2="92"
+              stroke="currentColor"
+              strokeOpacity="0.65"
+              strokeWidth="1"
+              strokeDasharray="2 4"
+            />
+          </svg>
+        </div>
+
+        <div>
+          <div className="mb-2 flex flex-wrap items-center gap-2">
+            {['2px', '4px', '6px'].map((label, i) => (
+              <span
+                key={label}
+                className={`mds-law-label mds-delay-${i * 60} ${lawsDrawn ? 'is-lit' : ''} rounded-sm border border-current px-2 py-1 font-mono text-xs-tight font-semibold`}
+              >
+                {label}
+              </span>
+            ))}
+          </div>
+          <span className={INHERIT_LINK}>Open Rules →</span>
+        </div>
+      </Link>
+
+      {/* 02 · COLOR — full-bleed 85/15 split, 3 cols */}
+      <div
+        data-bento-tile="color"
+        data-color-mode={colorNight ? 'night' : 'day'}
+        className={`relative flex min-h-80 flex-col overflow-hidden rounded-sm border-2 text-left transition-colors sm:col-span-1 lg:col-span-3 ${
+          colorNight ? 'border-night-amber' : 'border-day-amber'
+        }`}
+      >
+        <button
+          type="button"
+          aria-label="85:15 색 비율 DAY / NIGHT 전환"
+          aria-pressed={colorNight}
+          onClick={() => setColorNight((v) => !v)}
+          className="mds-focus-ring mds-focus-ring--inset absolute inset-0 z-0 cursor-pointer border-0 bg-transparent"
+        />
+
+        <div
+          className={`pointer-events-none relative z-10 flex flex-1 flex-col justify-between p-5 transition-colors ${
+            colorNight ? 'bg-night-canvas text-night-ink' : 'bg-day-paper text-ink'
+          }`}
+        >
+          <div className="flex items-baseline justify-between gap-2">
+            <span
+              className={`font-mono text-xs-tight font-semibold uppercase tracking-label ${
+                colorNight ? 'text-night-amber' : 'text-day-amber'
+              }`}
+            >
+              02 · Color
+            </span>
+            <span
+              className={`font-mono text-sm-tight font-semibold tracking-wide ${
+                colorNight ? 'text-night-amber' : 'text-day-amber'
+              }`}
+            >
+              85 : 15
+            </span>
+          </div>
+
+          <div className="flex items-end justify-between gap-2">
+            <span className="font-cinematic text-7xl leading-none tracking-tight">
+              85<span className="text-4xl">%</span>
+            </span>
+            <span className="font-mono text-xs-tight leading-relaxed">
+              <span className="block">{colorNight ? '#111318' : '#FBF9F5'}</span>
+              <span className={`block ${colorNight ? 'text-night-amber' : 'text-day-amber'}`}>
+                {colorNight ? 'NIGHT' : 'DAY'}
+              </span>
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span role="status" className="font-mono text-xs-tight uppercase tracking-wider">
+              {colorFeedback.feedback.status === 'idle'
+                ? 'Click to flip'
+                : colorFeedback.feedback.label}
+            </span>
+            <Link
+              href="/docs/foundations/colors"
+              className={`mds-focus-ring pointer-events-auto inline-flex min-h-10 items-center font-mono text-xs-tight font-semibold uppercase tracking-wider underline underline-offset-4 ${
+                colorNight ? 'text-night-amber' : 'text-day-amber'
+              }`}
+            >
+              Colors →
+            </Link>
+          </div>
+        </div>
+
+        <div
+          className={`pointer-events-auto relative z-10 flex min-h-16 items-center justify-between gap-2 px-4 py-2 transition-colors ${
+            colorNight ? 'bg-night-amber text-night-canvas' : 'bg-day-amber text-white'
+          }`}
+        >
+          <span className="font-mono text-xs-tight font-semibold tracking-wide">
+            15% {colorNight ? '#EAB308' : '#9e5a03'}
+          </span>
+          <button
+            type="button"
+            onClick={() =>
+              colorFeedback.copy(
+                colorNight ? COLOR_TOKEN_SNIPPETS.night : COLOR_TOKEN_SNIPPETS.day,
+                colorNight ? 'NIGHT token copied' : 'DAY token copied'
+              )
+            }
+            className="mds-focus-ring inline-flex min-h-10 items-center rounded-sm border-2 border-current bg-transparent px-2 font-mono text-xs-tight font-semibold uppercase tracking-wider cursor-pointer"
+          >
+            {colorCopyLabel}
+          </button>
+        </div>
+      </div>
+
+      {/* 03 · TYPE — 4 cols, oversized sculptural specimen, click-only cycle */}
+      <div
+        data-bento-tile="type"
+        data-type-family={type.key}
+        className="mds-type-tile group relative flex min-h-72 flex-col justify-between overflow-hidden rounded-sm border-2 border-fd-border p-5 text-left transition-colors sm:col-span-1 lg:col-span-4"
+      >
+        <TileHeader index="03" name="Type" value="Aa 가나다" inherit />
+
+        <button
+          type="button"
+          aria-label={`타입 패밀리 전환 — 현재 ${type.label}, 다음 ${nextType.label}`}
+          data-type-family={type.key}
+          onClick={cycleType}
+          className="mds-focus-ring relative flex flex-1 flex-col justify-center overflow-hidden rounded-sm border-0 bg-transparent p-0 text-left cursor-pointer"
+        >
+          <span
+            aria-hidden="true"
+            className={`mds-baseline-grid pointer-events-none absolute inset-0 ${typeRevealed ? 'is-revealed' : ''}`}
+          />
+          <span
+            className={`relative block text-6xl leading-none tracking-tight sm:text-7xl ${type.className}`}
+          >
+            Aa 가나다
+          </span>
+          <span
+            data-type-state=""
+            aria-live="polite"
+            className="relative mt-3 block font-mono text-xs-tight uppercase tracking-wider opacity-80"
+          >
+            {type.label} · 현재
+          </span>
+        </button>
+
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="font-mono text-xs-tight uppercase tracking-wider opacity-80">
+            Click to swap → {nextType.label}
+          </span>
+          <Link href="/docs/foundations/typography" className={INHERIT_LINK}>
+            Typography →
+          </Link>
+        </div>
+      </div>
+
+      {/* 04 · ICONS — 5 cols, open gallery of 25 monoline glyphs */}
+      <div
+        data-bento-tile="icons"
+        className={`${TILE} min-h-72 border-fd-border bg-fd-card p-5 text-fd-foreground sm:col-span-1 lg:col-span-5`}
+      >
+        <TileHeader index="04" name="Icons" value="25 Monoline" />
+
+        <div
+          className="grid flex-1 grid-cols-5 items-center gap-1 py-2"
+          aria-label="Mds monoline icons"
+        >
+          {ICON_LIST.map(({ name, Icon }) => (
+            <button
+              key={name}
+              type="button"
+              aria-label={`${name} 아이콘 이름 복사`}
+              title={name}
+              data-icon-name={name}
+              onClick={() => iconFeedback.copy(name, name)}
+              className="mds-icon-cell mds-focus-ring inline-flex h-10 w-full items-center justify-center rounded-sm border-0 bg-transparent text-current transition-colors cursor-pointer"
+            >
+              <Icon size={22} strokeWidth={2} aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+
+        <div className="flex items-center justify-between gap-2">
+          <span role="status" className="font-mono text-xs-tight text-brand-primary">
+            {iconFeedback.feedback.status === 'success'
+              ? `Copied · ${iconFeedback.feedback.label}`
+              : iconFeedback.feedback.status === 'error'
+                ? '복사 실패'
+                : 'Click an icon to copy'}
+          </span>
+          <Link href="/docs/foundations/iconography" className={FOOTER_LINK}>
+            Icons →
+          </Link>
+        </div>
+      </div>
+
+      {/* 07 · ERRATA — 3 cols, full-bleed anti-pattern → inverted flat correction */}
+      <div
+        data-bento-tile="errata"
+        data-corrected={errataCorrected ? 'true' : 'false'}
+        data-errata-card=""
+        className="mds-errata-tile group relative flex min-h-72 flex-col justify-between overflow-hidden rounded-sm border-2 bg-fd-card p-5 text-left text-fd-foreground sm:col-span-1 lg:col-span-3"
+        onMouseEnter={() => setErrataHovered(true)}
+        onMouseLeave={() => setErrataHovered(false)}
+        onFocus={() => setErrataHovered(true)}
+        onBlur={() => setErrataHovered(false)}
+      >
+        <TileHeader index="07" name="Errata" value="Do / Don't" inherit />
+
+        <button
+          type="button"
+          data-errata-toggle=""
+          aria-label="Errata 교정 전후 전환"
+          aria-pressed={errataPinned}
+          onClick={() => setErrataPinned((p) => !p)}
+          className="mds-focus-ring relative flex flex-1 flex-col justify-center gap-2 overflow-hidden border-0 bg-transparent p-0 text-left cursor-pointer"
+        >
+          <span
+            aria-hidden="true"
+            className="mds-errata-cross pointer-events-none absolute inset-0 flex items-center justify-center"
+          >
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="h-full w-full">
+              <line
+                x1="0"
+                y1="0"
+                x2="100"
+                y2="100"
+                stroke="var(--mds-color-state-danger)"
+                strokeWidth="2"
+                vectorEffect="non-scaling-stroke"
+              />
+              <line
+                x1="100"
+                y1="0"
+                x2="0"
+                y2="100"
+                stroke="var(--mds-color-state-danger)"
+                strokeWidth="2"
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
+          </span>
+          <span className="relative block font-cinematic text-4xl leading-none tracking-tight">
+            {errataCorrected ? 'DO' : "DON'T"}
+          </span>
+          <span className="relative block font-mono text-sm-tight font-semibold uppercase tracking-wider">
+            {errataCorrected ? '· 2PX FLAT' : '· SHADOW'}
+          </span>
+          <span className="relative block font-mono text-xs-tight uppercase tracking-wider opacity-80">
+            {errataCorrected ? 'Corrected · 2px flat' : 'Anti-pattern specimen'}
+          </span>
+        </button>
+
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-mono text-xs-tight uppercase tracking-wider opacity-80">
+            {errataCorrected ? 'Corrected' : 'Hover / Click'}
+          </span>
+          <Link href="/errata" className={INHERIT_LINK}>
+            Errata →
+          </Link>
+        </div>
+      </div>
+
+      {/* 06 · UI STUDIO — 6 cols, spacious live @mindulle/ui strip */}
+      <div
+        data-bento-tile="ui"
+        className={`${TILE} min-h-60 border-fd-border bg-fd-card p-5 text-fd-foreground sm:col-span-1 lg:col-span-6`}
+      >
+        <TileHeader index="06" name="UI Studio" value="22" />
+
+        <div className="flex flex-1 flex-col justify-center gap-3 py-2">
+          <div className="flex flex-wrap items-center gap-3">
             <Button
               variant="primary"
               size="sm"
@@ -546,6 +725,7 @@ export function SpecimenBento() {
             placeholder="토큰 입력"
           />
         </div>
+
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Link href="/docs/components" className={FOOTER_LINK}>
             Components →
@@ -556,102 +736,49 @@ export function SpecimenBento() {
         </div>
       </div>
 
-      {/* 07 Errata */}
+      {/* 08 · SURFACES — 6 cols, 6 public ecosystem surfaces only */}
       <div
-        data-bento-tile="errata"
-        className={TILE_LIGHT}
-        onMouseEnter={() => setErrataHovered(true)}
-        onMouseLeave={() => setErrataHovered(false)}
-        onFocus={() => setErrataHovered(true)}
-        onBlur={() => setErrataHovered(false)}
+        data-bento-tile="surfaces"
+        className={`${TILE} min-h-60 border-fd-border bg-fd-card p-5 text-fd-foreground sm:col-span-1 lg:col-span-6`}
       >
-        <TileHeader index="07" name="Errata" value="Do / Don't" />
-        <button
-          type="button"
-          data-errata-toggle=""
-          aria-label="Errata 교정 전후 전환"
-          aria-pressed={errataPinned}
-          onClick={() => setErrataPinned((p) => !p)}
-          className="mds-focus-ring flex flex-1 items-center justify-center rounded-sm bg-fd-muted p-3 cursor-pointer border-0"
-        >
-          <span
-            data-corrected={errataCorrected ? 'true' : 'false'}
-            data-errata-card=""
-            className="mds-errata-card relative flex w-full flex-col gap-2 rounded-sm border-2 bg-fd-card p-3 text-left"
-          >
-            <span className="flex items-center justify-between gap-2">
-              <span className="font-mono text-xs-tight font-semibold uppercase tracking-wider text-brand-primary">
-                {errataCorrected ? 'Do · 2px flat' : "Don't · shadow + X"}
-              </span>
-              <span
-                aria-hidden="true"
-                className="mds-errata-cross inline-flex h-5 w-5 items-center justify-center text-state-danger"
-              >
-                <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none">
-                  <path
-                    d="M 4 4 L 16 16 M 16 4 L 4 16"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
-            </span>
-            <span className="block h-2 w-full rounded-full bg-fd-border" aria-hidden="true" />
-            <span className="block h-2 w-3/4 rounded-full bg-fd-border" aria-hidden="true" />
-          </span>
-        </button>
-        <div className="flex items-center justify-between gap-2">
-          <span className={META}>{errataCorrected ? 'Corrected' : 'Hover / Click'}</span>
-          <Link href="/errata" className={FOOTER_LINK}>
-            Errata →
-          </Link>
-        </div>
-      </div>
+        <TileHeader index="08" name="Surfaces" value="6 Public" />
 
-      {/* 08 Surfaces */}
-      <div data-bento-tile="surfaces" className={TILE_LIGHT}>
-        <TileHeader index="08" name="Surfaces" value="8 Live" />
-        <div
-          className="grid grid-cols-4 gap-1.5"
-          role="list"
-          aria-label="Mindulle ecosystem surfaces"
+        <ul
+          className="grid grid-cols-2 gap-2 py-2 sm:grid-cols-3"
+          aria-label="Mindulle public ecosystem surfaces"
         >
           {SURFACES.map((item) => {
             const active = item.name === activeSurface;
             return (
-              <a
-                key={item.name}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                role="listitem"
-                aria-label={`${item.name} — ${item.domain} (${item.namespace})`}
-                onMouseEnter={() => setActiveSurface(item.name)}
-                onFocus={() => setActiveSurface(item.name)}
-                data-surface-block={item.name}
-                className={`mds-focus-ring inline-flex h-10 items-center justify-center rounded-sm border px-1 font-mono text-xs-tight no-underline transition-colors ${
-                  active
-                    ? 'border-brand-primary bg-fd-muted text-brand-primary font-semibold'
-                    : 'border-fd-border bg-fd-background text-fd-foreground hover:border-brand-primary'
-                }`}
-              >
-                {item.name}
-              </a>
+              <li key={item.name}>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${item.name} — ${item.domain} (${item.namespace})`}
+                  onMouseEnter={() => setActiveSurface(item.name)}
+                  onFocus={() => setActiveSurface(item.name)}
+                  data-surface-block={item.name}
+                  className={`mds-focus-ring inline-flex h-10 w-full items-center justify-center rounded-sm border-2 px-2 font-mono text-xs-tight no-underline transition-colors ${
+                    active
+                      ? 'border-brand-primary bg-fd-muted font-semibold text-brand-primary'
+                      : 'border-fd-border bg-fd-background text-fd-foreground hover:border-brand-primary'
+                  }`}
+                >
+                  {item.name}
+                </a>
+              </li>
             );
           })}
-        </div>
+        </ul>
+
         <div
           data-active-surface={surface.name}
-          className="rounded-sm border border-fd-border bg-fd-background px-3 py-2"
+          className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs-tight"
         >
-          <div className="font-mono text-xs-tight font-semibold text-fd-foreground">
-            {surface.domain}
-          </div>
-          <div className="mt-1 flex items-center justify-between gap-2 font-mono text-xs-tight text-fd-muted-foreground">
-            <span>{surface.namespace}</span>
-            <span className="text-brand-primary">Live</span>
-          </div>
+          <span className="font-semibold text-fd-foreground">{surface.domain}</span>
+          <span className="text-fd-muted-foreground">{surface.namespace}</span>
+          <span className="text-brand-primary">Live</span>
         </div>
       </div>
     </section>

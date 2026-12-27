@@ -867,6 +867,9 @@ h1[data-card-title] {
   outline: 3px solid var(--mds-focus-ring-color);
   outline-offset: 2px;
 }
+.mds-focus-ring--inset:focus-visible {
+  outline-offset: -5px;
+}
 
 /* Day/Night segmented toggle */
 .mds-theme-toggle {
@@ -894,8 +897,8 @@ h1[data-card-title] {
   letter-spacing: 0.08em;
   cursor: pointer;
   transition:
-    background-color 180ms var(--mds-ease-tension),
-    color 180ms var(--mds-ease-tension);
+    background-color 180ms cubic-bezier(0.15, 0.85, 0.25, 1),
+    color 180ms cubic-bezier(0.15, 0.85, 0.25, 1);
 }
 .mds-theme-toggle__option:hover {
   color: var(--color-fd-foreground);
@@ -957,7 +960,7 @@ h1[data-card-title] {
   text-transform: uppercase;
   text-decoration: none;
   color: var(--color-fd-muted-foreground);
-  transition: color 180ms var(--mds-ease-tension);
+  transition: color 180ms cubic-bezier(0.15, 0.85, 0.25, 1);
 }
 .mds-pill-toggle__link.is-active {
   color: var(--mds-color-text-inverse);
@@ -1018,6 +1021,8 @@ aside.fd-sidebar [data-topbar-pill-toggle],
   background-size: 24px 24px;
 }
 .mds-night-surface {
+  --mds-color-brand-primary: #eab308;
+  --mds-color-text-inverse: #111318;
   background-color: #111318;
   color: #f4f2ec;
   border-color: #eab308;
@@ -1038,7 +1043,30 @@ aside.fd-sidebar [data-topbar-pill-toggle],
   --mds-delay: 120ms;
 }
 
-/* 01 Laws — SVG Trim Path dimension lines + staggered labels */
+/* 01 Laws — full-tile inversion + SVG Trim Path + staggered labels */
+.mds-laws-tile {
+  background-color: var(--color-fd-card);
+  color: var(--color-fd-foreground);
+  border-color: var(--color-fd-border);
+  transition:
+    background-color 280ms cubic-bezier(0.15, 0.85, 0.25, 1),
+    color 280ms cubic-bezier(0.15, 0.85, 0.25, 1),
+    border-color 280ms cubic-bezier(0.15, 0.85, 0.25, 1);
+}
+.mds-laws-tile:hover,
+.mds-laws-tile:focus-visible {
+  background-color: #111318;
+  color: #f4f2ec;
+  border-color: #9e5a03;
+  --mds-color-brand-primary: #eab308;
+}
+.dark .mds-laws-tile:hover,
+.dark .mds-laws-tile:focus-visible {
+  background-color: #fbf9f5;
+  color: #161616;
+  border-color: #9e5a03;
+  --mds-color-brand-primary: #9e5a03;
+}
 .mds-trim-path {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -1051,7 +1079,7 @@ aside.fd-sidebar [data-topbar-pill-toggle],
   stroke-dashoffset: 0;
 }
 .mds-law-label {
-  opacity: 0.38;
+  opacity: 0.88;
   transition: opacity 180ms cubic-bezier(0.15, 0.85, 0.25, 1);
   transition-delay: var(--mds-delay, 0ms);
 }
@@ -1061,26 +1089,34 @@ aside.fd-sidebar [data-topbar-pill-toggle],
   opacity: 1;
 }
 
-/* 03 Type — 6px baseline grid reveal */
+/* 03 Type — surface inversion per family + 6px baseline grid reveal */
+.mds-type-tile {
+  background-color: var(--color-fd-card);
+  color: var(--color-fd-foreground);
+  border-color: var(--color-fd-border);
+  transition:
+    background-color 280ms cubic-bezier(0.15, 0.85, 0.25, 1),
+    color 280ms cubic-bezier(0.15, 0.85, 0.25, 1),
+    border-color 280ms cubic-bezier(0.15, 0.85, 0.25, 1);
+}
+.mds-type-tile[data-type-family='sans'] {
+  background-color: var(--color-fd-foreground);
+  color: var(--color-fd-background);
+}
+.mds-type-tile[data-type-family='mono'] {
+  background-color: var(--mds-color-brand-primary);
+  color: var(--mds-color-text-inverse);
+}
 .mds-baseline-grid {
   opacity: 0;
   background-image: repeating-linear-gradient(
     to bottom,
-    rgba(158, 90, 3, 0.14) 0px,
-    rgba(158, 90, 3, 0.14) 1px,
+    color-mix(in srgb, currentColor 22%, transparent) 0px,
+    color-mix(in srgb, currentColor 22%, transparent) 1px,
     transparent 1px,
     transparent 6px
   );
   transition: opacity 180ms cubic-bezier(0.15, 0.85, 0.25, 1);
-}
-.dark .mds-baseline-grid {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    rgba(234, 179, 8, 0.18) 0px,
-    rgba(234, 179, 8, 0.18) 1px,
-    transparent 1px,
-    transparent 6px
-  );
 }
 .group:hover .mds-baseline-grid,
 .group:focus-within .mds-baseline-grid,
@@ -1088,7 +1124,23 @@ aside.fd-sidebar [data-topbar-pill-toggle],
   opacity: 1;
 }
 
-/* 04 Icons — SVG Trim Path draw-in (250ms) */
+/* 04 Icons — open gallery, hover scale 1.25× + Trim Path draw-in */
+.mds-icon-cell {
+  color: inherit;
+}
+.mds-icon-cell svg {
+  transition:
+    transform 180ms cubic-bezier(0.15, 0.85, 0.25, 1),
+    color 180ms cubic-bezier(0.15, 0.85, 0.25, 1);
+}
+.mds-icon-cell:hover,
+.mds-icon-cell:focus-visible {
+  color: var(--mds-color-brand-primary);
+}
+.mds-icon-cell:hover svg,
+.mds-icon-cell:focus-visible svg {
+  transform: scale(1.25);
+}
 @keyframes mds-icon-draw {
   from {
     stroke-dashoffset: 60;
@@ -1104,7 +1156,7 @@ aside.fd-sidebar [data-topbar-pill-toggle],
   animation: mds-icon-draw 250ms cubic-bezier(0.15, 0.85, 0.25, 1) both;
 }
 
-/* 05 Motion — 85% tension dot along real cubic-bezier curve (280ms) */
+/* 05 Motion — 85% tension orb in the same SVG coordinate space as the curve */
 @keyframes mds-dot-run {
   from {
     offset-distance: 0%;
@@ -1114,9 +1166,10 @@ aside.fd-sidebar [data-topbar-pill-toggle],
   }
 }
 .mds-motion-dot {
-  offset-path: path('M 18 86 C 72 86 118 14 246 14');
+  offset-path: path('M 24 150 C 160 150 300 34 496 34');
   offset-rotate: 0deg;
   offset-distance: 0%;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--mds-color-brand-primary) 65%, transparent));
 }
 .mds-motion-dot--run {
   animation: mds-dot-run 280ms cubic-bezier(0.15, 0.85, 0.25, 1) forwards;
@@ -1124,41 +1177,113 @@ aside.fd-sidebar [data-topbar-pill-toggle],
 .mds-motion-dot--linear {
   animation-timing-function: linear;
 }
-.mds-motion-ghost {
-  offset-path: path('M 18 86 C 72 86 118 14 246 14');
-  offset-rotate: 0deg;
-  offset-distance: 0%;
-}
-.mds-motion-ghost--run {
-  animation: mds-dot-run 280ms linear forwards;
-}
 
-/* 07 Errata — anti-pattern shadow + red X snap to flat 2px card */
-.mds-errata-card {
+/* 07 Errata — full-bleed anti-pattern shadow + red strike → inverted 2px flat */
+.mds-errata-tile {
   transition:
+    background-color 280ms cubic-bezier(0.15, 0.85, 0.25, 1),
+    color 280ms cubic-bezier(0.15, 0.85, 0.25, 1),
     box-shadow 280ms cubic-bezier(0.15, 0.85, 0.25, 1),
-    transform 280ms cubic-bezier(0.15, 0.85, 0.25, 1),
     border-color 180ms cubic-bezier(0.15, 0.85, 0.25, 1);
 }
-.mds-errata-card[data-corrected='false'] {
+.mds-errata-tile[data-corrected='false'] {
   box-shadow: 0 18px 28px rgba(17, 19, 24, 0.38);
   border-color: var(--mds-color-state-danger);
 }
-.mds-errata-card[data-corrected='true'] {
+.mds-errata-tile[data-corrected='true'] {
   box-shadow: none;
-  border-color: var(--mds-color-border-default);
+  border-color: var(--mds-color-brand-primary);
+  background-color: var(--color-fd-foreground);
+  color: var(--color-fd-background);
 }
 .mds-errata-cross {
   transition:
     opacity 180ms cubic-bezier(0.15, 0.85, 0.25, 1),
     transform 280ms cubic-bezier(0.15, 0.85, 0.25, 1);
 }
-.mds-errata-card[data-corrected='true'] .mds-errata-cross {
+.mds-errata-tile[data-corrected='true'] .mds-errata-cross {
   opacity: 0;
   transform: scale(0.7) rotate(-8deg);
 }
 
-/* 404 — THE SINGLE SEED drifting along a dotted wind curve */
+/* Living hero THE SINGLE SEED — pointer wind sway + click seed burst */
+.mds-seed-living {
+  display: inline-flex;
+  transform: rotate(var(--mds-seed-angle, 0deg));
+  transform-origin: 50% 88%;
+  transition: transform 280ms cubic-bezier(0.15, 0.85, 0.25, 1);
+  will-change: transform;
+}
+.mds-hero-seed {
+  offset-path: path('M 100 154 C 128 96 154 104 188 28');
+  offset-rotate: auto;
+  opacity: 0;
+}
+@keyframes mds-hero-seed-fly {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mds-hero-seed--burst {
+    animation: mds-hero-seed-fly 1.15s cubic-bezier(0.15, 0.85, 0.25, 1) forwards;
+  }
+  .mds-hero-seed--1 {
+    animation-delay: 0ms;
+  }
+  .mds-hero-seed--2 {
+    animation-delay: 120ms;
+  }
+  .mds-hero-seed--3 {
+    animation-delay: 240ms;
+  }
+}
+
+/* 404 — THE SINGLE SEED drifting along a dotted wind curve (CSS-gated motion) */
+.mds-seed-drift {
+  offset-path: path('M 20 190 C 150 40 310 250 470 110 C 560 30 660 70 760 128');
+  offset-rotate: auto;
+  offset-distance: var(--seed-distance, 45%);
+  opacity: 0.9;
+}
+.mds-seed-drift--1 {
+  --seed-distance: 18%;
+  --seed-delay: 0s;
+  --seed-duration: 8.5s;
+}
+.mds-seed-drift--2 {
+  --seed-distance: 34%;
+  --seed-delay: 1.4s;
+  --seed-duration: 9.8s;
+}
+.mds-seed-drift--3 {
+  --seed-distance: 50%;
+  --seed-delay: 2.6s;
+  --seed-duration: 7.6s;
+}
+.mds-seed-drift--4 {
+  --seed-distance: 64%;
+  --seed-delay: 3.8s;
+  --seed-duration: 10.6s;
+}
+.mds-seed-drift--5 {
+  --seed-distance: 78%;
+  --seed-delay: 5.1s;
+  --seed-duration: 8.9s;
+}
+.mds-seed-drift--6 {
+  --seed-distance: 88%;
+  --seed-delay: 6.4s;
+  --seed-duration: 11.2s;
+}
 @keyframes mds-seed-drift {
   0% {
     offset-distance: 4%;
@@ -1175,19 +1300,54 @@ aside.fd-sidebar [data-topbar-pill-toggle],
     opacity: 0;
   }
 }
-.mds-seed-drift {
-  offset-path: path('M 20 190 C 150 40 310 250 470 110 C 560 30 660 70 760 128');
-  offset-rotate: auto;
-  animation: mds-seed-drift 9s linear infinite;
-  animation-delay: var(--seed-delay, 0s);
+@media (prefers-reduced-motion: no-preference) {
+  .mds-seed-drift {
+    animation: mds-seed-drift var(--seed-duration, 9s) linear infinite;
+    animation-delay: var(--seed-delay, 0s);
+  }
+  .mds-seed-drift--gust {
+    animation-duration: 3.6s;
+  }
 }
-.mds-seed-drift--gust {
-  animation-duration: 3.4s;
+
+/* Visual index headings + compact TOC preview (escape .prose heading overrides) */
+[data-visual-index] h2 {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-family:
+    var(--mds-font-cinematic-display), 'Cormorant Garamond', 'Noto Serif KR', Georgia, serif !important;
+  font-size: 1.5rem !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.02em !important;
+  font-weight: 400 !important;
+  color: var(--color-fd-foreground) !important;
 }
-.mds-seed-drift--static {
-  animation: none;
-  offset-distance: var(--seed-distance, 45%);
-  opacity: 0.9;
+[data-visual-index] h3 {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-family: var(--mds-font-sans), 'Pretendard', system-ui, sans-serif !important;
+  font-size: var(--mds-font-size-sm, 14px) !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0 !important;
+  font-weight: 600 !important;
+  color: var(--color-fd-foreground) !important;
+}
+.mds-visual-toc-preview nav {
+  padding: 12px !important;
+  gap: 6px !important;
+}
+.mds-visual-toc-preview nav p {
+  margin: 0 !important;
+}
+.mds-visual-toc-preview nav ul {
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 2px !important;
+}
+.mds-visual-toc-preview nav a {
+  min-height: 32px !important;
 }
 
 /* Reduced motion: settled state or opacity-only feedback */
@@ -1199,23 +1359,36 @@ aside.fd-sidebar [data-topbar-pill-toggle],
   .mds-baseline-grid {
     transition: opacity 120ms linear;
   }
+  .mds-laws-tile,
+  .mds-type-tile {
+    transition: none;
+  }
+  .mds-icon-cell svg {
+    transition: none;
+  }
+  .mds-icon-cell:hover svg,
+  .mds-icon-cell:focus-visible svg {
+    transform: none;
+  }
   .mds-icon-cell:hover svg :is(path, line, circle, rect, polyline, polygon),
   .mds-icon-cell:focus-visible svg :is(path, line, circle, rect, polyline, polygon),
   .mds-icon-cell.is-drawn svg :is(path, line, circle, rect, polyline, polygon) {
     animation: none;
     stroke-dasharray: none;
   }
-  .mds-motion-dot--run,
-  .mds-motion-ghost--run {
+  .mds-motion-dot--run {
     animation: none;
     offset-distance: 100%;
   }
-  .mds-errata-card {
+  .mds-errata-tile {
     transition: opacity 120ms linear;
   }
-  .mds-seed-drift {
-    animation: none;
-    offset-distance: var(--seed-distance, 45%);
+  .mds-seed-living {
+    transform: none;
+    transition: none;
+  }
+  .mds-hero-seed {
+    display: none;
   }
 }
 

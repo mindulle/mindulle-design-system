@@ -57,16 +57,20 @@ function PreviewCard({
 }) {
   return (
     <div data-visual-card={slug} className={CARD_BASE}>
-      <div className="flex h-36 items-center justify-center overflow-hidden border-b border-fd-border bg-fd-muted p-3">
-        <div className="flex w-full items-center justify-center pointer-events-auto">
+      <div className="flex min-h-36 items-center justify-center border-b border-fd-border bg-fd-muted px-3 py-4">
+        <div
+          className={`flex w-full items-center justify-center pointer-events-auto ${
+            slug === 'table-of-contents' ? 'mds-visual-toc-preview' : ''
+          }`}
+        >
           {children}
         </div>
       </div>
       <div className="flex items-center justify-between gap-3 p-3">
         <div className="min-w-0">
-          <span className="block text-sm-tight font-semibold text-fd-foreground truncate">
+          <h3 className="m-0 block text-sm-tight font-semibold text-fd-foreground truncate">
             {title}
-          </span>
+          </h3>
           <span className="block font-mono text-xs-tight text-fd-muted-foreground truncate">
             {meta}
           </span>
@@ -534,12 +538,12 @@ export function VisualComponentIndex({ compact = false }: { compact?: boolean })
             <span className="block font-mono text-xs-tight font-semibold uppercase tracking-label text-brand-primary mb-1">
               Visual Index · {COMPONENT_CARDS.length} Components
             </span>
-            <div
+            <h2
               id="visual-components-heading"
-              className="font-cinematic text-2xl font-normal text-fd-foreground"
+              className="m-0 font-cinematic text-2xl font-normal text-fd-foreground"
             >
               라이브 컴포넌트 카드
-            </div>
+            </h2>
           </div>
           <Link
             href="/docs/components"
@@ -570,12 +574,12 @@ export function VisualComponentIndex({ compact = false }: { compact?: boolean })
               <span className="block font-mono text-xs-tight font-semibold uppercase tracking-label text-brand-primary mb-1">
                 Visual Index · {FOUNDATION_CARDS.length} Foundations
               </span>
-              <div
+              <h2
                 id="visual-foundations-heading"
-                className="font-cinematic text-2xl font-normal text-fd-foreground"
+                className="m-0 font-cinematic text-2xl font-normal text-fd-foreground"
               >
                 라이브 파운데이션 카드
-              </div>
+              </h2>
             </div>
             <Link
               href="/docs/foundations/colors"

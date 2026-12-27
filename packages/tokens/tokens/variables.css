@@ -314,7 +314,7 @@
   --mds-color-bg-pressed: var(--mds-color-background-pressed);
   --mds-color-text-primary: var(--mds-primitive-slate-100);
   --mds-color-text-secondary: var(--mds-primitive-slate-400);
-  --mds-color-text-muted: var(--mds-primitive-slate-400);
+  --mds-color-text-muted: var(--mds-primitive-slate-500);
   --mds-color-text-disabled: var(--mds-primitive-stone-500);
   --mds-color-text-inverse: var(--mds-primitive-night-950);
   --mds-color-border-default: var(--mds-primitive-night-700);
@@ -356,7 +356,7 @@
     --mds-color-bg-pressed: var(--mds-color-background-pressed);
     --mds-color-text-primary: var(--mds-primitive-slate-100);
     --mds-color-text-secondary: var(--mds-primitive-slate-400);
-    --mds-color-text-muted: var(--mds-primitive-slate-400);
+    --mds-color-text-muted: var(--mds-primitive-slate-500);
     --mds-color-text-disabled: var(--mds-primitive-stone-500);
     --mds-color-text-inverse: var(--mds-primitive-night-950);
     --mds-color-border-default: var(--mds-primitive-night-700);

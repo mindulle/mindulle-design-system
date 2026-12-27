@@ -1611,7 +1611,7 @@
           "rawValue": "var(--mds-primitive-neutral-500)",
           "valuesByMode": {
             "Light": "#71717a",
-            "Dark": "#c9c5bb"
+            "Dark": "#a6a198"
           }
         },
         {
@@ -3847,7 +3847,7 @@
           "cssVariable": "--mds-color-text-muted",
           "modes": {
             "Light": "#71717a",
-            "Dark": "#c9c5bb"
+            "Dark": "#a6a198"
           }
         }
       }
