@@ -9,7 +9,7 @@ export default function PlatesPage() {
 
   return (
     <SpecimenShell active="plates">
-      <section className="py-10 border-b border-fd-border text-left">
+      <section className="mds-blueprint-grid py-10 border-b border-fd-border text-left">
         <div className="font-mono text-xs-tight tracking-display uppercase text-brand-primary mb-4">
           Edition 06 — Specimen Plates (22 Interactive Specimen Plates)
         </div>
@@ -20,8 +20,8 @@ export default function PlatesPage() {
           아래 도판(PL. 01–22)은 <code className="font-mono text-sm-tight">@mindulle/ui</code>의{' '}
           {componentCount}개 컴포넌트
           <b className="font-semibold"> 전량</b>을 라이브 빌드에서 직접 렌더링한 것입니다. 카테고리
-          필터로 좁혀 보고, 각 도판의 variant·state 토글로 실제 컴포넌트를 즉시 바꿔 확인할 수
-          있습니다. 모든 도판은 자기 스펙 문서로 연결됩니다.
+          필터와 실시간 검색으로 좁혀 보고, 각 도판의 variant·state 토글로 실제 컴포넌트를 즉시 바꿔
+          확인할 수 있습니다. 모든 도판은 자기 스펙 문서로 연결됩니다.
         </p>
         <div className="mt-3">
           <Link

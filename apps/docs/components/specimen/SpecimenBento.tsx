@@ -158,12 +158,14 @@ function TileHeader({
   inherit?: boolean;
 }) {
   return (
-    <div className="flex items-baseline justify-between gap-2">
+    <div className="relative z-10 flex items-baseline justify-between gap-2">
       <span className={`${KICKER} ${inherit ? 'text-current' : 'text-brand-primary'}`}>
         {index} · {name}
       </span>
       <span
-        className={`font-mono text-sm-tight font-semibold tracking-wide ${inherit ? 'text-current' : 'text-brand-primary'}`}
+        className={`mds-tile-reveal inline-block font-mono text-sm-tight font-semibold tracking-wide ${
+          inherit ? 'text-current' : 'text-brand-primary'
+        }`}
       >
         {value}
       </span>
@@ -225,7 +227,7 @@ export function SpecimenBento() {
       {/* 05 · MOTION — wide dark ink hero tile (row 1: 6 cols) */}
       <div
         data-bento-tile="motion"
-        className="mds-night-surface relative flex min-h-80 flex-col justify-between gap-4 overflow-hidden rounded-sm border-2 p-5 text-left sm:col-span-1 lg:col-span-6"
+        className="mds-night-surface group relative flex min-h-80 flex-col justify-between gap-4 overflow-hidden rounded-sm border-2 p-5 text-left sm:col-span-1 lg:col-span-6"
       >
         <TileHeader index="05" name="Motion" value="85%" />
 
@@ -320,12 +322,12 @@ export function SpecimenBento() {
               />
             </svg>
           </div>
-          <span className="mt-1 font-mono text-xs-tight tracking-wide text-night-ink">
+          <span className="mds-tile-reveal mt-1 block font-mono text-xs-tight tracking-wide text-night-ink">
             Click or hover to launch · {motionMode === '85' ? '85% tension' : 'linear'} · 280ms
           </span>
         </button>
 
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="mds-tile-reveal flex flex-wrap items-center justify-between gap-2">
           <div
             className="inline-flex items-center gap-1 rounded-sm border-2 border-night-amber p-1"
             role="group"
@@ -383,12 +385,16 @@ export function SpecimenBento() {
         <TileHeader index="01" name="Laws" value="2 · 4 · 6" />
 
         <div className="relative flex flex-1 items-center justify-center py-2" aria-hidden="true">
-          <svg viewBox="0 0 200 120" className="h-28 w-full">
+          <span className="mds-laws-baseline pointer-events-none absolute inset-x-5 inset-y-3" />
+          <svg viewBox="0 0 200 120" className="relative h-32 w-full">
             <rect
+              className="mds-laws-frame"
               x="10"
               y="12"
               width="180"
               height="96"
+              rx="0"
+              ry="0"
               fill="none"
               stroke="currentColor"
               strokeOpacity="0.65"
@@ -401,6 +407,7 @@ export function SpecimenBento() {
               textAnchor="middle"
               dominantBaseline="central"
               fontSize="20"
+              letterSpacing="2"
               fontFamily="var(--mds-font-mono)"
               fontWeight="600"
               fill="currentColor"
@@ -410,6 +417,7 @@ export function SpecimenBento() {
             <path
               d="M 10 108 L 10 12"
               pathLength={1}
+              fill="none"
               stroke="var(--mds-color-brand-primary)"
               strokeWidth="2"
               className={`mds-trim-path mds-delay-0 ${lawsDrawn ? 'is-drawn' : ''}`}
@@ -425,11 +433,13 @@ export function SpecimenBento() {
             <path
               d="M 10 108 L 190 108"
               pathLength={1}
+              fill="none"
               stroke="var(--mds-color-brand-primary)"
               strokeWidth="2"
               className={`mds-trim-path mds-delay-120 ${lawsDrawn ? 'is-drawn' : ''}`}
             />
             <line
+              className="mds-laws-grid-line mds-delay-0"
               x1="10"
               y1="98"
               x2="190"
@@ -440,6 +450,7 @@ export function SpecimenBento() {
               strokeDasharray="2 4"
             />
             <line
+              className="mds-laws-grid-line mds-delay-60"
               x1="10"
               y1="92"
               x2="190"
@@ -449,10 +460,21 @@ export function SpecimenBento() {
               strokeWidth="1"
               strokeDasharray="2 4"
             />
+            <line
+              className="mds-laws-grid-line mds-delay-120"
+              x1="10"
+              y1="86"
+              x2="190"
+              y2="86"
+              stroke="currentColor"
+              strokeOpacity="0.65"
+              strokeWidth="1"
+              strokeDasharray="2 4"
+            />
           </svg>
         </div>
 
-        <div>
+        <div className="mds-tile-reveal">
           <div className="mb-2 flex flex-wrap items-center gap-2">
             {['2px', '4px', '6px'].map((label, i) => (
               <span
@@ -471,7 +493,7 @@ export function SpecimenBento() {
       <div
         data-bento-tile="color"
         data-color-mode={colorNight ? 'night' : 'day'}
-        className={`relative flex min-h-80 flex-col overflow-hidden rounded-sm border-2 text-left transition-colors sm:col-span-1 lg:col-span-3 ${
+        className={`group relative flex min-h-80 flex-col overflow-hidden rounded-sm border-2 text-left transition-colors sm:col-span-1 lg:col-span-3 ${
           colorNight ? 'border-night-amber' : 'border-day-amber'
         }`}
       >
@@ -517,7 +539,7 @@ export function SpecimenBento() {
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="mds-tile-reveal flex flex-wrap items-center justify-between gap-2">
             <span role="status" className="font-mono text-xs-tight uppercase tracking-wider">
               {colorFeedback.feedback.status === 'idle'
                 ? 'Click to flip'
@@ -539,21 +561,23 @@ export function SpecimenBento() {
             colorNight ? 'bg-night-amber text-night-canvas' : 'bg-day-amber text-white'
           }`}
         >
-          <span className="font-mono text-xs-tight font-semibold tracking-wide">
-            15% {colorNight ? '#EAB308' : '#9e5a03'}
+          <span className="mds-tile-reveal flex w-full flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-xs-tight font-semibold tracking-wide">
+              15% {colorNight ? '#EAB308' : '#9e5a03'}
+            </span>
+            <button
+              type="button"
+              onClick={() =>
+                colorFeedback.copy(
+                  colorNight ? COLOR_TOKEN_SNIPPETS.night : COLOR_TOKEN_SNIPPETS.day,
+                  colorNight ? 'NIGHT token copied' : 'DAY token copied'
+                )
+              }
+              className="mds-focus-ring inline-flex min-h-10 items-center rounded-sm border-2 border-current bg-transparent px-2 font-mono text-xs-tight font-semibold uppercase tracking-wider cursor-pointer"
+            >
+              {colorCopyLabel}
+            </button>
           </span>
-          <button
-            type="button"
-            onClick={() =>
-              colorFeedback.copy(
-                colorNight ? COLOR_TOKEN_SNIPPETS.night : COLOR_TOKEN_SNIPPETS.day,
-                colorNight ? 'NIGHT token copied' : 'DAY token copied'
-              )
-            }
-            className="mds-focus-ring inline-flex min-h-10 items-center rounded-sm border-2 border-current bg-transparent px-2 font-mono text-xs-tight font-semibold uppercase tracking-wider cursor-pointer"
-          >
-            {colorCopyLabel}
-          </button>
         </div>
       </div>
 
@@ -584,13 +608,13 @@ export function SpecimenBento() {
           <span
             data-type-state=""
             aria-live="polite"
-            className="relative mt-3 block font-mono text-xs-tight uppercase tracking-wider"
+            className="mds-tile-reveal relative mt-3 block font-mono text-xs-tight uppercase tracking-wider"
           >
             {type.label} · 현재
           </span>
         </button>
 
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="mds-tile-reveal flex flex-wrap items-center justify-between gap-2">
           <span className="font-mono text-xs-tight uppercase tracking-wider">
             Click to swap → {nextType.label}
           </span>
@@ -626,7 +650,7 @@ export function SpecimenBento() {
           ))}
         </div>
 
-        <div className="flex items-center justify-between gap-2">
+        <div className="mds-tile-reveal flex items-center justify-between gap-2">
           <span role="status" className="font-mono text-xs-tight text-brand-primary">
             {iconFeedback.feedback.status === 'success'
               ? `Copied · ${iconFeedback.feedback.label}`
@@ -692,13 +716,13 @@ export function SpecimenBento() {
           <span className="relative block font-mono text-sm-tight font-semibold uppercase tracking-wider">
             {errataCorrected ? '· 2PX FLAT' : '· SHADOW'}
           </span>
-          <span className="relative block font-mono text-xs-tight uppercase tracking-wider opacity-80">
+          <span className="relative block font-mono text-xs-tight uppercase tracking-wider">
             {errataCorrected ? 'Corrected · 2px flat' : 'Anti-pattern specimen'}
           </span>
         </button>
 
-        <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-xs-tight uppercase tracking-wider opacity-80">
+        <div className="mds-tile-reveal flex items-center justify-between gap-2">
+          <span className="font-mono text-xs-tight uppercase tracking-wider">
             {errataCorrected ? 'Corrected' : 'Hover / Click'}
           </span>
           <Link href="/errata" className={INHERIT_LINK}>
@@ -738,7 +762,7 @@ export function SpecimenBento() {
           />
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="mds-tile-reveal flex flex-wrap items-center justify-between gap-2">
           <Link href="/docs/components" className={FOOTER_LINK}>
             Components →
           </Link>
@@ -786,7 +810,7 @@ export function SpecimenBento() {
 
         <div
           data-active-surface={surface.name}
-          className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs-tight"
+          className="mds-tile-reveal flex flex-wrap items-center justify-between gap-2 font-mono text-xs-tight"
         >
           <span className="font-semibold text-fd-foreground">{surface.domain}</span>
           <span className="text-fd-muted-foreground">{surface.namespace}</span>

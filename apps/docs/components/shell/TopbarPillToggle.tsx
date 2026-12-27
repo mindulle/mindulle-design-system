@@ -23,6 +23,8 @@ export function TopbarPillToggle({ active, className = '' }: TopbarPillTogglePro
     >
       <span
         aria-hidden="true"
+        data-pill-indicator=""
+        data-pill-active={active}
         className={`mds-pill-toggle__indicator ${isDocs ? 'mds-pill-toggle__indicator--docs' : ''}`}
       />
       <Link

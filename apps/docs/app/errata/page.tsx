@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { SpecimenShell } from '@/components/specimen/SpecimenShell';
+import { ErrataComparator } from '@/components/errata/ErrataComparator';
 
 const DECISIONS = [
   {
@@ -94,7 +95,7 @@ const DECISIONS = [
 export default function ErrataPage() {
   return (
     <SpecimenShell active="errata">
-      <section className="py-10 border-b border-[var(--color-fd-border)] text-left">
+      <section className="mds-blueprint-grid py-10 border-b border-[var(--color-fd-border)] text-left">
         <div className="font-mono text-xs-tight tracking-display uppercase text-[var(--mds-color-brand-primary)] mb-4">
           Edition 06 — Errata &amp; Decisions
         </div>
@@ -111,6 +112,13 @@ export default function ErrataPage() {
           </Link>
           에서 이어집니다.
         </p>
+      </section>
+
+      <section
+        aria-label="Don't ↔ Do Live Specimen Comparator"
+        className="py-8 border-b border-fd-border text-left"
+      >
+        <ErrataComparator />
       </section>
 
       <section className="py-6 text-left">

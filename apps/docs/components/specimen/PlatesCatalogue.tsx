@@ -36,7 +36,7 @@ import {
  * page header copy ("22 Interactive Specimen Plates").
  */
 
-export type PlateCategory = 'Primitives' | 'Forms' | 'Navigation' | 'Overlays' | 'Brand';
+export type PlateCategory = 'Form' | 'Feedback' | 'Navigation' | 'Display' | 'Brand';
 
 export interface PlateAxis {
   /** State key used inside the plate's state record. */
@@ -69,7 +69,7 @@ export interface PlateDefinition {
   stage: (state: PlateState, setState: SetPlateState) => React.ReactNode;
 }
 
-const CATEGORY_ORDER: PlateCategory[] = ['Primitives', 'Forms', 'Navigation', 'Overlays', 'Brand'];
+const CATEGORY_ORDER: PlateCategory[] = ['Form', 'Feedback', 'Navigation', 'Display', 'Brand'];
 
 /** The 22 plates, grouped by category so PL. numbers read 01→22 in order. */
 export const PLATES_REGISTRY: PlateDefinition[] = [
@@ -78,7 +78,7 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
     id: 'PL. 01',
     slug: 'button',
     name: 'Button',
-    category: 'Primitives',
+    category: 'Form',
     title: '유일한 채움면',
     meta: 'Button · variant="primary" · 2px stem',
     axes: [
@@ -111,7 +111,7 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
     id: 'PL. 02',
     slug: 'badge',
     name: 'Badge',
-    category: 'Primitives',
+    category: 'Feedback',
     title: '행동이 아닌 상태의 표식 (Quiet-Depth)',
     meta: 'Badge · neutral / hairline / tinted · statusDot',
     axes: [
@@ -164,7 +164,7 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
     id: 'PL. 03',
     slug: 'card',
     name: 'Card',
-    category: 'Primitives',
+    category: 'Display',
     title: '블러 섀도우 없는 평면 위계',
     meta: 'Card · elevation · 2px stem · 4px radius',
     axes: [
@@ -191,7 +191,7 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
     id: 'PL. 04',
     slug: 'avatar',
     name: 'Avatar',
-    category: 'Primitives',
+    category: 'Display',
     title: '이미지 유실 시 이니셜 폴백',
     meta: 'Avatar · sm / md / lg · 1px hairline frame',
     axes: [
@@ -217,7 +217,7 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
     id: 'PL. 05',
     slug: 'list-item',
     name: 'ListItem',
-    category: 'Primitives',
+    category: 'Display',
     title: '목록 한 행의 제목·설명·슬롯',
     meta: 'ListItem · leftSlot / rightSlot · isInteractive',
     axes: [
@@ -253,7 +253,7 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
     id: 'PL. 06',
     slug: 'input',
     name: 'Input',
-    category: 'Forms',
+    category: 'Form',
     title: '그림자 없이 선으로 구획된 입력',
     meta: 'Input · 2px border · 4px radius',
     axes: [
@@ -283,7 +283,7 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
     id: 'PL. 07',
     slug: 'textarea',
     name: 'Textarea',
-    category: 'Forms',
+    category: 'Form',
     title: '여러 줄 서술을 담는 2px 경계면',
     meta: 'Textarea · label / description · resize-y',
     axes: [
@@ -316,7 +316,7 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
     id: 'PL. 08',
     slug: 'select',
     name: 'Select',
-    category: 'Forms',
+    category: 'Form',
     title: '시스템 드롭다운 + 커스텀 셰브론',
     meta: 'Select · label / description · appearance-none',
     axes: [
@@ -353,7 +353,7 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
     id: 'PL. 09',
     slug: 'checkbox',
     name: 'Checkbox',
-    category: 'Forms',
+    category: 'Form',
     title: '복수 선택의 2px 사각 문법',
     meta: 'Checkbox · 4px radius · indeterminate',
     axes: [
@@ -384,7 +384,7 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
     id: 'PL. 10',
     slug: 'radio',
     name: 'Radio',
-    category: 'Forms',
+    category: 'Form',
     title: '배타 선택의 full-round 문법',
     meta: 'Radio · rounded-full · border-2',
     axes: [
@@ -546,15 +546,21 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
           brand={<MindulleLogo size={22} />}
           nav={
             <>
-              <a className="inline-flex items-center justify-center min-h-11 sm:min-h-10 min-w-11 sm:min-w-10 px-2 text-xs text-text-secondary" href="#docs">
+              <a
+                className="inline-flex items-center justify-center min-h-11 sm:min-h-10 min-w-11 sm:min-w-10 px-2 text-xs text-text-secondary"
+                href="#docs"
+              >
                 Docs
               </a>
-              <a className="inline-flex items-center justify-center min-h-11 sm:min-h-10 min-w-11 sm:min-w-10 px-2 text-xs text-text-secondary" href="#components">
+              <a
+                className="inline-flex items-center justify-center min-h-11 sm:min-h-10 min-w-11 sm:min-w-10 px-2 text-xs text-text-secondary"
+                href="#components"
+              >
                 Components
               </a>
             </>
           }
-          actions={<span className="font-mono text-xs-tight text-text-muted">ED. 06</span>}
+          actions={<span className="font-mono text-xs-tight text-fd-muted-foreground">ED. 06</span>}
         />
       </div>
     ),
@@ -623,7 +629,7 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
     id: 'PL. 17',
     slug: 'modal',
     name: 'Modal',
-    category: 'Overlays',
+    category: 'Feedback',
     title: '포커스 트랩 + Escape 닫기 다이얼로그',
     meta: 'Modal · isOpen · role="dialog" · aria-modal',
     axes: [
@@ -641,7 +647,7 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
         <Button size="sm" onClick={() => setState({ open: 'true' })}>
           모달 열기
         </Button>
-        <span className="font-mono text-xs-tight text-text-muted">
+        <span className="font-mono text-xs-tight text-fd-muted-foreground">
           Tab / Shift+Tab · Esc 로 닫힙니다
         </span>
         <Modal
@@ -671,7 +677,7 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
     id: 'PL. 18',
     slug: 'toast',
     name: 'Toast',
-    category: 'Overlays',
+    category: 'Feedback',
     title: '비차단 상태 알림',
     meta: 'Toast · type · onClose · max-w-sm',
     axes: [
@@ -700,7 +706,7 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
     id: 'PL. 19',
     slug: 'tooltip',
     name: 'Tooltip',
-    category: 'Overlays',
+    category: 'Feedback',
     title: '짧은 보조 설명의 반전 표면',
     meta: 'Tooltip · content · position · hover',
     axes: [
@@ -729,7 +735,7 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
     id: 'PL. 20',
     slug: 'hover-preview',
     name: 'HoverPreview',
-    category: 'Overlays',
+    category: 'Feedback',
     title: '문맥을 벗어나지 않는 위키 미리보기',
     meta: 'HoverPreview · fetchNote · 300ms delay',
     stage: () => (
@@ -839,12 +845,14 @@ function TogglePill({
   children,
   ariaLabel,
   dotClass,
+  filterKey,
 }: {
   active: boolean;
   onClick: () => void;
   children: React.ReactNode;
   ariaLabel?: string;
   dotClass?: string;
+  filterKey?: string;
 }) {
   return (
     <button
@@ -852,6 +860,7 @@ function TogglePill({
       onClick={onClick}
       aria-pressed={active}
       aria-label={ariaLabel}
+      data-plates-filter={filterKey}
       className={[
         'inline-flex items-center justify-center gap-1.5 min-h-11 sm:min-h-10 min-w-11 sm:min-w-10 rounded-sm px-3',
         'font-mono text-xs-tight border-2 transition-colors duration-150 cursor-pointer',
@@ -875,7 +884,7 @@ function PlateCard({ plate }: { plate: PlateDefinition }) {
 
   return (
     <article data-plate={plate.id} className="bg-fd-background flex flex-col">
-      <div className="bg-fd-muted min-h-[180px] grid place-items-center relative p-6 overflow-hidden">
+      <div className="mds-plates-stage mds-blueprint-grid min-h-[180px] grid place-items-center relative p-6 overflow-hidden">
         <span className="absolute top-3 left-3.5 font-mono text-xs-tight tracking-wider text-fd-muted-foreground">
           {plate.id}
         </span>
@@ -934,34 +943,91 @@ function PlateCard({ plate }: { plate: PlateDefinition }) {
 
 export function PlatesCatalogue() {
   const [filter, setFilter] = useState<'all' | PlateCategory>('all');
-  const visible = PLATES_REGISTRY.filter((plate) => filter === 'all' || plate.category === filter);
+  const [query, setQuery] = useState('');
+  const normalizedQuery = query.trim().toLowerCase();
+  const visible = PLATES_REGISTRY.filter((plate) => {
+    const matchesCategory = filter === 'all' || plate.category === filter;
+    if (!matchesCategory) return false;
+    if (!normalizedQuery) return true;
+    const haystack = [plate.id, plate.slug, plate.name, plate.category, plate.title, plate.meta]
+      .join(' ')
+      .toLowerCase();
+    return haystack.includes(normalizedQuery);
+  });
 
   return (
-    <div className="not-prose">
+    <div className="not-prose" data-plates-catalogue="">
       <div
         role="group"
         aria-label="Filter specimen plates by category"
-        className="flex flex-wrap items-center gap-2 mb-6"
+        className="flex flex-wrap items-center gap-2 mb-4"
       >
         {FILTERS.map((item) => (
           <TogglePill
             key={item.key}
             active={filter === item.key}
             onClick={() => setFilter(item.key)}
+            filterKey={item.key}
           >
             {item.key === 'all' ? `All ${item.count}` : `${item.label} ${item.count}`}
           </TogglePill>
         ))}
-        <span className="ml-auto font-mono text-xs-tight text-fd-muted-foreground">
+        <span
+          data-plates-count=""
+          className="ml-auto font-mono text-xs-tight text-fd-muted-foreground"
+        >
           {visible.length} / {PLATES_REGISTRY.length} plates
         </span>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[2px] bg-fd-border border border-fd-border">
-        {visible.map((plate) => (
-          <PlateCard key={plate.id} plate={plate} />
-        ))}
+      <div className="mb-6 flex flex-wrap items-center gap-2">
+        <label
+          htmlFor="plates-search"
+          className="font-mono text-xs-tight font-semibold uppercase tracking-label text-fd-muted-foreground"
+        >
+          Search
+        </label>
+        <div className="min-w-48 flex-1 sm:max-w-md">
+          <Input
+            id="plates-search"
+            type="search"
+            aria-label="도판 검색"
+            data-plates-search=""
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="컴포넌트 이름 · 설명 · PL. 번호 검색"
+          />
+        </div>
+        {query ? (
+          <button
+            type="button"
+            onClick={() => setQuery('')}
+            className="mds-focus-ring inline-flex min-h-11 sm:min-h-10 items-center justify-center rounded-sm border-2 border-fd-border bg-fd-background px-3 font-mono text-xs-tight font-semibold text-fd-foreground hover:border-brand-primary transition-colors cursor-pointer"
+          >
+            Clear
+          </button>
+        ) : null}
       </div>
+
+      {visible.length === 0 ? (
+        <div
+          data-plates-empty=""
+          className="rounded-sm border-2 border-fd-border bg-fd-background p-8 text-center"
+        >
+          <p className="m-0 mb-1 font-mono text-xs-tight font-semibold uppercase tracking-label text-brand-primary">
+            0 / {PLATES_REGISTRY.length} plates
+          </p>
+          <p className="m-0 text-sm-tight text-text-secondary break-keep">
+            검색어나 카테고리에 맞는 도판이 없습니다.
+          </p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[2px] bg-fd-border border border-fd-border">
+          {visible.map((plate) => (
+            <PlateCard key={plate.id} plate={plate} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

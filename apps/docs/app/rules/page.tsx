@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { SpecimenShell } from '@/components/specimen/SpecimenShell';
+import { LawStressLab } from '@/components/rules/LawStressLab';
 
 const ESSAYS = [
   {
@@ -134,7 +135,7 @@ const MEDIUM_GRAMMAR = [
 export default function RulesPage() {
   return (
     <SpecimenShell active="rules">
-      <section className="py-10 border-b border-[var(--color-fd-border)] text-left">
+      <section className="mds-blueprint-grid py-10 border-b border-[var(--color-fd-border)] text-left">
         <div className="font-mono text-xs-tight tracking-display uppercase text-[var(--mds-color-brand-primary)] mb-4">
           Edition 06 — Rules &amp; Essays
         </div>
@@ -142,8 +143,8 @@ export default function RulesPage() {
           The Rules, <em className="italic text-[var(--mds-color-brand-primary)]">Argued</em>
         </h1>
         <p className="text-[15.5px] leading-[1.75] text-[var(--mds-color-text-secondary)] max-w-[52ch] m-0 break-keep">
-          규칙을 스펙 표로 나열하지 않고 왜 그 값이어야만 했는지 논증하는 여섯 편의 에세이와
-          4대 매체 시각·모션 문법 경계. 실무 토큰 레퍼런스는{' '}
+          규칙을 스펙 표로 나열하지 않고 왜 그 값이어야만 했는지 논증하는 여섯 편의 에세이와 4대
+          매체 시각·모션 문법 경계. 실무 토큰 레퍼런스는{' '}
           <Link
             href="/docs/foundations/colors"
             className="text-[var(--color-fd-foreground)] underline underline-offset-4"
@@ -152,6 +153,13 @@ export default function RulesPage() {
           </Link>
           에서 이어집니다.
         </p>
+      </section>
+
+      <section
+        aria-label="Law Stress-Test Playground"
+        className="py-8 border-b border-fd-border text-left"
+      >
+        <LawStressLab />
       </section>
 
       <div className="divide-y divide-[var(--color-fd-border)]">
