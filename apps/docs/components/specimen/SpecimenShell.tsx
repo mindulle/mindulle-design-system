@@ -15,9 +15,9 @@ export function SpecimenShell({ active = 'specimen', children }: SpecimenShellPr
 
   return (
     <div className="min-h-screen bg-fd-background text-fd-foreground font-sans-ui selection:bg-brand-primary selection:text-text-inverse">
-      <div className="max-w-page mx-auto px-5 sm:px-8 lg:px-14 pt-6 sm:pt-8">
-        <SpecimenTopbar active={pillActive} />
+      <SpecimenTopbar active={pillActive} />
 
+      <div className="max-w-page mx-auto px-5 sm:px-8 lg:px-14 pt-6 sm:pt-8">
         <main>{children}</main>
 
         <footer id="colophon" className="mt-12 border-t-2 border-fd-foreground pt-6">

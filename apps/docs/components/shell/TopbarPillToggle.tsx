@@ -1,7 +1,12 @@
-import React from 'react';
-import Link from 'next/link';
+'use client';
 
-type TopbarSection = 'specimen' | 'docs';
+import React from 'react';
+import {
+  clearViewTransitionDirection,
+  getViewTransitionDirection,
+  setViewTransitionDirection,
+  type TopbarSection,
+} from '@/lib/view-transition';
 
 interface TopbarPillToggleProps {
   active: TopbarSection;
@@ -10,10 +15,25 @@ interface TopbarPillToggleProps {
 
 /**
  * Wise-style two-pill central toggle: Specimen ↔ Docs.
- * The active indicator slides with cubic-bezier(0.15, 0.85, 0.25, 1) over 280ms.
+ * Uses native `<a>` anchors so browsers supporting CSS View Transitions Level 2
+ * natively fire `@view-transition { navigation: auto; }` with 0KB extra framework JS.
  */
 export function TopbarPillToggle({ active, className = '' }: TopbarPillToggleProps) {
   const isDocs = active === 'docs';
+
+  const handleNavigate =
+    (target: TopbarSection) => (event: React.MouseEvent<HTMLAnchorElement>) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+        return;
+      }
+      const dir = getViewTransitionDirection(active, target);
+      if (dir) {
+        setViewTransitionDirection(dir);
+      } else {
+        clearViewTransitionDirection();
+      }
+    };
+
   return (
     <nav
       aria-label="Primary"
@@ -23,22 +43,28 @@ export function TopbarPillToggle({ active, className = '' }: TopbarPillTogglePro
     >
       <span
         aria-hidden="true"
+        data-pill-indicator=""
+        data-pill-active={active}
         className={`mds-pill-toggle__indicator ${isDocs ? 'mds-pill-toggle__indicator--docs' : ''}`}
       />
-      <Link
+      <a
         href="/"
         aria-current={!isDocs ? 'page' : undefined}
+        data-pill-target="specimen"
+        onClick={handleNavigate('specimen')}
         className={`mds-pill-toggle__link mds-focus-ring ${!isDocs ? 'is-active' : ''}`}
       >
         Specimen
-      </Link>
-      <Link
+      </a>
+      <a
         href="/docs"
         aria-current={isDocs ? 'page' : undefined}
+        data-pill-target="docs"
+        onClick={handleNavigate('docs')}
         className={`mds-pill-toggle__link mds-focus-ring ${isDocs ? 'is-active' : ''}`}
       >
         Docs
-      </Link>
+      </a>
     </nav>
   );
 }
