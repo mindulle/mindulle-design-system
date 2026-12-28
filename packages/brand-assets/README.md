@@ -3,7 +3,7 @@
 ## Mindulle Studio & Sonagi Tooling Suite Official Brand Kit (Single Public SSOT)
 
 > **"겨울 끝, 민들레."** (At Winter's End, Dandelion.)  
-> `@mindulle/brand-assets`는 민들레 스튜디오(Mindulle Studio)와 민들레 디자인 시스템(MDS)의 **유일한 공개 브랜드 킷 단일 진실 공급원(Single Public Brand Kit SSOT)**입니다. 마스터 인장과 심볼(Dark/Light)은 **Option 1 (`THE SINGLE SEED`)** 정본 기하(Open Arc + Echo + Stem + Burnished Amber Seed)를 따르며, 파비콘은 **ED. 06 Canonical Dark-Ink Rounded-Square Tile**(`#111318` 타일 위 `THE SINGLE SEED`)로 동기화되어 있습니다.
+> `@mindulle/brand-assets`는 민들레 스튜디오(Mindulle Studio)와 민들레 디자인 시스템(MDS)의 **유일한 공개 브랜드 킷 단일 진실 공급원(Single Public Brand Kit SSOT)**입니다. 마스터 인장과 심볼(Dark/Light)은 **Option 1 (`THE SINGLE SEED`)** 정본 기하(Open Arc + Echo + Stem + Burnished Amber Seed)를 따르며, 파비콘은 **ED. 06 2-Tier Favicon Standard** (Layer 1 Mindulle Public Surfaces = **Warm-Cotton Paper Tile `#FBF9F5`** / Layer 2 Sonagi Internal Tools & Apps = **Dark-Ink Tile `#111318`**)로 관리합니다.
 
 ---
 
@@ -31,7 +31,7 @@ packages/brand-assets/
 │   ├── sonagi-rag/             # 옵시디언 지식 검색 엔진
 │   └── sonagi-bi-icons-showcase.*
 ├── 04_touchpoints/             # [실무 접점 템플릿]
-│   ├── favicons/               # 파비콘 (favicon.svg 64px 정본, favicon-32.svg, favicon-16.svg)
+│   ├── favicons/               # 2-Tier 파비콘 (Layer 1 정본: favicon.svg 64px, favicon-32.svg, favicon-16.svg / Layer 2 참조: favicon-dark-tile.svg)
 │   ├── motifs/                 # 보태니컬 목판 모티프
 │   ├── social_cards/           # 1200x630 OG 소셜 공유 카드 (dark/light)
 │   └── mobile_artboard/        # 모바일 전용 캔버스 390x844
@@ -44,10 +44,13 @@ packages/brand-assets/
 ## 주요 규격 및 헌법
 
 1. **Option 1 (`THE SINGLE SEED`)**: 마스터 인장과 심볼은 Calibrated Open Arc + Inner Hairline Echo + Architectural Vertical Stem + Burnished Amber Seed 점 기하를 유지합니다.
-2. **Canonical Favicon (ED. 06 Dark-Ink Tile)**: `04_touchpoints/favicons/favicon.svg`는 `apps/docs/public/favicon.svg`와 동일한 64×64 정본(`#111318` 둥근 사각 타일 `rx="14"`, `#F5F0E6` 14% 헤어라인 보더, `#F5F0E6` `4.2px` 오픈 아크 + 스템, `#FFC852` 앰버 씨앗 도트)을 사용하며, `favicon-32.svg` 및 `favicon-16.svg`도 동일 타일 규격으로 동기화합니다.
+2. **2-Tier Favicon Standard (ED. 06)**:
+   - **Layer 1 — Mindulle Public Surfaces** (`design.sonagi.space`, `atelier.sonagi.space`, `blog.sonagi.space` 등 공개 브랜드 표면): **Warm-Cotton Paper Tile** (`#FBF9F5` 둥근 사각 타일 `rx="14"`, `2.4px` `#161616` 82% 보더, `#161616` `4.2px` 오픈 아크 + 스템, `#D97706` 앰버 씨앗 도트). `04_touchpoints/favicons/favicon.svg`는 `apps/docs/public/favicon.svg`와 동일한 64×64 정본이며, `favicon-32.svg` 및 `favicon-16.svg`도 동일 규격으로 스케일링합니다.
+   - **Layer 2 — Sonagi Internal Tools / Apps** (소나기 도구군 및 내부 워크벤치·앱 표면): **Dark-Ink Tile** (`#111318` 둥근 사각 타일 `rx="14"`, `1.5px` `#F5F0E6` 14% 라이트 보더, `#F5F0E6` `4.2px` 오픈 아크 + 스템, `#FFC852` 앰버 씨앗 도트). 참조 템플릿은 `04_touchpoints/favicons/favicon-dark-tile.svg`에 유지합니다.
 3. **Surface Adaptation**:
-   - Dark Tile Ground (ED. 06): `#111318` Ground (`#F5F0E6` 0.14 Hairline Border) / `#F5F0E6` Ivory Stroke / `#FFC852` Burnished Amber Seed
-   - Light Paper: `#FAF8F5` Paper / `#161616` Deep Ink Stroke / `#B4690E` Burnished Amber Seed
+   - Layer 1 Warm-Cotton Tile (Public Surfaces): `#FBF9F5` Ground (`#161616` 0.82 `2.4px` Border) / `#161616` Deep Ink Stroke / `#D97706` Amber Seed
+   - Layer 2 Dark-Ink Tile (Sonagi Tools & Apps): `#111318` Ground (`#F5F0E6` 0.14 `1.5px` Hairline Border) / `#F5F0E6` Ivory Stroke / `#FFC852` Burnished Amber Seed
+   - Light Paper (Master Seal / Lockups): `#FAF8F5` Paper / `#161616` Deep Ink Stroke / `#B4690E` Burnished Amber Seed
 4. **1X Clearspace**: 로고 및 인장 사방에 최소 1X 이상의 안전 여백을 필수 확보합니다.
 5. **W3C Design Tokens**: `@mindulle/tokens`의 토큰 변수를 시스템 전반에 바인딩합니다.
 
