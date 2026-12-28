@@ -30,7 +30,7 @@ export const metadata = {
   },
   description:
     '민들레 디자인 시스템(MDS ED. 06 · v0.3.0) Experiential Design System — 체험형 Specimen과 실무 컴포넌트·토큰 문서',
-  icons: [{ rel: 'icon', url: '/favicon.svg?v=2', type: 'image/svg+xml' }],
+  icons: [{ rel: 'icon', url: '/favicon.svg?v=3', type: 'image/svg+xml' }],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
