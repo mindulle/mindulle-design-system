@@ -1,12 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
-  <!-- Option 1: THE SINGLE SEED — 32px Favicon (Open Arc + Echo + Stem + Burnished Amber Seed) -->
-  <rect x="1.5" y="1.5" width="29" height="29" rx="7" fill="#090B10" stroke="rgba(245,240,230,0.16)" stroke-width="1"/>
-  <!-- Outer calibrated open arc -->
-  <path d="M 7 15.2 A 9.5 9.5 0 0 1 25 15.2" stroke="#F5F0E6" stroke-width="1.8" stroke-linecap="round"/>
-  <!-- Subtle inner hairline echo arc -->
-  <path d="M 10.2 14.5 A 6.2 6.2 0 0 1 21.8 14.5" stroke="#F5F0E6" stroke-width="1" stroke-linecap="round" opacity="0.45"/>
-  <!-- Architectural vertical stem -->
-  <line x1="16" y1="9.3" x2="16" y2="24.2" stroke="#F5F0E6" stroke-width="1.8" stroke-linecap="round"/>
-  <!-- Burnished amber seed dot -->
-  <circle cx="16" cy="24.2" r="2.2" fill="#FFC852"/>
+  <!-- Mindulle Canonical Dark-Ink Tile Favicon 32 — THE SINGLE SEED (ED. 06) -->
+  <rect x="1" y="1" width="30" height="30" rx="7" fill="#111318" />
+  <rect x="1.5" y="1.5" width="29" height="29" rx="6.5" stroke="#F5F0E6" stroke-opacity="0.14" stroke-width="1" />
+  <path d="M 8.25 11.5 A 8.5 8.5 0 0 1 23.75 11.5" stroke="#F5F0E6" stroke-width="2.1" stroke-linecap="round" />
+  <line x1="16" y1="9.25" x2="16" y2="22.25" stroke="#F5F0E6" stroke-width="2.1" stroke-linecap="round" />
+  <circle cx="16" cy="25.75" r="2.1" fill="#FFC852" />
 </svg>
