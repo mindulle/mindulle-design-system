@@ -24,6 +24,14 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DOCS_DIR = path.resolve(__dirname, '..');
 const OUT_DIR = path.join(DOCS_DIR, 'out');
 
+const HANGUL_RE = /[\uac00-\ud7a3]/;
+
+function findStrayHangul(text, { allowSpecimen = false } = {}) {
+  const cleaned = allowSpecimen ? text.replace(/Aa 가나다/g, '') : text;
+  const match = cleaned.match(/[\uac00-\ud7a3][^.\n]{0,40}/);
+  return match ? match[0] : null;
+}
+
 function assert(condition, message) {
   if (!condition) {
     throw new Error(`Assertion failed: ${message}`);
@@ -159,6 +167,8 @@ async function main() {
         'Expected English hero subtitle'
       );
       assert(bodyText.includes('Case Studies'), 'Expected English footer link');
+      const homeStray = findStrayHangul(bodyText, { allowSpecimen: true });
+      assert(!homeStray, `Unexpected stray Korean on / in EN mode: "${homeStray}"`);
 
       if (shotDir) {
         await page.evaluate(() => document.fonts.ready);
@@ -223,11 +233,40 @@ async function main() {
       assert(docsText.includes('Live Component Cards'), 'Expected translated VisualComponentIndex');
       assert(docsText.includes('Sync tokens'), 'Expected translated Checkbox preview');
       assert(docsText.includes('Saved'), 'Expected translated Toast preview');
+      assert(docsText.includes('1. Install Packages'), 'Expected EN Quickstart heading');
+      assert(docsText.includes('4. Day / Night Theme Switching'), 'Expected EN Quickstart theme section');
+      assert(!docsText.includes('1. 패키지 설치'), 'Did not expect Korean Quickstart heading in EN mode');
+      const docsStray = findStrayHangul(docsText, { allowSpecimen: true });
+      assert(!docsStray, `Unexpected stray Korean on /docs in EN mode: "${docsStray}"`);
+
+      // Verify /docs/components renders 100% English in EN mode
+      await page.goto(`${baseUrl}/docs/components`, { waitUntil: 'networkidle' });
+      const componentsDocsText = await page.locator('body').innerText();
+      assert(componentsDocsText.includes('Core Components (5)'), 'Expected EN /docs/components headings');
+      const componentsStray = findStrayHangul(componentsDocsText, { allowSpecimen: true });
+      assert(
+        !componentsStray,
+        `Unexpected stray Korean on /docs/components in EN mode: "${componentsStray}"`
+      );
 
       // Verify client-side SPA <Link> transition inside /docs updates document.title cleanly
+      // and translates TOC headings + renders subtle EN notice banner on Korean-only deep specs
       await page.goto(`${baseUrl}/docs/components/button`, { waitUntil: 'networkidle' });
       await page.waitForFunction(
         () => document.title === 'Button | Mindulle Design System (MDS)'
+      );
+      assert(
+        (await page.locator('[data-docs-en-notice]').count()) === 1,
+        'Expected EN notice banner on secondary deep docs page'
+      );
+      const tocText = await page.locator('#nd-toc').textContent();
+      assert(
+        tocText?.includes('Props Specification') && tocText?.includes('Accessibility'),
+        `Expected translated EN TOC headings on /docs/components/button, got "${tocText}"`
+      );
+      assert(
+        !HANGUL_RE.test(tocText ?? ''),
+        `Unexpected Hangul in /docs/components/button TOC: "${tocText}"`
       );
       await page.locator('#nd-sidebar a[href="/docs/components/badge"]').click();
       await page.waitForURL('**/docs/components/badge');
@@ -252,11 +291,11 @@ async function main() {
         });
       }
 
-      // Verify /rules, /plates, /errata in EN
-      for (const [route, expectedText] of [
-        ['/rules', '2px · 4px · 6px Stress Test'],
-        ['/plates', 'Complete Component Documentation Index'],
-        ['/errata', 'Click any anti-pattern to snap to the canonical rule'],
+      // Verify /rules, /plates, /errata in EN with zero stray Korean copy
+      for (const [route, expectedText, allowSpecimen] of [
+        ['/rules', '2px · 4px · 6px Stress Test', true],
+        ['/plates', 'Complete Component Documentation Index', false],
+        ['/errata', 'Click any anti-pattern to snap to the canonical rule', false],
       ]) {
         await page.goto(`${baseUrl}${route}`, { waitUntil: 'networkidle' });
         const routeMetrics = await collectLayoutMetrics(page);
@@ -264,6 +303,8 @@ async function main() {
         assert(routeMetrics.overflowX <= 0, `Desktop ${route} overflowX=${routeMetrics.overflowX}`);
         const txt = await page.locator('body').innerText();
         assert(txt.includes(expectedText), `Expected "${expectedText}" on ${route} in EN`);
+        const stray = findStrayHangul(txt, { allowSpecimen });
+        assert(!stray, `Unexpected stray Korean on ${route} in EN mode: "${stray}"`);
       }
 
       console.log('[PASS] ?lang=en, interactive toggle, scroll/theme preservation, cross-route EN');
