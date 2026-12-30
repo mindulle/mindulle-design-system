@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { BrandMark } from '@/components/shell/BrandMark';
 import { TopbarPillToggle } from '@/components/shell/TopbarPillToggle';
 import { DayNightToggle } from '@/components/shell/DayNightToggle';
+import { LanguageToggle } from '@/components/shell/LanguageToggle';
 
 export function SpecimenTopbar({ active }: { active: 'specimen' | 'docs' }) {
   return (
@@ -10,7 +11,7 @@ export function SpecimenTopbar({ active }: { active: 'specimen' | 'docs' }) {
       data-specimen-topbar=""
       className="mds-topbar sticky top-0 z-20 w-full border-b-2 border-fd-border bg-fd-background md:h-16"
     >
-      <div className="relative mx-auto flex max-w-page flex-wrap items-center justify-between gap-3 px-5 py-3 sm:px-8 md:h-full md:flex-nowrap md:py-0 lg:px-14">
+      <div className="relative mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-2 gap-y-3 px-4 py-3 sm:gap-3 sm:px-8 md:h-full md:flex-nowrap md:py-0 lg:px-14">
         <Link
           href="/"
           aria-label="Mindulle Specimen home"
@@ -23,7 +24,8 @@ export function SpecimenTopbar({ active }: { active: 'specimen' | 'docs' }) {
           <TopbarPillToggle active={active} />
         </div>
 
-        <div className="order-2 md:order-3">
+        <div className="order-2 flex items-center gap-2 md:order-3">
+          <LanguageToggle />
           <DayNightToggle />
         </div>
       </div>

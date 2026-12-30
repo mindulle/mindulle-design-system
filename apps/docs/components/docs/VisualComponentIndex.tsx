@@ -37,6 +37,8 @@ import {
   MdsShapesIcon,
 } from '@mindulle/icons';
 import { SingleSeedMark } from '@/components/specimen/SingleSeedMark';
+import { useLanguage } from '@/lib/i18n/context';
+import { VISUAL_INDEX_COPY } from '@/lib/i18n/dictionary';
 
 const CARD_BASE = 'flex flex-col overflow-hidden rounded-sm border-2 border-fd-border bg-fd-card';
 const CARD_LINK =
@@ -47,12 +49,14 @@ function PreviewCard({
   title,
   meta,
   href,
+  viewDocsAria,
   children,
 }: {
   slug: string;
   title: string;
   meta: string;
   href: string;
+  viewDocsAria: string;
   children: React.ReactNode;
 }) {
   return (
@@ -75,7 +79,7 @@ function PreviewCard({
             {meta}
           </span>
         </div>
-        <Link href={href} aria-label={`${title} 문서 보기`} className={CARD_LINK}>
+        <Link href={href} aria-label={viewDocsAria} className={CARD_LINK}>
           →
         </Link>
       </div>
@@ -85,23 +89,25 @@ function PreviewCard({
 
 function DialogPreview() {
   const [open, setOpen] = useState(false);
+  const { lang } = useLanguage();
+  const copy = VISUAL_INDEX_COPY[lang];
   return (
     <>
       <Button size="sm" variant="secondary" onClick={() => setOpen(true)}>
-        Dialog 열기
+        {copy.openDialog}
       </Button>
       <Modal
         isOpen={open}
         onClose={() => setOpen(false)}
         title="Mindulle Dialog"
-        description="2px Stem과 4px Radius, 포커스 트랩을 갖춘 대화상자입니다."
+        description={copy.dialogDescription}
         footer={
           <Button size="sm" variant="primary" onClick={() => setOpen(false)}>
-            확인
+            {copy.dialogConfirm}
           </Button>
         }
       >
-        <span className="text-sm text-text-secondary">라이브 미리보기</span>
+        <span className="text-sm text-text-secondary">{copy.dialogPreview}</span>
       </Modal>
     </>
   );
@@ -109,8 +115,9 @@ function DialogPreview() {
 
 function TabsPreview() {
   const [active, setActive] = useState<'preview' | 'props'>('preview');
+  const { lang } = useLanguage();
   return (
-    <Tabs.Container aria-label="Tabs 미리보기" className="justify-center">
+    <Tabs.Container aria-label={VISUAL_INDEX_COPY[lang].tabsAria} className="justify-center">
       <Tabs.Item isActive={active === 'preview'} onClick={() => setActive('preview')}>
         Preview
       </Tabs.Item>
@@ -126,7 +133,62 @@ function PaginationPreview() {
   return <Pagination currentPage={page} totalPages={3} onPageChange={setPage} />;
 }
 
+function InputPreview() {
+  const { lang } = useLanguage();
+  const copy = VISUAL_INDEX_COPY[lang];
+  const [customValue, setCustomValue] = useState<string | null>(null);
+  return (
+    <Input
+      aria-label={copy.inputAria}
+      placeholder={copy.inputPlaceholder}
+      value={customValue ?? copy.inputDefault}
+      onChange={(event) => setCustomValue(event.target.value)}
+    />
+  );
+}
+
+function TextareaPreview() {
+  const { lang } = useLanguage();
+  const copy = VISUAL_INDEX_COPY[lang];
+  const [customValue, setCustomValue] = useState<string | null>(null);
+  return (
+    <Textarea
+      aria-label={copy.textareaAria}
+      rows={2}
+      value={customValue ?? copy.textareaDefault}
+      onChange={(event) => setCustomValue(event.target.value)}
+    />
+  );
+}
+
+function SelectPreview() {
+  const { lang } = useLanguage();
+  return (
+    <Select
+      aria-label={VISUAL_INDEX_COPY[lang].selectAria}
+      defaultValue="mds"
+      className="max-w-48"
+    >
+      <option value="mds">--mds-*</option>
+      <option value="sng">--sng-*</option>
+    </Select>
+  );
+}
+
+function CheckboxPreview() {
+  const { lang } = useLanguage();
+  return <Checkbox label={VISUAL_INDEX_COPY[lang].checkboxLabel} defaultChecked />;
+}
+
+function ToastPreview() {
+  const { lang } = useLanguage();
+  const copy = VISUAL_INDEX_COPY[lang];
+  return <Toast type="success" title={copy.toastTitle} description={copy.toastDescription} />;
+}
+
 function HoverPreviewDemo() {
+  const { lang } = useLanguage();
+  const excerpt = VISUAL_INDEX_COPY[lang].hoverExcerpt;
   return (
     <HoverPreview
       slug="design-token"
@@ -134,7 +196,7 @@ function HoverPreviewDemo() {
       fetchNote={() =>
         Promise.resolve({
           title: 'Design Token',
-          excerpt: 'W3C DTCG 기반 시맨틱 토큰 노트 미리보기',
+          excerpt,
         })
       }
     >
@@ -191,32 +253,25 @@ const COMPONENT_CARDS: {
     slug: 'input',
     title: 'Input',
     meta: 'focus ring · error',
-    preview: (
-      <Input aria-label="Input 미리보기" placeholder="입력값" defaultValue="겨울 끝, 민들레" />
-    ),
+    preview: <InputPreview />,
   },
   {
     slug: 'textarea',
     title: 'Textarea',
     meta: 'multi-line · resize',
-    preview: <Textarea aria-label="Textarea 미리보기" rows={2} defaultValue="여러 줄 텍스트" />,
+    preview: <TextareaPreview />,
   },
   {
     slug: 'select',
     title: 'Select',
     meta: 'native select',
-    preview: (
-      <Select aria-label="Select 미리보기" defaultValue="mds" className="max-w-48">
-        <option value="mds">--mds-*</option>
-        <option value="sng">--sng-*</option>
-      </Select>
-    ),
+    preview: <SelectPreview />,
   },
   {
     slug: 'checkbox',
     title: 'Checkbox',
     meta: 'checked / indeterminate',
-    preview: <Checkbox label="토큰 동기화" defaultChecked />,
+    preview: <CheckboxPreview />,
   },
   {
     slug: 'radio',
@@ -295,7 +350,7 @@ const COMPONENT_CARDS: {
     slug: 'toast',
     title: 'Toast',
     meta: 'info / success / warning',
-    preview: <Toast type="success" title="저장 완료" description="토큰이 동기화되었습니다." />,
+    preview: <ToastPreview />,
   },
   {
     slug: 'tooltip',
@@ -530,6 +585,9 @@ const FOUNDATION_CARDS: {
 ];
 
 export function VisualComponentIndex({ compact = false }: { compact?: boolean }) {
+  const { lang } = useLanguage();
+  const copy = VISUAL_INDEX_COPY[lang];
+
   return (
     <div data-visual-index="" className="not-prose my-8 flex flex-col gap-8">
       <section aria-labelledby="visual-components-heading">
@@ -542,7 +600,7 @@ export function VisualComponentIndex({ compact = false }: { compact?: boolean })
               id="visual-components-heading"
               className="m-0 font-cinematic text-2xl font-normal text-fd-foreground"
             >
-              라이브 컴포넌트 카드
+              {copy.componentsHeading}
             </h2>
           </div>
           <Link
@@ -560,6 +618,7 @@ export function VisualComponentIndex({ compact = false }: { compact?: boolean })
               title={card.title}
               meta={card.meta}
               href={`/docs/components/${card.slug}`}
+              viewDocsAria={copy.viewDocsAria(card.title)}
             >
               {card.preview}
             </PreviewCard>
@@ -578,7 +637,7 @@ export function VisualComponentIndex({ compact = false }: { compact?: boolean })
                 id="visual-foundations-heading"
                 className="m-0 font-cinematic text-2xl font-normal text-fd-foreground"
               >
-                라이브 파운데이션 카드
+                {copy.foundationsHeading}
               </h2>
             </div>
             <Link
@@ -596,6 +655,7 @@ export function VisualComponentIndex({ compact = false }: { compact?: boolean })
                 title={card.title}
                 meta={card.meta}
                 href={card.route}
+                viewDocsAria={copy.viewDocsAria(card.title)}
               >
                 {card.preview}
               </PreviewCard>

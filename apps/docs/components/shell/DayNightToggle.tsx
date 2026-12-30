@@ -2,6 +2,8 @@
 
 import React, { useEffect, useState } from 'react';
 import { applyTheme, readStoredTheme, type MdsTheme } from '@/lib/theme';
+import { useLanguage } from '@/lib/i18n/context';
+import { CHROME_COPY } from '@/lib/i18n/dictionary';
 
 function SunIcon() {
   return (
@@ -50,6 +52,8 @@ function MoonIcon() {
 export function DayNightToggle() {
   const [theme, setTheme] = useState<MdsTheme>('day');
   const [mounted, setMounted] = useState(false);
+  const { lang } = useLanguage();
+  const copy = CHROME_COPY[lang];
 
   useEffect(() => {
     const initial = readStoredTheme();
@@ -64,9 +68,7 @@ export function DayNightToggle() {
   };
 
   const isNight = theme === 'night';
-  const label = isNight
-    ? 'NIGHT 테마 활성 — 클릭하면 DAY로 전환'
-    : 'DAY 테마 활성 — 클릭하면 NIGHT로 전환';
+  const label = isNight ? copy.themeNightLabel : copy.themeDayLabel;
 
   return (
     <button

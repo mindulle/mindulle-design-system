@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { SpecimenShell } from '@/components/specimen/SpecimenShell';
 import { PlatesCatalogue } from '@/components/specimen/PlatesCatalogue';
 import { MotionChoreographyPlate } from '@/components/specimen/MotionChoreographyPlate';
+import { Localized } from '@/components/i18n/LocalizedText';
+import { DOCS_DESCRIPTIONS_EN, PLATES_COPY } from '@/lib/i18n/dictionary';
 import { getSystemMetrics } from '@/lib/metrics';
 
 export default function PlatesPage() {
@@ -17,11 +19,27 @@ export default function PlatesPage() {
           Component <em className="italic text-brand-primary">Plates</em>
         </h1>
         <p className="text-[15.5px] leading-[1.75] text-text-secondary max-w-[54ch] m-0 break-keep">
-          아래 도판(PL. 01–22)은 <code className="font-mono text-sm-tight">@mindulle/ui</code>의{' '}
-          {componentCount}개 컴포넌트
-          <b className="font-semibold"> 전량</b>을 라이브 빌드에서 직접 렌더링한 것입니다. 카테고리
-          필터와 실시간 검색으로 좁혀 보고, 각 도판의 variant·state 토글로 실제 컴포넌트를 즉시 바꿔
-          확인할 수 있습니다. 모든 도판은 자기 스펙 문서로 연결됩니다.
+          <Localized
+            ko={
+              <>
+                아래 도판(PL. 01–22)은{' '}
+                <code className="font-mono text-sm-tight">@mindulle/ui</code>의 {componentCount}개
+                컴포넌트
+                <b className="font-semibold"> 전량</b>을 라이브 빌드에서 직접 렌더링한 것입니다.
+                카테고리 필터와 실시간 검색으로 좁혀 보고, 각 도판의 variant·state 토글로 실제
+                컴포넌트를 즉시 바꿔 확인할 수 있습니다. 모든 도판은 자기 스펙 문서로 연결됩니다.
+              </>
+            }
+            en={
+              <>
+                Every plate below (PL. 01–22) renders all {componentCount}{' '}
+                <code className="font-mono text-sm-tight">@mindulle/ui</code> components{' '}
+                <b className="font-semibold">live</b> from the production build. Filter by category,
+                search in real time, and toggle variant or state controls to inspect each component
+                interactively. Every plate links directly to its specification.
+              </>
+            }
+          />
         </p>
         <div className="mt-3">
           <Link
@@ -46,7 +64,10 @@ export default function PlatesPage() {
               Complete Index · {componentCount} Components
             </span>
             <h2 id="all-components-heading" className="text-lg font-semibold m-0 break-keep">
-              전체 컴포넌트 문서 색인 ({componentCount}종)
+              <Localized
+                ko={PLATES_COPY.ko.indexHeading(componentCount)}
+                en={PLATES_COPY.en.indexHeading(componentCount)}
+              />
             </h2>
           </div>
           <span className="font-mono text-xs-tight text-fd-muted-foreground">
@@ -68,7 +89,13 @@ export default function PlatesPage() {
                 <div className="text-sm font-semibold text-fd-foreground">{page.data.title}</div>
                 {page.data.description ? (
                   <div className="text-xs-tight text-text-secondary break-keep mt-0.5">
-                    {page.data.description}
+                    <Localized
+                      ko={page.data.description}
+                      en={
+                        DOCS_DESCRIPTIONS_EN[page.url.replace(/^\/docs\//, '')] ??
+                        page.data.description
+                      }
+                    />
                   </div>
                 ) : null}
               </div>

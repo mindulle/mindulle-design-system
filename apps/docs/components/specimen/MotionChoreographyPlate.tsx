@@ -2,6 +2,8 @@
 
 import React, { useEffect, useState } from 'react';
 import { Badge } from '@mindulle/ui';
+import { useLanguage } from '@/lib/i18n/context';
+import { PLATES_COPY } from '@/lib/i18n/dictionary';
 
 interface MotionChoreographyPlateProps {
   /** Compact mode omits the outer section wrapper when embedded inside `/docs/foundations/motion`. */
@@ -33,6 +35,8 @@ const STAGGER_LINES = [
 ];
 
 export function MotionChoreographyPlate({ embedded = false }: MotionChoreographyPlateProps) {
+  const { lang } = useLanguage();
+  const copy = PLATES_COPY[lang];
   const [replayKey, setReplayKey] = useState(0);
   const [engaged, setEngaged] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -245,7 +249,7 @@ export function MotionChoreographyPlate({ embedded = false }: MotionChoreography
             key={replayKey}
             className="rounded-sm border-2 border-fd-border bg-fd-muted p-5 space-y-4 flex-1 flex flex-col justify-center"
           >
-            {STAGGER_LINES.map((line) => (
+            {STAGGER_LINES.map((line, idx) => (
               <div
                 key={line.index}
                 className="border-b border-fd-border last:border-b-0 pb-3 last:pb-0"
@@ -263,7 +267,7 @@ export function MotionChoreographyPlate({ embedded = false }: MotionChoreography
                     }`}
                     style={reducedMotion ? undefined : { animationDelay: `${line.delayMs}ms` }}
                   >
-                    {line.headline}
+                    {copy.motionStaggerHeadlines[idx] ?? line.headline}
                   </div>
                 </div>
               </div>
@@ -271,9 +275,7 @@ export function MotionChoreographyPlate({ embedded = false }: MotionChoreography
           </div>
 
           <p className="text-xs-tight leading-relaxed text-text-secondary m-0 break-keep">
-            {reducedMotion
-              ? '감속 모션(prefers-reduced-motion: reduce) 활성 상태입니다. 공간 이동과 마스크 슬라이드를 즉시 해제하고 상태 변화만 유지합니다.'
-              : '트랙 매트(overflow-hidden) 기준선 위로 60ms 간격으로 순차 등장합니다. transition-all 없이 transform·opacity 속성만 제어합니다.'}
+            {reducedMotion ? copy.motionReducedCaption : copy.motionNormalCaption}
           </p>
         </div>
       </div>
@@ -302,7 +304,7 @@ export function MotionChoreographyPlate({ embedded = false }: MotionChoreography
             04 · Motion Choreography · 2D Editorial Cadence
           </span>
           <h3 id="motion-plate-heading" className="text-base font-semibold m-0 break-keep">
-            85% 텐션 커브와 트랙 매트 모션 도판
+            {copy.motionSectionHeading}
           </h3>
         </div>
         <span className="font-mono text-xs-tight tracking-wider text-fd-muted-foreground">

@@ -26,6 +26,8 @@ import {
   Tooltip,
   TopBar,
 } from '@mindulle/ui';
+import { useLanguage } from '@/lib/i18n/context';
+import { PLATES_COPY, PLATE_TITLES_EN } from '@/lib/i18n/dictionary';
 
 /**
  * PL. 01–22 — the complete `@mindulle/ui` specimen register.
@@ -879,8 +881,10 @@ function TogglePill({
 }
 
 function PlateCard({ plate }: { plate: PlateDefinition }) {
+  const { lang } = useLanguage();
   const [state, setState] = useState<PlateState>(() => initialPlateState(plate));
   const patch = (next: PlateState) => setState((prev) => ({ ...prev, ...next }));
+  const plateTitle = lang === 'en' ? (PLATE_TITLES_EN[plate.slug] ?? plate.title) : plate.title;
 
   return (
     <article data-plate={plate.id} className="bg-fd-background flex flex-col">
@@ -927,7 +931,7 @@ function PlateCard({ plate }: { plate: PlateDefinition }) {
 
       <div className="p-4 flex-1 flex flex-col justify-between gap-2">
         <div>
-          <b className="block text-sm-tight font-semibold mb-1">{plate.title}</b>
+          <b className="block text-sm-tight font-semibold mb-1">{plateTitle}</b>
           <span className="font-mono text-xs-tight text-fd-muted-foreground">{plate.meta}</span>
         </div>
         <Link
@@ -942,6 +946,8 @@ function PlateCard({ plate }: { plate: PlateDefinition }) {
 }
 
 export function PlatesCatalogue() {
+  const { lang } = useLanguage();
+  const copy = PLATES_COPY[lang];
   const [filter, setFilter] = useState<'all' | PlateCategory>('all');
   const [query, setQuery] = useState('');
   const normalizedQuery = query.trim().toLowerCase();
@@ -949,7 +955,15 @@ export function PlatesCatalogue() {
     const matchesCategory = filter === 'all' || plate.category === filter;
     if (!matchesCategory) return false;
     if (!normalizedQuery) return true;
-    const haystack = [plate.id, plate.slug, plate.name, plate.category, plate.title, plate.meta]
+    const haystack = [
+      plate.id,
+      plate.slug,
+      plate.name,
+      plate.category,
+      plate.title,
+      PLATE_TITLES_EN[plate.slug] ?? '',
+      plate.meta,
+    ]
       .join(' ')
       .toLowerCase();
     return haystack.includes(normalizedQuery);
@@ -991,11 +1005,11 @@ export function PlatesCatalogue() {
           <Input
             id="plates-search"
             type="search"
-            aria-label="도판 검색"
+            aria-label={copy.searchAriaLabel}
             data-plates-search=""
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="컴포넌트 이름 · 설명 · PL. 번호 검색"
+            placeholder={copy.searchPlaceholder}
           />
         </div>
         {query ? (
@@ -1017,9 +1031,7 @@ export function PlatesCatalogue() {
           <p className="m-0 mb-1 font-mono text-xs-tight font-semibold uppercase tracking-label text-brand-primary">
             0 / {PLATES_REGISTRY.length} plates
           </p>
-          <p className="m-0 text-sm-tight text-text-secondary break-keep">
-            검색어나 카테고리에 맞는 도판이 없습니다.
-          </p>
+          <p className="m-0 text-sm-tight text-text-secondary break-keep">{copy.emptyMessage}</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[2px] bg-fd-border border border-fd-border">

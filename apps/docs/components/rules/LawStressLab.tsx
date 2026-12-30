@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react';
 import { Badge, Button, Card } from '@mindulle/ui';
+import { useLanguage } from '@/lib/i18n/context';
+import { RULES_COPY } from '@/lib/i18n/dictionary';
 
 type AxisKey = 'stem' | 'radius' | 'baseline';
 
@@ -57,6 +59,8 @@ const CANONICAL: LabValues = { stem: 2, radius: 4, baseline: 6 };
 
 export function LawStressLab() {
   const [values, setValues] = useState<LabValues>(CANONICAL);
+  const { lang } = useLanguage();
+  const labCopy = RULES_COPY[lang].lab;
   const canonical = AXES.every((axis) => values[axis.key] === CANONICAL[axis.key]);
 
   const setAxis = (key: AxisKey, value: number) => {
@@ -82,7 +86,7 @@ export function LawStressLab() {
             id="law-stress-lab-heading"
             className="font-cinematic text-2xl font-normal leading-tight tracking-tight text-fd-foreground m-0 break-keep"
           >
-            2px · 4px · 6px 스트레스 테스트
+            {labCopy.heading}
           </h2>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -93,7 +97,7 @@ export function LawStressLab() {
             color={canonical ? 'success' : 'danger'}
             statusDot
           >
-            {canonical ? 'CANONICAL · MDS OK' : 'DEVIATION · 규칙 이탈'}
+            {canonical ? labCopy.verdictCanonical : labCopy.verdictDeviation}
           </Badge>
           <button
             type="button"
@@ -101,7 +105,7 @@ export function LawStressLab() {
             onClick={reset}
             className="mds-focus-ring inline-flex min-h-11 sm:min-h-10 items-center justify-center rounded-sm border-2 border-fd-border bg-fd-background px-3 font-mono text-xs-tight font-semibold text-fd-foreground transition-colors hover:border-brand-primary cursor-pointer"
           >
-            정본으로 복원 (2·4·6)
+            {labCopy.resetButton}
           </button>
         </div>
       </div>
@@ -135,7 +139,7 @@ export function LawStressLab() {
                     max={axis.options.length - 1}
                     step={1}
                     value={index < 0 ? 0 : index}
-                    aria-label={`${axis.label} 단계`}
+                    aria-label={labCopy.sliderAria(axis.label)}
                     aria-valuetext={`${value}${axis.unit}`}
                     data-law-slider={axis.key}
                     onChange={(event) =>
@@ -148,7 +152,7 @@ export function LawStressLab() {
                   />
                   <div
                     role="group"
-                    aria-label={`${axis.label} 프리셋`}
+                    aria-label={labCopy.presetGroupAria(axis.label)}
                     className="flex flex-wrap items-center gap-1"
                   >
                     {axis.options.map((option, optionIndex) => {
@@ -221,7 +225,7 @@ export function LawStressLab() {
                 Aa 가나다
               </div>
               <p className="m-0 text-xs-tight leading-relaxed text-text-secondary break-keep">
-                2px 주 선, 4px 둥근 모서리, 6px 베이스라인 그리드가 같은 리듬으로 맞물립니다.
+                {labCopy.sampleBody}
               </p>
               <div className="flex flex-wrap items-center gap-2">
                 <Button
@@ -233,18 +237,17 @@ export function LawStressLab() {
                     borderRadius: `${values.radius}px`,
                   }}
                 >
-                  정본 확인
+                  {labCopy.sampleButton}
                 </Button>
                 <span className="font-mono text-xs-tight text-fd-muted-foreground">
-                  {canonical ? 'CANONICAL · MDS OK' : 'DEVIATION · 규칙 이탈'}
+                  {canonical ? labCopy.verdictCanonical : labCopy.verdictDeviation}
                 </span>
               </div>
             </Card>
           </div>
 
           <p className="m-0 text-xs-tight leading-relaxed text-text-secondary break-keep">
-            슬라이더나 프리셋으로 선 두께·곡률·베이스라인을 직접 망가뜨려 보세요. 2·4·6에서만
-            카드·버튼·배지가 같은 조형 리듬으로 정렬됩니다.
+            {labCopy.footerHelp}
           </p>
         </div>
       </div>

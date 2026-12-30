@@ -2,6 +2,8 @@ import React from 'react';
 import Link from 'next/link';
 import { MindulleLogo } from '@mindulle/ui';
 import { SpecimenTopbar } from '@/components/shell/SpecimenTopbar';
+import { Localized } from '@/components/i18n/LocalizedText';
+import { CHROME_COPY } from '@/lib/i18n/dictionary';
 
 export type SpecimenSection = 'specimen' | 'rules' | 'plates' | 'errata' | 'docs';
 
@@ -67,14 +69,20 @@ export function SpecimenShell({ active = 'specimen', children }: SpecimenShellPr
                 Next edition
               </h4>
               <p className="text-xs-tight leading-relaxed text-text-secondary m-0 break-keep">
-                Edition 06 — 경험으로 검증하는 표본집과 실무 레퍼런스.
+                <Localized
+                  ko={CHROME_COPY.ko.footerNextEdition}
+                  en={CHROME_COPY.en.footerNextEdition}
+                />
               </p>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-xs-tight">
                 <Link
                   href="/docs/portfolio"
                   className="mds-focus-ring inline-flex items-center min-h-11 sm:min-h-10 whitespace-nowrap text-fd-foreground underline underline-offset-4 hover:text-brand-primary transition-colors"
                 >
-                  케이스 스터디
+                  <Localized
+                    ko={CHROME_COPY.ko.footerCaseStudies}
+                    en={CHROME_COPY.en.footerCaseStudies}
+                  />
                 </Link>
               </div>
             </div>

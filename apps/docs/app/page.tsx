@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { SpecimenShell } from '@/components/specimen/SpecimenShell';
 import { SpecimenBento } from '@/components/specimen/SpecimenBento';
 import { LivingSeed } from '@/components/specimen/LivingSeed';
+import { Localized } from '@/components/i18n/LocalizedText';
+import { HOME_COPY } from '@/lib/i18n/dictionary';
 
 const SPEC_STRIP = [
   { label: 'Stem', value: '2px' },
@@ -30,7 +32,7 @@ export default function HomePage() {
             Mindulle <em className="italic text-brand-primary">Specimen</em>
           </h1>
           <p className="text-lg leading-relaxed text-text-secondary max-w-2xl m-0 mb-7 break-keep">
-            세 개의 조형 법칙, 22개의 컴포넌트, 293개의 토큰을 직접 만지고 체험하는 표본집.
+            <Localized ko={HOME_COPY.ko.heroSubtitle} en={HOME_COPY.en.heroSubtitle} />
           </p>
           <dl className="grid max-w-3xl grid-cols-2 border-t border-fd-border font-mono text-xs-tight sm:grid-cols-4">
             {SPEC_STRIP.map((item) => (
@@ -63,7 +65,7 @@ export default function HomePage() {
               id="bento-heading"
               className="font-cinematic text-3xl font-normal tracking-tight text-fd-foreground m-0"
             >
-              만지면 드러나는 여덟 개의 표본
+              <Localized ko={HOME_COPY.ko.bentoHeading} en={HOME_COPY.en.bentoHeading} />
             </h2>
           </div>
           <span className="font-mono text-xs-tight uppercase tracking-wider text-fd-muted-foreground">
@@ -87,7 +89,7 @@ export default function HomePage() {
             Rules
           </span>
           <span className="block text-sm-tight font-semibold text-fd-foreground">
-            여섯 편의 조형 법칙 에세이
+            <Localized ko={HOME_COPY.ko.railRules} en={HOME_COPY.en.railRules} />
           </span>
         </Link>
         <Link
@@ -98,7 +100,7 @@ export default function HomePage() {
             Plates
           </span>
           <span className="block text-sm-tight font-semibold text-fd-foreground">
-            22종 라이브 컴포넌트 도판
+            <Localized ko={HOME_COPY.ko.railPlates} en={HOME_COPY.en.railPlates} />
           </span>
         </Link>
         <Link
@@ -109,7 +111,7 @@ export default function HomePage() {
             Errata
           </span>
           <span className="block text-sm-tight font-semibold text-fd-foreground">
-            결정과 번복의 공개 기록
+            <Localized ko={HOME_COPY.ko.railErrata} en={HOME_COPY.en.railErrata} />
           </span>
         </Link>
       </nav>

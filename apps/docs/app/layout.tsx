@@ -21,6 +21,8 @@ import './global.css';
 import { RootProvider } from 'fumadocs-ui/provider';
 import type { ReactNode } from 'react';
 import { THEME_INIT_SCRIPT } from '@/lib/theme';
+import { LANG_INIT_SCRIPT } from '@/lib/i18n/lang';
+import { LanguageProvider } from '@/lib/i18n/context';
 import { VIEW_TRANSITION_INIT_SCRIPT } from '@/lib/view-transition';
 
 export const metadata = {
@@ -38,11 +40,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="ko" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: LANG_INIT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: VIEW_TRANSITION_INIT_SCRIPT }} />
       </head>
       <body className="flex flex-col min-h-screen bg-fd-background text-fd-foreground antialiased selection:bg-brand-primary selection:text-text-inverse">
         <span className="mds-vt-hairline" aria-hidden="true" />
-        <RootProvider theme={{ enabled: false }}>{children}</RootProvider>
+        <LanguageProvider>
+          <RootProvider theme={{ enabled: false }}>{children}</RootProvider>
+        </LanguageProvider>
       </body>
     </html>
   );
