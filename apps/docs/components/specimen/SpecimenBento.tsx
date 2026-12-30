@@ -31,6 +31,8 @@ import {
   MdsExternalLinkIcon,
 } from '@mindulle/icons';
 import { copyTextToClipboard } from '@/lib/clipboard';
+import { useLanguage } from '@/lib/i18n/context';
+import { BENTO_COPY } from '@/lib/i18n/dictionary';
 
 const ICON_LIST: { name: string; Icon: React.ElementType }[] = [
   { name: 'MdsAddIcon', Icon: MdsAddIcon },
@@ -113,7 +115,7 @@ const COLOR_TOKEN_SNIPPETS = {
 
 type CopyStatus = 'idle' | 'success' | 'error';
 
-function useCopyFeedback() {
+function useCopyFeedback(errorLabel: string) {
   const [feedback, setFeedback] = useState<{ status: CopyStatus; label: string }>({
     status: 'idle',
     label: '',
@@ -129,7 +131,7 @@ function useCopyFeedback() {
   const copy = async (text: string, successLabel: string) => {
     const ok = await copyTextToClipboard(text);
     setFeedback(
-      ok ? { status: 'success', label: successLabel } : { status: 'error', label: '복사 실패' }
+      ok ? { status: 'success', label: successLabel } : { status: 'error', label: errorLabel }
     );
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setFeedback({ status: 'idle', label: '' }), ok ? 1800 : 2400);
@@ -174,17 +176,20 @@ function TileHeader({
 }
 
 export function SpecimenBento() {
+  const { lang } = useLanguage();
+  const copy = BENTO_COPY[lang];
+
   // 01 Laws: interaction parity for keyboard/touch as well as hover/focus.
   const [lawsDrawn, setLawsDrawn] = useState(false);
 
   // 02 Color
   const [colorNight, setColorNight] = useState(false);
-  const colorFeedback = useCopyFeedback();
+  const colorFeedback = useCopyFeedback(copy.copyFailed);
   const colorCopyLabel =
     colorFeedback.feedback.status === 'success'
       ? 'Copied'
       : colorFeedback.feedback.status === 'error'
-        ? '복사 실패'
+        ? copy.copyFailed
         : 'Copy token';
 
   // 03 Type — explicit click/keyboard only; no onMouseEnter mutation.
@@ -198,7 +203,7 @@ export function SpecimenBento() {
   };
 
   // 04 Icons
-  const iconFeedback = useCopyFeedback();
+  const iconFeedback = useCopyFeedback(copy.copyFailed);
 
   // 05 Motion
   const [motionMode, setMotionMode] = useState<'85' | 'linear'>('85');
@@ -206,7 +211,8 @@ export function SpecimenBento() {
   const launchMotion = () => setLaunchKey((k) => k + 1);
 
   // 06 UI Studio
-  const [inputValue, setInputValue] = useState('겨울 끝, 민들레');
+  const [customInput, setCustomInput] = useState<string | null>(null);
+  const inputValue = customInput ?? copy.uiInputDefault;
   const [actionCount, setActionCount] = useState(0);
 
   // 07 Errata
@@ -233,7 +239,7 @@ export function SpecimenBento() {
 
         <button
           type="button"
-          aria-label="85% 텐션 모션 발사"
+          aria-label={copy.motionLaunchLabel}
           data-motion-mode={motionMode}
           data-motion-launch={launchKey}
           onClick={launchMotion}
@@ -331,7 +337,7 @@ export function SpecimenBento() {
           <div
             className="inline-flex items-center gap-1 rounded-sm border-2 border-night-amber p-1"
             role="group"
-            aria-label="모션 비교 전환"
+            aria-label={copy.motionCompareGroupLabel}
           >
             <button
               type="button"
@@ -499,7 +505,7 @@ export function SpecimenBento() {
       >
         <button
           type="button"
-          aria-label="85:15 색 비율 DAY / NIGHT 전환"
+          aria-label={copy.colorFlipLabel}
           aria-pressed={colorNight}
           onClick={() => setColorNight((v) => !v)}
           className="mds-focus-ring mds-focus-ring--inset absolute inset-0 z-0 cursor-pointer border-0 bg-transparent"
@@ -591,7 +597,7 @@ export function SpecimenBento() {
 
         <button
           type="button"
-          aria-label={`타입 패밀리 전환 — 현재 ${type.label}, 다음 ${nextType.label}`}
+          aria-label={copy.typeButtonLabel(type.label, nextType.label)}
           data-type-family={type.key}
           onClick={cycleType}
           className="mds-focus-ring relative flex flex-1 flex-col justify-center overflow-hidden rounded-sm border-0 bg-transparent p-0 text-left cursor-pointer"
@@ -610,7 +616,7 @@ export function SpecimenBento() {
             aria-live="polite"
             className="mds-tile-reveal relative mt-3 block font-mono text-xs-tight uppercase tracking-wider"
           >
-            {type.label} · 현재
+            {type.label} · {copy.typeActiveSuffix}
           </span>
         </button>
 
@@ -639,7 +645,7 @@ export function SpecimenBento() {
             <button
               key={name}
               type="button"
-              aria-label={`${name} 아이콘 이름 복사`}
+              aria-label={copy.iconCopyLabel(name)}
               title={name}
               data-icon-name={name}
               onClick={() => iconFeedback.copy(name, name)}
@@ -655,7 +661,7 @@ export function SpecimenBento() {
             {iconFeedback.feedback.status === 'success'
               ? `Copied · ${iconFeedback.feedback.label}`
               : iconFeedback.feedback.status === 'error'
-                ? '복사 실패'
+                ? copy.copyFailed
                 : 'Click an icon to copy'}
           </span>
           <Link href="/docs/foundations/iconography" className={FOOTER_LINK}>
@@ -680,7 +686,7 @@ export function SpecimenBento() {
         <button
           type="button"
           data-errata-toggle=""
-          aria-label="Errata 교정 전후 전환"
+          aria-label={copy.errataToggleLabel}
           aria-pressed={errataPinned}
           onClick={() => setErrataPinned((p) => !p)}
           className="mds-focus-ring relative flex flex-1 flex-col justify-center gap-2 overflow-hidden border-0 bg-transparent p-0 text-left cursor-pointer"
@@ -746,7 +752,7 @@ export function SpecimenBento() {
               data-ui-demo="button"
               onClick={() => setActionCount((c) => c + 1)}
             >
-              실행
+              {copy.uiButtonLabel}
             </Button>
             <Badge variant="pill" tone="hairline" color="neutral" data-ui-demo="badge">
               Live
@@ -754,11 +760,11 @@ export function SpecimenBento() {
             <span className="font-mono text-xs-tight text-fd-muted-foreground">×{actionCount}</span>
           </div>
           <Input
-            aria-label="MDS Input 미리보기"
+            aria-label={copy.uiInputAriaLabel}
             data-ui-demo="input"
             value={inputValue}
-            onChange={(event) => setInputValue(event.target.value)}
-            placeholder="토큰 입력"
+            onChange={(event) => setCustomInput(event.target.value)}
+            placeholder={copy.uiInputPlaceholder}
           />
         </div>
 

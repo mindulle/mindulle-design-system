@@ -3,6 +3,8 @@
 import React, { useState } from 'react';
 import { SingleSeedMark } from './SingleSeedMark';
 import { PappusSeedGlyph } from './PappusSeed';
+import { useLanguage } from '@/lib/i18n/context';
+import { HOME_COPY } from '@/lib/i18n/dictionary';
 
 /**
  * Living interactive hero emblem:
@@ -13,6 +15,8 @@ import { PappusSeedGlyph } from './PappusSeed';
 export function LivingSeed() {
   const [angle, setAngle] = useState(0);
   const [burstKey, setBurstKey] = useState(0);
+  const { lang } = useLanguage();
+  const copy = HOME_COPY[lang];
 
   const handlePointerMove = (event: React.MouseEvent<HTMLButtonElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -34,7 +38,7 @@ export function LivingSeed() {
       data-living-seed=""
       data-seed-angle={angle}
       data-seed-burst={burstKey}
-      aria-label="THE SINGLE SEED — 바람에 살랑 기울고, 클릭하면 홀씨가 흩날립니다"
+      aria-label={copy.livingSeedLabel}
       onClick={handleClick}
       onMouseMove={handlePointerMove}
       onMouseLeave={handlePointerLeave}

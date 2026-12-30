@@ -11,6 +11,7 @@ import { BrandShowcase } from '@/components/brand/BrandShowcase';
 import { BrandAssetsGallery } from '@/components/brand/BrandAssetsGallery';
 import { MotionChoreographyPlate } from '@/components/specimen/MotionChoreographyPlate';
 import { VisualComponentIndex } from '@/components/docs/VisualComponentIndex';
+import { LocalizedDocsDescription } from '@/components/docs/LocalizedDocsDescription';
 
 /**
  * Every Markdown table in `/docs/*` gets the same horizontal-scroll shell the
@@ -38,11 +39,14 @@ export default async function Page({ params }: PageProps) {
   if (!page) notFound();
 
   const MDX = page.data.body;
+  const slugKey = slug ? slug.join('/') : '';
 
   return (
     <DocsPage toc={page.data.toc} full={page.data.full}>
       <DocsTitle className="font-cinematic tracking-tight">{page.data.title}</DocsTitle>
-      <DocsDescription>{page.data.description}</DocsDescription>
+      <DocsDescription>
+        <LocalizedDocsDescription slugKey={slugKey} fallback={page.data.description} />
+      </DocsDescription>
       <DocsBody>
         <MDX
           components={

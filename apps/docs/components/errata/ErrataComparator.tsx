@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react';
 import { MdsSearchIcon } from '@mindulle/icons';
+import { useLanguage } from '@/lib/i18n/context';
+import { ERRATA_COPY } from '@/lib/i18n/dictionary';
 
 type CompareKey = 'shadow' | 'emoji' | 'accent';
 
@@ -38,6 +40,8 @@ const RULES: CompareRule[] = [
 ];
 
 export function ErrataComparator() {
+  const { lang } = useLanguage();
+  const copy = ERRATA_COPY[lang].comparator;
   const [states, setStates] = useState<Record<CompareKey, boolean>>({
     shadow: false,
     emoji: false,
@@ -63,7 +67,7 @@ export function ErrataComparator() {
             id="errata-comparator-heading"
             className="font-cinematic text-2xl font-normal leading-tight tracking-tight text-fd-foreground m-0 break-keep"
           >
-            금지안을 누르면 정본으로 스냅됩니다
+            {copy.heading}
           </h2>
         </div>
         <span className="font-mono text-xs-tight text-fd-muted-foreground">
@@ -81,7 +85,7 @@ export function ErrataComparator() {
               type="button"
               role="switch"
               aria-checked={isDo}
-              aria-label={`${rule.title} — 현재 ${stateLabel}, 클릭해 전환`}
+              aria-label={copy.buttonAria(rule.title, stateLabel)}
               data-errata-compare={rule.key}
               data-compare-state={isDo ? 'do' : 'dont'}
               onClick={() => toggle(rule.key)}
@@ -104,7 +108,7 @@ export function ErrataComparator() {
                   <>
                     <span className="mds-errata-shadow-card">2px</span>
                     <span className="mds-errata-stage-caption">
-                      {isDo ? '2px 주선 · 그림자 0' : 'Blur · 18px · 28px'}
+                      {isDo ? copy.shadowDo : copy.shadowDont}
                     </span>
                   </>
                 ) : null}
@@ -120,7 +124,7 @@ export function ErrataComparator() {
                       </span>
                     </span>
                     <span className="mds-errata-stage-caption">
-                      {isDo ? '2px monochrome · currentColor' : 'Color emoji · 플랫폼 가변'}
+                      {isDo ? copy.emojiDo : copy.emojiDont}
                     </span>
                   </>
                 ) : null}
@@ -131,7 +135,7 @@ export function ErrataComparator() {
                       <span className="mds-errata-accent-fill" />
                     </span>
                     <span className="mds-errata-stage-caption">
-                      {isDo ? '85 : 15 · 절제된 앰버' : '80 : 20 · 앰버 범람'}
+                      {isDo ? copy.accentDo : copy.accentDont}
                     </span>
                   </>
                 ) : null}

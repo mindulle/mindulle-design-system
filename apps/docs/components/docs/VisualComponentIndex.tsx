@@ -37,6 +37,8 @@ import {
   MdsShapesIcon,
 } from '@mindulle/icons';
 import { SingleSeedMark } from '@/components/specimen/SingleSeedMark';
+import { useLanguage } from '@/lib/i18n/context';
+import { VISUAL_INDEX_COPY } from '@/lib/i18n/dictionary';
 
 const CARD_BASE = 'flex flex-col overflow-hidden rounded-sm border-2 border-fd-border bg-fd-card';
 const CARD_LINK =
@@ -47,12 +49,14 @@ function PreviewCard({
   title,
   meta,
   href,
+  viewDocsAria,
   children,
 }: {
   slug: string;
   title: string;
   meta: string;
   href: string;
+  viewDocsAria: string;
   children: React.ReactNode;
 }) {
   return (
@@ -75,7 +79,7 @@ function PreviewCard({
             {meta}
           </span>
         </div>
-        <Link href={href} aria-label={`${title} 문서 보기`} className={CARD_LINK}>
+        <Link href={href} aria-label={viewDocsAria} className={CARD_LINK}>
           →
         </Link>
       </div>
@@ -85,23 +89,25 @@ function PreviewCard({
 
 function DialogPreview() {
   const [open, setOpen] = useState(false);
+  const { lang } = useLanguage();
+  const copy = VISUAL_INDEX_COPY[lang];
   return (
     <>
       <Button size="sm" variant="secondary" onClick={() => setOpen(true)}>
-        Dialog 열기
+        {copy.openDialog}
       </Button>
       <Modal
         isOpen={open}
         onClose={() => setOpen(false)}
         title="Mindulle Dialog"
-        description="2px Stem과 4px Radius, 포커스 트랩을 갖춘 대화상자입니다."
+        description={copy.dialogDescription}
         footer={
           <Button size="sm" variant="primary" onClick={() => setOpen(false)}>
-            확인
+            {copy.dialogConfirm}
           </Button>
         }
       >
-        <span className="text-sm text-text-secondary">라이브 미리보기</span>
+        <span className="text-sm text-text-secondary">{copy.dialogPreview}</span>
       </Modal>
     </>
   );
@@ -530,6 +536,9 @@ const FOUNDATION_CARDS: {
 ];
 
 export function VisualComponentIndex({ compact = false }: { compact?: boolean }) {
+  const { lang } = useLanguage();
+  const copy = VISUAL_INDEX_COPY[lang];
+
   return (
     <div data-visual-index="" className="not-prose my-8 flex flex-col gap-8">
       <section aria-labelledby="visual-components-heading">
@@ -542,7 +551,7 @@ export function VisualComponentIndex({ compact = false }: { compact?: boolean })
               id="visual-components-heading"
               className="m-0 font-cinematic text-2xl font-normal text-fd-foreground"
             >
-              라이브 컴포넌트 카드
+              {copy.componentsHeading}
             </h2>
           </div>
           <Link
@@ -560,6 +569,7 @@ export function VisualComponentIndex({ compact = false }: { compact?: boolean })
               title={card.title}
               meta={card.meta}
               href={`/docs/components/${card.slug}`}
+              viewDocsAria={copy.viewDocsAria(card.title)}
             >
               {card.preview}
             </PreviewCard>
@@ -578,7 +588,7 @@ export function VisualComponentIndex({ compact = false }: { compact?: boolean })
                 id="visual-foundations-heading"
                 className="m-0 font-cinematic text-2xl font-normal text-fd-foreground"
               >
-                라이브 파운데이션 카드
+                {copy.foundationsHeading}
               </h2>
             </div>
             <Link
@@ -596,6 +606,7 @@ export function VisualComponentIndex({ compact = false }: { compact?: boolean })
                 title={card.title}
                 meta={card.meta}
                 href={card.route}
+                viewDocsAria={copy.viewDocsAria(card.title)}
               >
                 {card.preview}
               </PreviewCard>
