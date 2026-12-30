@@ -7,6 +7,8 @@ import {
   setViewTransitionDirection,
   type TopbarSection,
 } from '@/lib/view-transition';
+import { useLanguage } from '@/lib/i18n/context';
+import { CHROME_COPY } from '@/lib/i18n/dictionary';
 
 interface TopbarPillToggleProps {
   active: TopbarSection;
@@ -19,6 +21,7 @@ interface TopbarPillToggleProps {
  * natively fire `@view-transition { navigation: auto; }` with 0KB extra framework JS.
  */
 export function TopbarPillToggle({ active, className = '' }: TopbarPillToggleProps) {
+  const { lang } = useLanguage();
   const isDocs = active === 'docs';
 
   const handleNavigate =
@@ -36,7 +39,7 @@ export function TopbarPillToggle({ active, className = '' }: TopbarPillTogglePro
 
   return (
     <nav
-      aria-label="Primary"
+      aria-label={CHROME_COPY[lang].primaryNavLabel}
       data-topbar-pill-toggle=""
       data-active={active}
       className={`mds-pill-toggle ${className}`}

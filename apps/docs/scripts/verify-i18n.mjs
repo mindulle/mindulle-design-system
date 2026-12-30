@@ -221,6 +221,28 @@ async function main() {
       );
       const docsText = await page.locator('body').innerText();
       assert(docsText.includes('Live Component Cards'), 'Expected translated VisualComponentIndex');
+      assert(docsText.includes('Sync tokens'), 'Expected translated Checkbox preview');
+      assert(docsText.includes('Saved'), 'Expected translated Toast preview');
+
+      // Verify client-side SPA <Link> transition inside /docs updates document.title cleanly
+      await page.goto(`${baseUrl}/docs/components/button`, { waitUntil: 'networkidle' });
+      await page.waitForFunction(
+        () => document.title === 'Button | Mindulle Design System (MDS)'
+      );
+      await page.locator('#nd-sidebar a[href="/docs/components/badge"]').click();
+      await page.waitForURL('**/docs/components/badge');
+      await page.waitForFunction(
+        () => document.title === 'Badge | Mindulle Design System (MDS)'
+      );
+      await page.locator('[data-lang-option="ko"]').first().click();
+      await page.waitForFunction(
+        () => document.title === 'Badge | 민들레 디자인 시스템 (MDS)'
+      );
+      await page.locator('[data-lang-option="en"]').first().click();
+      await page.waitForFunction(
+        () => document.title === 'Badge | Mindulle Design System (MDS)'
+      );
+      console.log('[PASS] Client-side SPA /docs route transition title sync (button → badge)');
 
       if (shotDir) {
         await page.evaluate(() => document.fonts.ready);

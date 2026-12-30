@@ -28,12 +28,16 @@ export const ROUTE_TITLES: Record<string, Record<MdsLang, string>> = {
   },
 };
 
+export function normalizePathname(pathname: string): string {
+  return pathname.length > 1 ? pathname.replace(/\/+$/, '') : '/';
+}
+
 export function resolveDocumentTitle(
   pathname: string,
   lang: MdsLang,
   originalTitle: string
 ): string {
-  const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, '') : '/';
+  const normalized = normalizePathname(pathname);
   const direct = ROUTE_TITLES[normalized];
   if (direct) return direct[lang];
 
@@ -49,7 +53,6 @@ export function resolveDocumentTitle(
 
 export const CHROME_COPY = {
   ko: {
-    brandHomeLabel: 'Mindulle Specimen 홈',
     primaryNavLabel: 'Primary',
     langGroupLabel: '언어 선택',
     langKoLabel: '한국어로 전환',
@@ -60,7 +63,6 @@ export const CHROME_COPY = {
     footerCaseStudies: '케이스 스터디',
   },
   en: {
-    brandHomeLabel: 'Mindulle Specimen home',
     primaryNavLabel: 'Primary navigation',
     langGroupLabel: 'Language switcher',
     langKoLabel: 'Switch to Korean',
@@ -424,13 +426,6 @@ export const RULES_COPY = {
 
 export const PLATES_COPY = {
   ko: {
-    intro: (count: number) => ({
-      beforeCode: '아래 도판(PL. 01–22)은 ',
-      afterCodeBeforeBold: `의 ${count}개 컴포넌트`,
-      bold: ' 전량',
-      afterBold:
-        '을 라이브 빌드에서 직접 렌더링한 것입니다. 카테고리 필터와 실시간 검색으로 좁혀 보고, 각 도판의 variant·state 토글로 실제 컴포넌트를 즉시 바꿔 확인할 수 있습니다. 모든 도판은 자기 스펙 문서로 연결됩니다.',
-    }),
     indexHeading: (count: number) => `전체 컴포넌트 문서 색인 (${count}종)`,
     searchAriaLabel: '도판 검색',
     searchPlaceholder: '컴포넌트 이름 · 설명 · PL. 번호 검색',
@@ -447,13 +442,6 @@ export const PLATES_COPY = {
     ],
   },
   en: {
-    intro: (count: number) => ({
-      beforeCode: 'Every plate below (PL. 01–22) renders all ',
-      afterCodeBeforeBold: ` ${count} production components from `,
-      bold: 'live',
-      afterBold:
-        ' in the build—never static mocks. Filter by category, search in real time, and toggle variant or state controls to inspect every component interactively. Each plate links directly to its specification.',
-    }),
     indexHeading: (count: number) => `Complete Component Documentation Index (${count})`,
     searchAriaLabel: 'Search specimen plates',
     searchPlaceholder: 'Search component name, caption, or PL. number',
@@ -786,6 +774,14 @@ export const VISUAL_INDEX_COPY = {
     dialogDescription: '2px Stem과 4px Radius, 포커스 트랩을 갖춘 대화상자입니다.',
     dialogConfirm: '확인',
     dialogPreview: '라이브 미리보기',
+    inputAria: 'Input 미리보기',
+    inputPlaceholder: '입력값',
+    inputDefault: '겨울 끝, 민들레',
+    textareaAria: 'Textarea 미리보기',
+    textareaDefault: '여러 줄 텍스트',
+    selectAria: 'Select 미리보기',
+    tabsAria: 'Tabs 미리보기',
+    hoverExcerpt: 'W3C DTCG 기반 시맨틱 토큰 노트 미리보기',
     checkboxLabel: '토큰 동기화',
     toastTitle: '저장 완료',
     toastDescription: '토큰이 동기화되었습니다.',
@@ -798,6 +794,14 @@ export const VISUAL_INDEX_COPY = {
     dialogDescription: 'Accessible dialog with 2px stem, 4px radius, and focus trap.',
     dialogConfirm: 'Confirm',
     dialogPreview: 'Live preview',
+    inputAria: 'Input preview',
+    inputPlaceholder: 'Enter value',
+    inputDefault: 'Mindulle Specimen',
+    textareaAria: 'Textarea preview',
+    textareaDefault: 'Multi-line text specimen',
+    selectAria: 'Select preview',
+    tabsAria: 'Tabs preview',
+    hoverExcerpt: 'W3C DTCG semantic token note preview',
     checkboxLabel: 'Sync tokens',
     toastTitle: 'Saved',
     toastDescription: 'Design tokens have been synchronized.',

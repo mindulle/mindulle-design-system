@@ -115,8 +115,9 @@ function DialogPreview() {
 
 function TabsPreview() {
   const [active, setActive] = useState<'preview' | 'props'>('preview');
+  const { lang } = useLanguage();
   return (
-    <Tabs.Container aria-label="Tabs 미리보기" className="justify-center">
+    <Tabs.Container aria-label={VISUAL_INDEX_COPY[lang].tabsAria} className="justify-center">
       <Tabs.Item isActive={active === 'preview'} onClick={() => setActive('preview')}>
         Preview
       </Tabs.Item>
@@ -132,7 +133,62 @@ function PaginationPreview() {
   return <Pagination currentPage={page} totalPages={3} onPageChange={setPage} />;
 }
 
+function InputPreview() {
+  const { lang } = useLanguage();
+  const copy = VISUAL_INDEX_COPY[lang];
+  const [customValue, setCustomValue] = useState<string | null>(null);
+  return (
+    <Input
+      aria-label={copy.inputAria}
+      placeholder={copy.inputPlaceholder}
+      value={customValue ?? copy.inputDefault}
+      onChange={(event) => setCustomValue(event.target.value)}
+    />
+  );
+}
+
+function TextareaPreview() {
+  const { lang } = useLanguage();
+  const copy = VISUAL_INDEX_COPY[lang];
+  const [customValue, setCustomValue] = useState<string | null>(null);
+  return (
+    <Textarea
+      aria-label={copy.textareaAria}
+      rows={2}
+      value={customValue ?? copy.textareaDefault}
+      onChange={(event) => setCustomValue(event.target.value)}
+    />
+  );
+}
+
+function SelectPreview() {
+  const { lang } = useLanguage();
+  return (
+    <Select
+      aria-label={VISUAL_INDEX_COPY[lang].selectAria}
+      defaultValue="mds"
+      className="max-w-48"
+    >
+      <option value="mds">--mds-*</option>
+      <option value="sng">--sng-*</option>
+    </Select>
+  );
+}
+
+function CheckboxPreview() {
+  const { lang } = useLanguage();
+  return <Checkbox label={VISUAL_INDEX_COPY[lang].checkboxLabel} defaultChecked />;
+}
+
+function ToastPreview() {
+  const { lang } = useLanguage();
+  const copy = VISUAL_INDEX_COPY[lang];
+  return <Toast type="success" title={copy.toastTitle} description={copy.toastDescription} />;
+}
+
 function HoverPreviewDemo() {
+  const { lang } = useLanguage();
+  const excerpt = VISUAL_INDEX_COPY[lang].hoverExcerpt;
   return (
     <HoverPreview
       slug="design-token"
@@ -140,7 +196,7 @@ function HoverPreviewDemo() {
       fetchNote={() =>
         Promise.resolve({
           title: 'Design Token',
-          excerpt: 'W3C DTCG 기반 시맨틱 토큰 노트 미리보기',
+          excerpt,
         })
       }
     >
@@ -197,32 +253,25 @@ const COMPONENT_CARDS: {
     slug: 'input',
     title: 'Input',
     meta: 'focus ring · error',
-    preview: (
-      <Input aria-label="Input 미리보기" placeholder="입력값" defaultValue="겨울 끝, 민들레" />
-    ),
+    preview: <InputPreview />,
   },
   {
     slug: 'textarea',
     title: 'Textarea',
     meta: 'multi-line · resize',
-    preview: <Textarea aria-label="Textarea 미리보기" rows={2} defaultValue="여러 줄 텍스트" />,
+    preview: <TextareaPreview />,
   },
   {
     slug: 'select',
     title: 'Select',
     meta: 'native select',
-    preview: (
-      <Select aria-label="Select 미리보기" defaultValue="mds" className="max-w-48">
-        <option value="mds">--mds-*</option>
-        <option value="sng">--sng-*</option>
-      </Select>
-    ),
+    preview: <SelectPreview />,
   },
   {
     slug: 'checkbox',
     title: 'Checkbox',
     meta: 'checked / indeterminate',
-    preview: <Checkbox label="토큰 동기화" defaultChecked />,
+    preview: <CheckboxPreview />,
   },
   {
     slug: 'radio',
@@ -301,7 +350,7 @@ const COMPONENT_CARDS: {
     slug: 'toast',
     title: 'Toast',
     meta: 'info / success / warning',
-    preview: <Toast type="success" title="저장 완료" description="토큰이 동기화되었습니다." />,
+    preview: <ToastPreview />,
   },
   {
     slug: 'tooltip',
