@@ -207,6 +207,55 @@ function HoverPreviewDemo() {
   );
 }
 
+function MobileHeaderPreview() {
+  const { lang } = useLanguage();
+  return (
+    <div className="w-full overflow-hidden rounded-sm border border-border-subtle">
+      <MobileHeader
+        title="Specimen"
+        menuLabel={VISUAL_INDEX_COPY[lang].mobileMenuLabel}
+        onMenuClick={() => undefined}
+      />
+    </div>
+  );
+}
+
+function TableOfContentsPreview() {
+  const { lang } = useLanguage();
+  return (
+    <TableOfContents
+      title="Contents"
+      aria-label={VISUAL_INDEX_COPY[lang].tocAriaLabel}
+      activeId="props"
+      items={[
+        { id: 'preview', label: 'Preview' },
+        { id: 'props', label: 'Props', depth: 1 },
+      ]}
+    />
+  );
+}
+
+function MindulleLogoPreview() {
+  const { lang } = useLanguage();
+  return (
+    <div className="flex items-center gap-3 text-fd-foreground">
+      <MindulleLogo size={44} aria-label={VISUAL_INDEX_COPY[lang].mindulleLogoAria} />
+      <span className="font-cinematic text-xl">MINDULLE</span>
+    </div>
+  );
+}
+
+function SonagiLogoPreview() {
+  const { lang } = useLanguage();
+  return (
+    <SonagiLogo
+      height={24}
+      aria-label={VISUAL_INDEX_COPY[lang].sonagiLogoAria}
+      className="text-fd-foreground max-w-full"
+    />
+  );
+}
+
 const COMPONENT_CARDS: {
   slug: string;
   title: string;
@@ -387,49 +436,25 @@ const COMPONENT_CARDS: {
     slug: 'mobile-header',
     title: 'MobileHeader',
     meta: 'title + menu button',
-    preview: (
-      <div className="w-full overflow-hidden rounded-sm border border-border-subtle">
-        <MobileHeader title="Specimen" onMenuClick={() => undefined} />
-      </div>
-    ),
+    preview: <MobileHeaderPreview />,
   },
   {
     slug: 'table-of-contents',
     title: 'TableOfContents',
     meta: 'active section marker',
-    preview: (
-      <TableOfContents
-        title="Contents"
-        activeId="props"
-        items={[
-          { id: 'preview', label: 'Preview' },
-          { id: 'props', label: 'Props', depth: 1 },
-        ]}
-      />
-    ),
+    preview: <TableOfContentsPreview />,
   },
   {
     slug: 'mindulle-logo',
     title: 'MindulleLogo',
     meta: 'THE SINGLE SEED',
-    preview: (
-      <div className="flex items-center gap-3 text-fd-foreground">
-        <MindulleLogo size={44} aria-label="MindulleLogo 미리보기" />
-        <span className="font-cinematic text-xl">MINDULLE</span>
-      </div>
-    ),
+    preview: <MindulleLogoPreview />,
   },
   {
     slug: 'sonagi-logo',
     title: 'SonagiLogo',
     meta: 'Tier 3 wordmark',
-    preview: (
-      <SonagiLogo
-        height={24}
-        aria-label="SonagiLogo 미리보기"
-        className="text-fd-foreground max-w-full"
-      />
-    ),
+    preview: <SonagiLogoPreview />,
   },
 ];
 

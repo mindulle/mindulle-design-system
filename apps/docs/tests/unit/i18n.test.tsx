@@ -19,11 +19,79 @@ import { LawStressLab } from '@/components/rules/LawStressLab';
 import { ErrataComparator } from '@/components/errata/ErrataComparator';
 import { NotFoundExperience } from '@/components/shell/NotFoundExperience';
 import { VisualComponentIndex } from '@/components/docs/VisualComponentIndex';
+import { QuickstartEnBody, QUICKSTART_EN_TOC } from '@/components/docs/QuickstartEnBody';
+import {
+  ComponentsIndexEnBody,
+  COMPONENTS_INDEX_EN_TOC,
+} from '@/components/docs/ComponentsIndexEnBody';
+import { LocalizedDocsPage, translateTocItems } from '@/components/docs/LocalizedDocsPage';
+import { localizeTreeToEn } from '@/components/docs/LocalizedDocsLayout';
+import RulesPage from '@/app/rules/page';
+import ErrataPage from '@/app/errata/page';
+import type { PageTree } from 'fumadocs-core/server';
+import type { TOCItemType } from 'fumadocs-core/toc';
 
 let mockedPathname = '/';
 
 vi.mock('next/navigation', () => ({
   usePathname: () => mockedPathname,
+}));
+
+vi.mock('fumadocs-ui/layouts/notebook', () => ({
+  DocsLayout: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+}));
+
+vi.mock('fumadocs-ui/page', () => ({
+  DocsPage: ({ toc = [], children }: { toc?: TOCItemType[]; children?: React.ReactNode }) => (
+    <div data-mock-docs-page="">
+      <nav data-mock-toc="">
+        {toc.map((item) => (
+          <a key={item.url} href={item.url}>
+            {item.title}
+          </a>
+        ))}
+      </nav>
+      <article>{children}</article>
+    </div>
+  ),
+  DocsTitle: ({ children }: { children?: React.ReactNode }) => <h1>{children}</h1>,
+  DocsDescription: ({ children }: { children?: React.ReactNode }) => <p>{children}</p>,
+  DocsBody: ({ children }: { children?: React.ReactNode }) => <div>{children}</div>,
+}));
+
+vi.mock('fumadocs-ui/components/card', () => ({
+  Cards: ({ children }: { children?: React.ReactNode }) => <div>{children}</div>,
+  Card: ({
+    title,
+    description,
+    href,
+  }: {
+    title: React.ReactNode;
+    description?: React.ReactNode;
+    href?: string;
+  }) => (
+    <a href={href}>
+      <strong>{title}</strong>
+      <span>{description}</span>
+    </a>
+  ),
+}));
+
+vi.mock('fumadocs-ui/components/codeblock', () => ({
+  CodeBlock: ({ children }: { children?: React.ReactNode }) => <figure>{children}</figure>,
+  Pre: ({ children }: { children?: React.ReactNode }) => <pre>{children}</pre>,
+}));
+
+vi.mock('fumadocs-ui/components/heading', () => ({
+  Heading: ({
+    as: Tag = 'h2',
+    id,
+    children,
+  }: {
+    as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+    id?: string;
+    children?: React.ReactNode;
+  }) => <Tag id={id}>{children}</Tag>,
 }));
 
 beforeEach(() => {
@@ -311,5 +379,169 @@ describe('KR | EN interactive toggle & UI rendering', () => {
     fireEvent.click(btn);
     await waitFor(() => expect(btn.textContent).toBe('ko'));
     expect(localStorage.getItem(LANG_STORAGE_KEY)).toBe('ko');
+  });
+
+  it('renders native English Quickstart body & TOC on /docs?lang=en while preserving Korean default', async () => {
+    const sampleTree: PageTree.Root = {
+      $id: 'docs-test',
+      name: '민들레 문서',
+      children: [
+        { type: 'separator', name: '개요' },
+        {
+          type: 'page',
+          name: 'Quickstart',
+          url: '/docs',
+          description: '민들레 디자인 시스템 설치 가이드',
+        },
+        {
+          type: 'page',
+          name: 'Master Brand Book',
+          url: '/docs/brand',
+          description: '민들레 통합 시각 헌법',
+        },
+      ],
+    };
+
+    // Tree localization translates root/separators/descriptions and busts PageFooter cache via distinct $id
+    const enTree = localizeTreeToEn(sampleTree);
+    expect(enTree.$id).toBe('docs-test-en');
+    expect(enTree.name).toBe('Mindulle Docs');
+    expect(enTree.children[0].type === 'separator' && enTree.children[0].name).toBe('Overview');
+    expect(
+      enTree.children[2].type === 'page' && String(enTree.children[2].description)
+    ).toContain('Unified visual constitution');
+
+    const koreanToc: TOCItemType[] = [
+      { title: '1. 패키지 설치', url: '#1-패키지-설치', depth: 2 },
+      { title: '2. 글로벌 스타일 주입', url: '#2-글로벌-스타일-주입', depth: 2 },
+      { title: '다음 단계', url: '#다음-단계', depth: 2 },
+    ];
+
+    mockedPathname = '/docs';
+    window.history.replaceState(null, '', '/docs');
+
+    const { container, unmount } = render(
+      <LanguageProvider>
+        <LanguageToggle />
+        <LocalizedDocsPage
+          slugKey=""
+          title="Quickstart"
+          description="민들레 디자인 시스템 설치 가이드"
+          toc={koreanToc}
+        >
+          <div>
+            <h2 id="1-패키지-설치">1. 패키지 설치</h2>
+            <p>한국어 기본 Quickstart 본문</p>
+          </div>
+        </LocalizedDocsPage>
+      </LanguageProvider>
+    );
+
+    // Default (KR) preserves Korean body & TOC untouched
+    await waitFor(() => expect(document.documentElement.lang).toBe('ko'));
+    expect(container.textContent).toContain('1. 패키지 설치');
+    expect(container.textContent).toContain('한국어 기본 Quickstart 본문');
+    expect(container.querySelector('[data-docs-en-body="quickstart"]')).toBeNull();
+    expect(container.querySelector('[data-docs-en-notice]')).toBeNull();
+
+    // Switch to EN -> swaps body + TOC to native English
+    fireEvent.click(container.querySelector('[data-lang-option="en"]') as HTMLButtonElement);
+    await waitFor(() => expect(document.documentElement.lang).toBe('en'));
+
+    expect(container.querySelector('[data-docs-en-body="quickstart"]')).toBeTruthy();
+    expect(container.textContent).toContain('1. Install Packages');
+    expect(container.textContent).toContain('2. Import Global Styles');
+    expect(container.textContent).toContain('3. Use Components');
+    expect(container.textContent).toContain('4. Day / Night Theme Switching');
+    expect(container.textContent).toContain('Next Steps');
+    expect(container.textContent).not.toContain('1. 패키지 설치');
+    expect(container.textContent).not.toContain('한국어 기본 Quickstart 본문');
+
+    // Every EN TOC anchor resolves to an actual heading ID in QuickstartEnBody
+    for (const item of QUICKSTART_EN_TOC) {
+      const targetId = item.url.replace(/^#/, '');
+      expect(container.querySelector(`#${targetId}`)).toBeTruthy();
+      expect(container.querySelector(`[data-mock-toc] a[href="${item.url}"]`)?.textContent).toBe(
+        item.title
+      );
+    }
+
+    // Strip intentional "Aa 가나다" specimen sample and verify zero stray Hangul remains
+    const stripped = (container.textContent ?? '').replace(/Aa 가나다/g, '');
+    expect(stripped).not.toMatch(/[\uac00-\ud7a3]/);
+
+    unmount();
+  });
+
+  it('renders native English /docs/components index and EN notice + TOC on secondary deep docs', async () => {
+    window.history.replaceState(null, '', '/docs/components?lang=en');
+    mockedPathname = '/docs/components';
+
+    const { container, unmount } = render(
+      <LanguageProvider>
+        <QuickstartEnBody />
+        <ComponentsIndexEnBody />
+      </LanguageProvider>
+    );
+
+    await waitFor(() => expect(document.documentElement.lang).toBe('en'));
+    expect(container.textContent).toContain('Core Components (5)');
+    expect(container.textContent).toContain('Form Inputs (5)');
+    expect(container.textContent).toContain('Navigation (6)');
+    expect(container.textContent).toContain('Overlays & Display (6)');
+    for (const item of COMPONENTS_INDEX_EN_TOC) {
+      expect(container.querySelector(item.url)).toBeTruthy();
+    }
+    expect((container.textContent ?? '').replace(/Aa 가나다/g, '')).not.toMatch(/[\uac00-\ud7a3]/);
+    unmount();
+
+    // Secondary deep doc page in EN renders translated TOC headings + subtle EN notice banner
+    window.history.replaceState(null, '', '/docs/components/button?lang=en');
+    mockedPathname = '/docs/components/button';
+    const translatedToc = translateTocItems([
+      { title: 'Props 명세', url: '#props-명세', depth: 2 },
+      { title: '접근성', url: '#접근성', depth: 2 },
+    ]);
+    expect(translatedToc.map((t) => t.title)).toEqual(['Props Specification', 'Accessibility']);
+
+    const deep = render(
+      <LanguageProvider>
+        <LocalizedDocsPage
+          slugKey="components/button"
+          title="Button"
+          description="사용자의 액션을 유도하는 인터랙티브 버튼 컴포넌트"
+          toc={[
+            { title: 'Props 명세', url: '#props-명세', depth: 2 },
+            { title: '접근성', url: '#접근성', depth: 2 },
+          ]}
+        >
+          <div>Korean deep spec body</div>
+        </LocalizedDocsPage>
+      </LanguageProvider>
+    );
+
+    await waitFor(() => expect(document.documentElement.lang).toBe('en'));
+    expect(deep.container.querySelector('[data-docs-en-notice]')).toBeTruthy();
+    expect(deep.container.textContent).toContain('Props Specification');
+    expect(deep.container.textContent).toContain('Accessibility');
+    expect(deep.container.textContent).not.toContain('Props 명세');
+    deep.unmount();
+  });
+
+  it('keeps /, /rules, and /errata free of stray Korean copy in EN mode (excluding Aa 가나다 specimen)', async () => {
+    window.history.replaceState(null, '', '/?lang=en');
+
+    for (const [path, ui] of [
+      ['/', <HomePage key="home" />],
+      ['/rules', <RulesPage key="rules" />],
+      ['/errata', <ErrataPage key="errata" />],
+    ] as const) {
+      mockedPathname = path;
+      const { container, unmount } = render(<LanguageProvider>{ui}</LanguageProvider>);
+      await waitFor(() => expect(document.documentElement.lang).toBe('en'));
+      const stripped = (container.textContent ?? '').replace(/Aa 가나다/g, '');
+      expect(stripped, `Unexpected Hangul on ${path} in EN mode`).not.toMatch(/[\uac00-\ud7a3]/);
+      unmount();
+    }
   });
 });

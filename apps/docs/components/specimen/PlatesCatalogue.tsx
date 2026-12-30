@@ -27,7 +27,8 @@ import {
   TopBar,
 } from '@mindulle/ui';
 import { useLanguage } from '@/lib/i18n/context';
-import { PLATES_COPY, PLATE_TITLES_EN } from '@/lib/i18n/dictionary';
+import { PLATES_COPY, PLATE_STAGE_COPY, PLATE_TITLES_EN } from '@/lib/i18n/dictionary';
+import type { MdsLang } from '@/lib/i18n/lang';
 
 /**
  * PL. 01–22 — the complete `@mindulle/ui` specimen register.
@@ -45,7 +46,7 @@ export interface PlateAxis {
   key: string;
   /** Human label printed above the toggle group. */
   label: string;
-  options: { value: string; label: string }[];
+  options: { value: string; label: string; labelEn?: string }[];
 }
 
 type PlateState = Record<string, string>;
@@ -67,8 +68,8 @@ export interface PlateDefinition {
   axes?: PlateAxis[];
   /** Initial state; falls back to the first option of every axis. */
   defaultState?: PlateState;
-  /** Renders the live component for the current state. */
-  stage: (state: PlateState, setState: SetPlateState) => React.ReactNode;
+  /** Renders the live component for the current state and language. */
+  stage: (state: PlateState, setState: SetPlateState, lang: MdsLang) => React.ReactNode;
 }
 
 const CATEGORY_ORDER: PlateCategory[] = ['Form', 'Feedback', 'Navigation', 'Display', 'Brand'];
@@ -180,12 +181,12 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
         ],
       },
     ],
-    stage: (state) => (
+    stage: (state, _setState, lang) => (
       <Card elevation={state.elevation as 'raised'} className="w-full max-w-[230px]">
         <span className="font-mono text-xs-tight text-brand-primary uppercase">
           {state.elevation} surface
         </span>
-        <span className="text-sm-tight font-medium">선으로만 층위를 만든다</span>
+        <span className="text-sm-tight font-medium">{PLATE_STAGE_COPY[lang].cardHeadline}</span>
       </Card>
     ),
   },
@@ -232,16 +233,16 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
         ],
       },
     ],
-    stage: (state) => (
+    stage: (state, _setState, lang) => (
       <div className="w-full max-w-[280px] border-2 border-border-default rounded-sm bg-bg-surface">
         <ListItem
-          title="민들레 스튜디오 코어"
+          title={PLATE_STAGE_COPY[lang].listItemFirstTitle}
           description="@mindulle/tokens · @mindulle/ui"
           isInteractive={state.interactive === 'true'}
           leftSlot={<Avatar initials="MD" size="sm" />}
         />
         <ListItem
-          title="W3C 시맨틱 토큰"
+          title={PLATE_STAGE_COPY[lang].listItemSecondTitle}
           description="Primitives → Semantics 2-Tier"
           isInteractive={state.interactive === 'true'}
           leftSlot={<Avatar initials="SO" size="sm" />}
@@ -299,20 +300,21 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
         ],
       },
     ],
-    stage: (state) => (
-      <div className="w-full max-w-[260px]">
-        <Textarea
-          label="변경 사유"
-          description={
-            state.state === 'error' ? '필수 입력입니다.' : '릴리즈 노트에 그대로 반영됩니다.'
-          }
-          rows={2}
-          error={state.state === 'error'}
-          disabled={state.state === 'disabled'}
-          placeholder="이번 변경의 이유를 적어 주세요."
-        />
-      </div>
-    ),
+    stage: (state, _setState, lang) => {
+      const copy = PLATE_STAGE_COPY[lang];
+      return (
+        <div className="w-full max-w-[260px]">
+          <Textarea
+            label={copy.textareaLabel}
+            description={state.state === 'error' ? copy.textareaError : copy.textareaDescription}
+            rows={2}
+            error={state.state === 'error'}
+            disabled={state.state === 'disabled'}
+            placeholder={copy.textareaPlaceholder}
+          />
+        </div>
+      );
+    },
   },
   {
     id: 'PL. 08',
@@ -332,24 +334,25 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
         ],
       },
     ],
-    stage: (state) => (
-      <div className="w-full max-w-[240px]">
-        <Select
-          label="표면 단계"
-          description={
-            state.state === 'error' ? '유효하지 않은 값입니다.' : '기본 표면은 Surface 입니다.'
-          }
-          placeholder="옵션을 선택하세요"
-          error={state.state === 'error'}
-          disabled={state.state === 'disabled'}
-          defaultValue=""
-        >
-          <option value="base">Base (0)</option>
-          <option value="surface">Surface (1)</option>
-          <option value="elevated">Elevated (2)</option>
-        </Select>
-      </div>
-    ),
+    stage: (state, _setState, lang) => {
+      const copy = PLATE_STAGE_COPY[lang];
+      return (
+        <div className="w-full max-w-[240px]">
+          <Select
+            label={copy.selectLabel}
+            description={state.state === 'error' ? copy.selectError : copy.selectDescription}
+            placeholder={copy.selectPlaceholder}
+            error={state.state === 'error'}
+            disabled={state.state === 'disabled'}
+            defaultValue=""
+          >
+            <option value="base">Base (0)</option>
+            <option value="surface">Surface (1)</option>
+            <option value="elevated">Elevated (2)</option>
+          </Select>
+        </div>
+      );
+    },
   },
   {
     id: 'PL. 09',
@@ -369,18 +372,21 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
         ],
       },
     ],
-    stage: (state) => (
-      <div className="space-y-2.5">
-        <Checkbox
-          label="2px 획 기준 통과"
-          description="감사 루브릭 R8을 만족합니다."
-          checked={state.state === 'checked'}
-          indeterminate={state.state === 'indeterminate'}
-          readOnly
-        />
-        <Checkbox label="비활성 상태" disabled />
-      </div>
-    ),
+    stage: (state, _setState, lang) => {
+      const copy = PLATE_STAGE_COPY[lang];
+      return (
+        <div className="space-y-2.5">
+          <Checkbox
+            label={copy.checkboxLabel}
+            description={copy.checkboxDescription}
+            checked={state.state === 'checked'}
+            indeterminate={state.state === 'indeterminate'}
+            readOnly
+          />
+          <Checkbox label={copy.checkboxDisabled} disabled />
+        </div>
+      );
+    },
   },
   {
     id: 'PL. 10',
@@ -399,26 +405,29 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
         ],
       },
     ],
-    stage: (state) => (
-      <div className="space-y-2.5">
-        <Radio
-          name="plate-radio"
-          value="magazine"
-          aria-label="매거진 아키타입"
-          label="매거진 아키타입"
-          checked={state.value === 'magazine'}
-          readOnly
-        />
-        <Radio
-          name="plate-radio"
-          value="broadsheet"
-          aria-label="브로드시트 아키타입"
-          label="브로드시트 아키타입"
-          checked={state.value === 'broadsheet'}
-          readOnly
-        />
-      </div>
-    ),
+    stage: (state, _setState, lang) => {
+      const copy = PLATE_STAGE_COPY[lang];
+      return (
+        <div className="space-y-2.5">
+          <Radio
+            name="plate-radio"
+            value="magazine"
+            aria-label={copy.radioMagazine}
+            label={copy.radioMagazine}
+            checked={state.value === 'magazine'}
+            readOnly
+          />
+          <Radio
+            name="plate-radio"
+            value="broadsheet"
+            aria-label={copy.radioBroadsheet}
+            label={copy.radioBroadsheet}
+            checked={state.value === 'broadsheet'}
+            readOnly
+          />
+        </div>
+      );
+    },
   },
 
   // ── Navigation ────────────────────────────────────────────────────────────
@@ -434,36 +443,39 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
         key: 'active',
         label: 'isActive',
         options: [
-          { value: 'tab-1', label: '전체보기' },
-          { value: 'tab-2', label: '파운데이션' },
-          { value: 'tab-3', label: '컴포넌트' },
+          { value: 'tab-1', label: '전체보기', labelEn: 'Overview' },
+          { value: 'tab-2', label: '파운데이션', labelEn: 'Foundations' },
+          { value: 'tab-3', label: '컴포넌트', labelEn: 'Components' },
         ],
       },
     ],
-    stage: (state, setState) => (
-      <div className="w-full max-w-[280px]">
-        <Tabs.Container>
-          <Tabs.Item
-            isActive={state.active === 'tab-1'}
-            onClick={() => setState({ active: 'tab-1' })}
-          >
-            전체보기
-          </Tabs.Item>
-          <Tabs.Item
-            isActive={state.active === 'tab-2'}
-            onClick={() => setState({ active: 'tab-2' })}
-          >
-            파운데이션
-          </Tabs.Item>
-          <Tabs.Item
-            isActive={state.active === 'tab-3'}
-            onClick={() => setState({ active: 'tab-3' })}
-          >
-            컴포넌트
-          </Tabs.Item>
-        </Tabs.Container>
-      </div>
-    ),
+    stage: (state, setState, lang) => {
+      const copy = PLATE_STAGE_COPY[lang];
+      return (
+        <div className="w-full max-w-[280px]">
+          <Tabs.Container>
+            <Tabs.Item
+              isActive={state.active === 'tab-1'}
+              onClick={() => setState({ active: 'tab-1' })}
+            >
+              {copy.tabsOverview}
+            </Tabs.Item>
+            <Tabs.Item
+              isActive={state.active === 'tab-2'}
+              onClick={() => setState({ active: 'tab-2' })}
+            >
+              {copy.tabsFoundations}
+            </Tabs.Item>
+            <Tabs.Item
+              isActive={state.active === 'tab-3'}
+              onClick={() => setState({ active: 'tab-3' })}
+            >
+              {copy.tabsComponents}
+            </Tabs.Item>
+          </Tabs.Container>
+        </div>
+      );
+    },
   },
   {
     id: 'PL. 12',
@@ -482,21 +494,19 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
         ],
       },
     ],
-    stage: (state) => (
-      <div className="w-full max-w-[280px] bg-bg-surface border-2 border-border-default rounded-sm">
-        <Accordion.Container key={state.expanded}>
-          <Accordion.Item
-            title="민들레 디자인 시스템이란?"
-            defaultExpanded={state.expanded === 'true'}
-          >
-            2px 획과 4px 곡률을 헌법으로 삼는 실무 디자인 시스템입니다.
-          </Accordion.Item>
-          <Accordion.Item title="W3C 토큰은 어떻게 공급되나요?">
-            @mindulle/tokens 패키지가 CSS Custom Properties로 주입합니다.
-          </Accordion.Item>
-        </Accordion.Container>
-      </div>
-    ),
+    stage: (state, _setState, lang) => {
+      const copy = PLATE_STAGE_COPY[lang];
+      return (
+        <div className="w-full max-w-[280px] bg-bg-surface border-2 border-border-default rounded-sm">
+          <Accordion.Container key={state.expanded}>
+            <Accordion.Item title={copy.accordionQ1} defaultExpanded={state.expanded === 'true'}>
+              {copy.accordionA1}
+            </Accordion.Item>
+            <Accordion.Item title={copy.accordionQ2}>{copy.accordionA2}</Accordion.Item>
+          </Accordion.Container>
+        </div>
+      );
+    },
   },
   {
     id: 'PL. 13',
@@ -584,15 +594,19 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
         ],
       },
     ],
-    stage: (state) => (
-      <div className="w-full max-w-[390px] border border-border-subtle">
-        <MobileHeader
-          title="민들레 정원"
-          menuExpanded={state.menu === 'true'}
-          onMenuClick={() => undefined}
-        />
-      </div>
-    ),
+    stage: (state, _setState, lang) => {
+      const copy = PLATE_STAGE_COPY[lang];
+      return (
+        <div className="w-full max-w-[390px] border border-border-subtle">
+          <MobileHeader
+            title={copy.mobileHeaderTitle}
+            menuLabel={copy.mobileHeaderMenuLabel}
+            menuExpanded={state.menu === 'true'}
+            onMenuClick={() => undefined}
+          />
+        </div>
+      );
+    },
   },
   {
     id: 'PL. 16',
@@ -612,18 +626,22 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
         ],
       },
     ],
-    stage: (state) => (
-      <div className="w-full max-w-[250px]">
-        <TableOfContents
-          items={[
-            { id: 'philosophy', label: '1. 디자인 철학' },
-            { id: 'colors', label: '2. 색상 시스템' },
-            { id: 'typography', label: '3. 타이포그래피', depth: 1 },
-          ]}
-          activeId={state.active}
-        />
-      </div>
-    ),
+    stage: (state, _setState, lang) => {
+      const copy = PLATE_STAGE_COPY[lang];
+      return (
+        <div className="w-full max-w-[250px]">
+          <TableOfContents
+            aria-label={copy.tocAriaLabel}
+            items={[
+              { id: 'philosophy', label: copy.tocItem1 },
+              { id: 'colors', label: copy.tocItem2 },
+              { id: 'typography', label: copy.tocItem3, depth: 1 },
+            ]}
+            activeId={state.active}
+          />
+        </div>
+      );
+    },
   },
 
   // ── Overlays ──────────────────────────────────────────────────────────────
@@ -644,36 +662,41 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
         ],
       },
     ],
-    stage: (state, setState) => (
-      <div className="flex flex-col items-center gap-2">
-        <Button size="sm" onClick={() => setState({ open: 'true' })}>
-          모달 열기
-        </Button>
-        <span className="font-mono text-xs-tight text-fd-muted-foreground">
-          Tab / Shift+Tab · Esc 로 닫힙니다
-        </span>
-        <Modal
-          isOpen={state.open === 'true'}
-          onClose={() => setState({ open: 'false' })}
-          title="MDS 표준 모달"
-          description="백드롭·포커스 트랩·Escape 닫기가 기본 내장됩니다."
-          footer={
-            <>
-              <Button variant="secondary" size="sm" onClick={() => setState({ open: 'false' })}>
-                취소
-              </Button>
-              <Button size="sm" onClick={() => setState({ open: 'false' })}>
-                확인
-              </Button>
-            </>
-          }
-        >
-          <p className="text-sm text-text-secondary">
-            모달 본문은 <code className="font-mono text-xs-tight">children</code> 슬롯에 들어갑니다.
-          </p>
-        </Modal>
-      </div>
-    ),
+    stage: (state, setState, lang) => {
+      const copy = PLATE_STAGE_COPY[lang];
+      return (
+        <div className="flex flex-col items-center gap-2">
+          <Button size="sm" onClick={() => setState({ open: 'true' })}>
+            {copy.modalOpenButton}
+          </Button>
+          <span className="font-mono text-xs-tight text-fd-muted-foreground">
+            {copy.modalHelper}
+          </span>
+          <Modal
+            isOpen={state.open === 'true'}
+            onClose={() => setState({ open: 'false' })}
+            title={copy.modalTitle}
+            description={copy.modalDescription}
+            footer={
+              <>
+                <Button variant="secondary" size="sm" onClick={() => setState({ open: 'false' })}>
+                  {copy.modalCancel}
+                </Button>
+                <Button size="sm" onClick={() => setState({ open: 'false' })}>
+                  {copy.modalConfirm}
+                </Button>
+              </>
+            }
+          >
+            <p className="text-sm text-text-secondary">
+              {copy.modalBodyBeforeCode}
+              <code className="font-mono text-xs-tight">children</code>
+              {copy.modalBodyAfterCode}
+            </p>
+          </Modal>
+        </div>
+      );
+    },
   },
   {
     id: 'PL. 18',
@@ -694,15 +717,18 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
         ],
       },
     ],
-    stage: (state) => (
-      <div className="w-full max-w-[260px]">
-        <Toast
-          title="저장 완료"
-          description="변경 사항이 반영되었습니다."
-          type={state.type as 'info'}
-        />
-      </div>
-    ),
+    stage: (state, _setState, lang) => {
+      const copy = PLATE_STAGE_COPY[lang];
+      return (
+        <div className="w-full max-w-[260px]">
+          <Toast
+            title={copy.toastTitle}
+            description={copy.toastDescription}
+            type={state.type as 'info'}
+          />
+        </div>
+      );
+    },
   },
   {
     id: 'PL. 19',
@@ -721,17 +747,20 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
         ],
       },
     ],
-    stage: (state) => (
-      <Tooltip content="검색" position={state.position as 'top'}>
-        <button
-          type="button"
-          aria-label="검색"
-          className="inline-flex items-center min-h-11 sm:min-h-10 px-3 rounded-sm border-2 border-border-default bg-bg-surface text-text-primary text-sm"
-        >
-          검색 (호버)
-        </button>
-      </Tooltip>
-    ),
+    stage: (state, _setState, lang) => {
+      const copy = PLATE_STAGE_COPY[lang];
+      return (
+        <Tooltip content={copy.tooltipContent} position={state.position as 'top'}>
+          <button
+            type="button"
+            aria-label={copy.tooltipContent}
+            className="inline-flex items-center min-h-11 sm:min-h-10 px-3 rounded-sm border-2 border-border-default bg-bg-surface text-text-primary text-sm"
+          >
+            {copy.tooltipButton}
+          </button>
+        </Tooltip>
+      );
+    },
   },
   {
     id: 'PL. 20',
@@ -740,24 +769,27 @@ export const PLATES_REGISTRY: PlateDefinition[] = [
     category: 'Feedback',
     title: '문맥을 벗어나지 않는 위키 미리보기',
     meta: 'HoverPreview · fetchNote · 300ms delay',
-    stage: () => (
-      <p className="m-0 max-w-[250px] text-sm leading-relaxed text-text-secondary break-keep">
-        자세한 내용은{' '}
-        <HoverPreview
-          slug="mds-docs"
-          href="https://design.sonagi.space"
-          fetchNote={async () => ({
-            title: '민들레 디자인 시스템',
-            excerpt: 'The True 2px Stem과 4px Weathered Radius가 적용된 공식 포털입니다.',
-          })}
-        >
-          <span className="font-semibold text-brand-primary underline decoration-1 underline-offset-2">
-            MDS 공식 문서
-          </span>
-        </HoverPreview>
-        에서 확인하세요.
-      </p>
-    ),
+    stage: (_state, _setState, lang) => {
+      const copy = PLATE_STAGE_COPY[lang];
+      return (
+        <p className="m-0 max-w-[250px] text-sm leading-relaxed text-text-secondary break-keep">
+          {copy.hoverBeforeLink}
+          <HoverPreview
+            slug={`mds-docs-${lang}`}
+            href="https://design.sonagi.space"
+            fetchNote={async () => ({
+              title: copy.hoverNoteTitle,
+              excerpt: copy.hoverNoteExcerpt,
+            })}
+          >
+            <span className="font-semibold text-brand-primary underline decoration-1 underline-offset-2">
+              {copy.hoverLinkText}
+            </span>
+          </HoverPreview>
+          {copy.hoverAfterLink}
+        </p>
+      );
+    },
   },
 
   // ── Brand ─────────────────────────────────────────────────────────────────
@@ -892,7 +924,9 @@ function PlateCard({ plate }: { plate: PlateDefinition }) {
         <span className="absolute top-3 left-3.5 font-mono text-xs-tight tracking-wider text-fd-muted-foreground">
           {plate.id}
         </span>
-        <div className="w-full flex items-center justify-center">{plate.stage(state, patch)}</div>
+        <div className="w-full flex items-center justify-center">
+          {plate.stage(state, patch, lang)}
+        </div>
       </div>
 
       {plate.axes ? (
@@ -917,7 +951,7 @@ function PlateCard({ plate }: { plate: PlateDefinition }) {
                       : undefined
                   }
                 >
-                  {option.label}
+                  {lang === 'en' && option.labelEn ? option.labelEn : option.label}
                 </TogglePill>
               ))}
             </div>
